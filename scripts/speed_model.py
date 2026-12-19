@@ -157,6 +157,21 @@ def skill_adjusted_kmh(fe: dict, task_median_kmh: float, quantile: float,
     return tuple(task_median_kmh * math.exp(skill + b + z * se) for z in (0.0, -1.96, 1.96))
 
 
+def speed_rank_slope(rows: list[dict], glider_group: str) -> tuple[float, float, int]:
+    """Slope of log(speed ratio) on log(CIVL rank) among pilots on one class only, so the
+    wing does not enter the relation. Negative: better ranked (smaller number), faster."""
+    rs = [r for r in rows if r["group"] == glider_group and r["ratio"] and r["rank"]
+          and r["civl_id"]]
+    beta, se = ols_clustered([[1.0, math.log(r["rank"])] for r in rs],
+                             [math.log(r["ratio"]) for r in rs], [r["civl_id"] for r in rs])
+    return beta[1], se[1], len({r["civl_id"] for r in rs})
+
+
+def rank_after_switch(rank: float, speed_effect: float, slope: float) -> float:
+    """The CIVL rank whose pilots fly speed_effect (log) faster than pilots at `rank`."""
+    return rank * math.exp(speed_effect / slope)
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__)
@@ -236,6 +251,31 @@ def main() -> int:
                 cells.append(f"{v:.1f}" if g == BASE else f"{v:.1f} ({lo:.1f} to {hi:.1f})")
             out.append(f"| {label} | " + " | ".join(cells) + " |")
 
+    if fe and "CCC" in fe["effect"]:
+        out.append("\n## What switching from two-liner D to CCC would do to a CIVL ranking\n")
+        slopes = {g: speed_rank_slope(rows, g) for g in (BASE, "CCC")}
+        out.append("The per-pilot CCC effect, converted into ranking places with the relation "
+                   "between speed and ranking among pilots on the same class (so the wing is "
+                   "not in it):\n")
+        for g, (sl, sse, n) in slopes.items():
+            out.append(f"- Among {g} pilots ({n}): a pilot ranked half as far down flies "
+                       f"{pct_effect(-sl * math.log(2), sse * math.log(2))} faster.")
+        b, se_b = fe["effect"]["CCC"], fe["effect_se"]["CCC"]
+        slope = statistics.mean(sl for sl, _, _ in slopes.values())
+        out.append(f"\nUsing the average of the two slopes, and the CCC effect "
+                   f"{pct_effect(b, se_b)}:\n")
+        out.append("| Ranked now on D | On CCC, central | Low end of the interval | "
+                   "High end of the interval |")
+        out.append("| --- | --- | --- | --- |")
+        for start in (3000, 1500, 1000, 500, 200, 100):
+            cells = [f"{rank_after_switch(start, b + z * se_b, slope):,.0f}"
+                     for z in (0.0, -1.96, 1.96)]
+            out.append(f"| {start:,} | " + " | ".join(cells) + " |")
+        out.append("\nRough by nature: WPRS points come from finishing places and event "
+                   "quality, not from speed, and the speed-to-ranking relation is a loose "
+                   "association between pilots. A low end above the starting rank means the "
+                   "data cannot rule out losing places.")
+
     out.append("\n## With skill taken out by CIVL ranking (a lower bound)\n")
     out.append("The ranking comes from competition results, which depend partly on the "
                "wing. At equal ranking a D pilot is likely the better pilot, so this "
@@ -297,8 +337,8 @@ def main() -> int:
                "wing effect, and the fixed-effects model above separates the trend from it.")
 
     out.append("\n## How it is computed\n")
-    out.append("The per-pilot model and the skill-adjusted speeds above come from these two "
-               "functions in `scripts/speed_model.py`, quoted from the code that produced "
+    out.append("The per-pilot model, the skill-adjusted speeds and the ranking conversion "
+               "above come from these functions in `scripts/speed_model.py`, quoted from the code that produced "
                "this report. `ols_clustered` is ordinary least squares with standard errors "
                "clustered by pilot.\n")
     out.append("```python")
@@ -306,6 +346,12 @@ def main() -> int:
     out.append("")
     out.append("")
     out.append(inspect.getsource(skill_adjusted_kmh).rstrip())
+    out.append("")
+    out.append("")
+    out.append(inspect.getsource(speed_rank_slope).rstrip())
+    out.append("")
+    out.append("")
+    out.append(inspect.getsource(rank_after_switch).rstrip())
     out.append("```")
 
     report = src.with_name(src.stem + "_report.md")
