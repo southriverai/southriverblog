@@ -75,6 +75,13 @@ average pilot, and how it changes with skill level.
 **Check:** repeat on XContest flights, matching flights from the same site on the same
 day, if access is granted.
 
+**Status (2026-12-20):** done from the public task tracks, without the task results:
+CCC is about 1% faster than two-liner D for the same pilot (-1.0% to +2.8%). Method,
+results and caveats are in [DATA.md](DATA.md#speed-from-tracks-2023-to-2026-category-2).
+The ranking is not used as the skill measure, since it is itself earned partly by the
+wing's speed; each pilot is compared with themselves instead. Land-outs are not yet
+counted.
+
 ## Part 3: competence-corrected incident rate
 
 **Numerator:** incidents per class (collapses needing a reserve, injury accidents,
@@ -97,6 +104,22 @@ as the competence measure, using stewards' and safety reports.
 | [DHV annual accident statistics](https://www.dhv.de/media/seiten/02_fliegen/Sicherheit/Unfaelle/Dateien/Unfallstatistik/Gleitschirm/2024_Unfallstatistik_GS.pdf), 1996 to 2024 | Case descriptions naming the glider and its class | PDFs, no totals by class; German pilots only; DHV says reporting is incomplete. Ask DHV's safety department for the case data |
 | FFVL, SHV and BHPA incident reports | Same for France, Switzerland and the UK | Formats and class detail vary |
 | Competition safety and stewards' reports | Reserve deployments and accidents per task | Not published for every event |
+
+### What is already published
+
+Checked 2026-12-20. No source gives incidents per hour by class with skill taken out.
+
+- **France** ([Secuparapente, via Lu-Glidz](https://lu-glidz.blogspot.com/2020/02/eine-bemerkenswerte-unfallstatistik.html)):
+  share of pilots against share of fatal accidents by class. EN-C 16% of pilots and
+  28% of deaths, EN-D 4% and 13%, CCC 1% and 2%. Per pilot EN-D comes out at about twice
+  EN-C; CCC rests on one or two deaths and cannot be placed. Per pilot, not per hour,
+  and D and CCC pilots fly more.
+- **DHV 2024** ([accident analysis](https://sc-hw.at/wp-content/uploads/2026/01/DHV_Unfallanalyse_2024.pdf)):
+  collapse incidents with cravat and spiral on two-liner EN-C nearly doubled in a year,
+  and the DHV says the EN tests with folding lines do not show how these wings behave.
+- **Competition tracks** could give hours flown per class exactly, and a reserve throw or
+  crash shows in a track. With tens of cases at most, that could tell a doubling of
+  risk, not a 20% difference.
 
 ## Known weaknesses
 
@@ -122,3 +145,7 @@ automated collection.
 3. Ask XContest and DHV for data access.
 4. Check the line counts marked "not checked" in `data/glider_lines.csv`.
 5. Add seasons before 2023 if part 2 needs more pilots who changed class.
+6. Count land-outs in part 2 through the distance reached, so classes that finish less
+   often are not timed only on their good days.
+7. Part 3: detect reserve throws and crashes in the competition tracks, with hours per
+   class as the exposure.

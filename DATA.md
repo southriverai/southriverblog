@@ -4,18 +4,22 @@
 
 | File | What it is | How it was made |
 | --- | --- | --- |
-| `data/airtribune_registrations_<year>_cat2.csv`, 2023 to 2026 | One row per pilot entry in FAI Category 2 paragliding events on Airtribune that have finished: CIVL ID, CIVL ranking, gender, glider maker, model, size and certification. No names | `python3.11 scripts/collect_airtribune.py --year <year>` |
-| `data/glider_classes.csv` | Glider model to class lookup: each normalised model, its majority class, how many entries agree and whether that is trusted | `python3.11 scripts/raw_stats.py data/airtribune_registrations_20*_cat2.csv` |
+| `data/airtribune_registrations_<year>_cat2.csv`, 2023 to 2026 | One row per pilot entry in FAI Category 2 paragliding events on Airtribune that have finished: CIVL ID, CIVL ranking, gender, glider maker, model, size and certification. No names | `poetry run python scripts/collect_airtribune.py --year <year>` |
+| `data/glider_classes.csv` | Glider model to class lookup: each normalised model, its majority class, how many entries agree and whether that is trusted | `poetry run python scripts/raw_stats.py data/airtribune_registrations_20*_cat2.csv` |
 | `data/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not | By hand |
 | `data/airtribune_stats_2023-2026_cat2.md` | Raw statistics: class share, CIVL ranking per class, season by season, pilots who flew more than one class, class share by ranking band, most flown D and CCC models, entries per event | Same command |
+| `data/track_speeds.csv` | One row per pilot per task, from the tracks: CIVL ID, glider class and model, rebuilt course length, how much of it the pilot covered, on-course speed and speed relative to the task median. No names | `poetry run python scripts/track_speeds.py --all` |
+| `data/track_speeds.log.tsv` | What happened to each task archive: analysed, or why it was skipped | Same command |
+| `data/track_speeds_report.md` | Speed by class: raw, per pilot, skill-adjusted km/h, ranking places from switching, by CIVL ranking, within pilot, and the code that computes it | `poetry run python scripts/speed_model.py data/track_speeds.csv` |
+| `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC | `poetry run python scripts/speed_plots.py data/track_speeds.csv` |
 
-The page cache in `data/raw/` is not committed. Rerunning the collector uses the cache
+The page and track caches in `data/raw/` (about 440 MB of tracks) are not committed. Rerunning the collector uses the cache
 unless `--refresh` is passed.
 
 ### Caveats
 
 - **Registrations, not flights.** A row says a pilot entered with a wing, not how far or
-  fast they flew. Task results are not yet available (see below).
+  fast they flew. Speeds come from the tracks instead (see Speed from tracks).
 - **The CIVL ranking is the one shown when the page was fetched** (December 2026), not
   the ranking at the event. Unranked pilots appear as 99999 in the source and are
   treated as unranked.
@@ -55,6 +59,70 @@ and 3 are needed:
 - **Many events had D and CCC pilots in the same tasks**, which is what part 2 needs
   once task results can be read.
 
+## Speed from tracks (2023 to 2026, Category 2)
+
+Task results sit behind Airtribune's closed `/api/`, but each task's tracks are public
+zip archives. `scripts/track_speeds.py` downloads them and works out speeds itself.
+
+**Method.** Each task's course is rebuilt from the tracks, since the task definition is
+not available. Goal is the densest cluster of landings among pilots who flew far;
+the route is the track of the first pilot to arrive there, thinned to a point every
+500 m. Every pilot's progress along that route is followed through time, and their
+on-course speed is measured between 30% and 80% of it, which leaves out the start
+gate and the final glide. Speed is then divided by the task's median, so tasks of
+different difficulty can be compared. Tracks are matched to registrations by name in
+memory; only the CIVL ID is written.
+
+**Coverage.** 534 task archives from 117 events. 371 tasks were analysed and 163
+skipped: 77 had too few usable tracks, 24 gave an implausible median speed (a bomb-out
+day), 23 had no goal cluster, 22 rebuilt a course under 30 km, 13 had too few pilots
+reach 80% of it and 4 archives were broken. The result is 37,195 pilot-tasks from
+98 events, 26,064 of them timed, from 3,085 pilots. 2,618 of 39,813 tracks (7%) could
+not be matched to a registration.
+
+**Results.** The full numbers are in
+[data/track_speeds_report.md](data/track_speeds_report.md).
+
+| Measure | CCC compared with two-liner D |
+| --- | --- |
+| Raw, median speed ratio | +2.5% (1.018 against 0.993) |
+| Same pilot on both, per-pilot model with a yearly improvement trend (536 pilots who flew more than one class) | **+0.9% (-1.0% to +2.8%)** |
+| Same pilot on both, plain average (176 pilots) | +2.0% (-1.6% to +5.8%); 103 of 176 faster on CCC |
+| Pilots of the same CIVL ranking (cross-check) | +2.6% (+1.2% to +3.9%) |
+
+The same pilot put on each wing, on a task whose median pilot flies 30.0 km/h:
+
+| Pilot | Two-liner D | CCC | C |
+| --- | --- | --- | --- |
+| Median | 28.8 km/h | 29.1 km/h | 29.6 km/h |
+| Top quarter | 31.2 km/h | 31.4 km/h | 32.0 km/h |
+| Top 10% | 33.8 km/h | 34.1 km/h | 34.7 km/h |
+
+- **On course, a CCC wing makes the same pilot at most about 3% faster than a
+  two-liner D, and the best estimate is about 1%.** Every method puts it between 0% and
+  3%; none finds a large gap.
+- **CCC pilots finish more often**: 80% of CCC pilot-tasks reached 80% of the course,
+  against 72% on two-liner D. This is not yet corrected for skill.
+- **Switching to CCC and the CIVL ranking.** Converted with the speed-to-ranking
+  relation within one class, the central estimate takes a pilot ranked 1,000 on D to
+  about 580 on CCC, but the interval runs from 173 to 1,946. Among CCC pilots speed
+  barely changes with ranking (0.5% per halving), so a small speed difference
+  becomes a large, uncertain number of places.
+- **C looks faster than two-liner D per pilot (+2.7%)**, which is probably an artefact:
+  see below.
+
+**Caveats.**
+
+- **Only pilots who reach 80% of the course have a speed.** Classes that finish less
+  often are timed only on their better days, which flatters C and B against D, and D
+  against CCC. This is the most likely reason C looks faster, and it means the CCC
+  effect above may be slightly understated. Counting land-outs through the distance
+  they reached is the fix (see the plan).
+- **The middle of the course only.** Leading, the start and the final glide are left
+  out; a CCC edge out in front, alone, would not show here.
+- **Rebuilt courses.** Where the field split across routes or the route doubles back,
+  a pilot's progress can be misread. Tasks where this was evident were skipped.
+
 ## Sources and access
 
 Checked on 2026-12-19. Only sources whose robots.txt allows it are collected
@@ -64,7 +132,7 @@ automatically.
 | --- | --- | --- |
 | Airtribune event pages | Pilot lists with glider, certification and CIVL ranking | Allowed. Collected |
 | Airtribune `/api/` | Task results: distance, time, speed per pilot | Disallowed by robots.txt. Ask Airtribune (info@airtribune.com) |
-| Airtribune task track archives | Zipped IGC tracks per task, linked as "Get the IGC" | Public files; speeds could be computed from tracks, but the task definitions come from the API |
+| Airtribune task track archives | Zipped IGC tracks per task, linked as "Get the IGC" | Public files. Collected; courses are rebuilt from the tracks since the task definitions come from the API |
 | civlcomps.org | CIVL results and WPRS | robots.txt disallows everything. Ask CIVL |
 | xc.highcloud.net (AirScore, used by Australian events) | Task results | robots.txt disallows everything |
 | PWCA scoring | Task results | Allowed, but PWC is CCC only, so no D comparison |

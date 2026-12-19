@@ -276,10 +276,12 @@ def main() -> int:
                    "association between pilots. A low end above the starting rank means the "
                    "data cannot rule out losing places.")
 
-    out.append("\n## With skill taken out by CIVL ranking (a lower bound)\n")
+    out.append("\n## With skill taken out by CIVL ranking (a cross-check)\n")
     out.append("The ranking comes from competition results, which depend partly on the "
-               "wing. At equal ranking a D pilot is likely the better pilot, so this "
-               "understates the CCC advantage.\n")
+               "wing, and is the one shown in December 2026 rather than at the event. At equal "
+               "ranking a D pilot is likely the better pilot, which pushes the CCC effect "
+               "down, but the stale ranking adds bias of its own, so this is a cross-check "
+               "on the per-pilot model rather than a bound.\n")
     out.append(f"Regression of log(speed ratio) on class and log(CIVL rank), {len(fit)} "
                f"pilot-tasks, {len({r['civl_id'] for r in fit})} pilots, standard errors "
                f"clustered by pilot. Effects are relative to a two-liner EN-D flown by a pilot "
