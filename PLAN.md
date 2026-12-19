@@ -106,9 +106,17 @@ as the competence measure, using stewards' and safety reports.
 - **Different flying.** Competition tasks on CCC wings are flown in stronger conditions
   than many EN-D flights.
 
+## Data collected
+
+See [DATA.md](DATA.md) for what has been collected, how, and which sources are closed to
+automated collection.
+
 ## Next steps
 
-1. Decide the years and regions to cover.
-2. Ask XContest and DHV for data access.
-3. Build the glider model to class lookup table.
-4. Collect competition results for a first season and produce the part 1 statistics.
+1. Ask Airtribune for permission to read task results (its `/api/` is closed to
+   automated access by robots.txt), or for an export. This unlocks part 2.
+2. Ask CIVL for competition results data, since civlcomps.org is closed to automated
+   access.
+3. Ask XContest and DHV for data access.
+4. Add the 2023, 2024 and 2026 seasons to the registration data.
+5. Mark two-liner EN-D models in the glider lookup.

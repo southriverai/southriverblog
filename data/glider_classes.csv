@@ -1,0 +1,369 @@
+manufacturer,model,model_key,class,entries,agreement,trusted,label_counts
+removed-2,Photon,removed-2/photon,C,1,1.00,False,C:1
+2023,LeeLoo,2023/leeloo,B,1,1.00,False,B:1
+777,Queen 2,777/queen2,C,1,1.00,False,C:1
+777,Queen3,777/queen3,C,1,1.00,False,C:1
+777,Queenlight,777/queenlight,C,1,1.00,False,C:1
+777,Rook 3,777/rook3,B,1,1.00,False,B:1
+777,Rook 4,777/rook4,B,2,1.00,False,B:2
+777 gliders,Gambit,777gliders/gambit,CCC,1,1.00,False,CCC:1
+AD,Volt 5,ad/volt5,C,1,1.00,False,C:1
+Advance,Alpha,advance/alpha,A,1,1.00,False,A:1
+Advance,Alpha 7,advance/alpha7,A,1,1.00,False,A:1
+Advance,Dls iota,advance/dlsiota,B,1,1.00,False,B:1
+Advance,Epsilon 9,advance/epsilon9,B,4,1.00,True,B:4
+Advance,Epsilon DLS,advance/epsilondls,B,1,1.00,False,B:1
+Advance,Iota,advance/iota,B,1,1.00,False,B:1
+Advance,Iota 1,advance/iota1,B,2,1.00,False,B:2
+Advance,Iota 2,advance/iota2,B,3,1.00,True,B:3
+Advance,Iota DLS,advance/iotadls,B,25,1.00,True,B:25
+Advance,Iota II,advance/iotaii,B,1,1.00,False,B:1
+Advance,Omega,advance/omega,D,2,1.00,False,D:2
+Advance,Omega 8,advance/omega8,D,1,1.00,False,D:1
+advance,omega  alp 2,advance/omegaalp2,D,1,1.00,False,D:1
+Advance,Omega ULS,advance/omegauls,D,12,0.92,True,D:11 C:1
+Advance,Omega X-Alps,advance/omegaxalps,D,1,1.00,False,D:1
+Advance,Omega X Alps 3,advance/omegaxalps3,D,4,1.00,True,D:4
+Advance,Sigma,advance/sigma,C,1,1.00,False,C:1
+Advance,Sigma 10,advance/sigma10,C,4,1.00,True,C:4
+Advance,Sigma 11,advance/sigma11,C,19,1.00,True,C:19
+Advance,Sigma 12,advance/sigma12,C,1,1.00,False,C:1
+Advance,Sigma 12 DLS,advance/sigma12dls,C,1,1.00,False,C:1
+Advance,Sigma DLS,advance/sigmadls,C,14,1.00,True,C:14
+Advance,Sigma dls advance,advance/sigmadlsadvance,C,1,1.00,False,C:1
+Advance,Theta,advance/theta,B,1,1.00,False,B:1
+Advance,THETA 25,advance/theta25,B,1,1.00,False,B:1
+Advance,Theta ULS,advance/thetauls,B,6,1.00,True,B:6
+Advance,Xi,advance/xi,B,1,1.00,False,B:1
+Air Design,Rise 2,airdesign/rise2,B,1,1.00,False,B:1
+Air Design,Rise 3,airdesign/rise3,B,1,1.00,False,B:1
+Air Design,Rise 5,airdesign/rise5,B,2,1.00,False,B:2
+Air Design,Volt 3,airdesign/volt3,C,1,1.00,False,C:1
+Air Design,Volt 4,airdesign/volt4,C,24,1.00,True,C:24
+Air Design,Volt 4 S,airdesign/volt4s,C,1,1.00,False,C:1
+Air Design,Volt 5,airdesign/volt5,C,24,1.00,True,C:24
+Airdesign,Soar,airdesign/soar,B,3,1.00,True,B:3
+Airdesign,Soar 2,airdesign/soar2,B,1,1.00,False,B:1
+Avance,Theta,avance/theta,B,1,1.00,False,B:1
+Axis,Vega 6,axis/vega6,C,3,1.00,True,C:3
+Axis,Venus-SC,axis/venussc,C,2,1.00,False,C:2
+BDG,Base 2,bdg/base2,B,1,1.00,False,B:1
+BG,Lynx,bg/lynx,C,1,1.00,False,C:1
+BGB,Diva2,bgb/diva2,D,1,1.00,False,D:1
+BGB,Lynx2,bgb/lynx2,C,2,1.00,False,C:2
+BGD,Base2,bgd/base2,B,6,1.00,True,B:6
+BGD,Base 2 Lite,bgd/base2lite,B,7,0.86,True,B:6 C:1
+BGD,Base 3,bgd/base3,B,5,1.00,True,B:5
+Bgd,Breeze,bgd/breeze,B,1,1.00,False,B:1
+BGD,cure,bgd/cure,C,2,1.00,False,C:2
+BGD,Cure 2,bgd/cure2,C,6,1.00,True,C:6
+BGD,Cure 3,bgd/cure3,C,19,1.00,True,C:19
+BGD,Diva,bgd/diva,D,1,1.00,False,D:1
+BGD,Diva 2,bgd/diva2,D,29,0.90,True,D:26 C:2 B:1
+BGD,Echo 2,bgd/echo2,B,1,1.00,False,B:1
+BGD,Epic,bgd/epic,B,1,1.00,False,B:1
+BGD,Epic 2,bgd/epic2,B,2,1.00,False,B:2
+BGD,Lynx,bgd/lynx,C,1,1.00,False,C:1
+BGD,Lynx 2,bgd/lynx2,C,39,0.97,True,C:38 B:1
+BGD,Riot,bgd/riot,B,1,1.00,False,B:1
+Davinci,Funky,davinci/funky,B,1,1.00,False,B:1
+Davinci,Mambo,davinci/mambo,C,5,1.00,True,C:5
+davinci,tango,davinci/tango,C,1,1.00,False,C:1
+Drift,Hawk,drift/hawk,B,1,1.00,False,B:1
+Drift,Merlin,drift/merlin,C,2,1.00,False,C:2
+Drift/Sky,Merlin,driftsky/merlin,C,2,1.00,False,C:2
+driftgliders,Merlin,driftgliders/merlin,C,3,1.00,True,C:3
+Flow,2024,flow/2024,C,1,1.00,False,C:1
+Flow,Cosmos 2,flow/cosmos2,B,1,1.00,False,B:1
+Flow,Flow F2 light,flow/f2light,B,5,1.00,True,B:5
+Flow,F2 Lite,flow/f2lite,B,2,1.00,False,B:2
+Flow,Freedom 2,flow/freedom2,B,12,1.00,True,B:12
+Flow,Freedom 2 Light,flow/freedom2light,B,2,1.00,False,B:2
+Flow,Fusión,flow/fusin,C,1,1.00,False,C:1
+Flow,Fusion,flow/fusion,C,23,1.00,True,C:23
+Flow,Fusion Light,flow/fusionlight,C,8,1.00,True,C:8
+Flow,Mystic,flow/mystic,C,34,0.97,True,C:33 D:1
+Flow,Mystic2+,flow/mystic2,C,1,1.00,False,C:1
+Flow,Spectra2,flow/spectra2,CCC,7,0.71,True,CCC:5 D:2
+Flow,Spectra3,flow/spectra3,CCC,8,1.00,True,CCC:8
+Flow,XCR2,flow/xcr2,D,2,1.00,False,D:2
+Flow,XC-Racer,flow/xcracer,D,3,1.00,True,D:3
+Flow,XCRacer2,flow/xcracer2,D,25,1.00,True,D:25
+Flow PARAGLIDERS,Mystic+,flowparagliders/mystic,C,5,1.00,True,C:5
+Flow Paragliders,XC Racer 2,flowparagliders/xcracer2,D,5,1.00,True,D:5
+Flow Paraplaiding,XRacer,flowparaplaiding/xracer,D,1,1.00,False,D:1
+Gin,Avid,gin/avid,B,6,1.00,True,B:6
+Gin,B12,gin/b12,CCC,2,1.00,False,CCC:2
+Gin,Bonanza 2,gin/bonanza2,C,6,1.00,True,C:6
+Gin,Bonanza 3,gin/bonanza3,C,30,1.00,True,C:30
+gin,boom,gin/boom,CCC,1,1.00,False,CCC:1
+GIN,Boom 12,gin/boom12,CCC,6,1.00,True,CCC:6
+GIN,Boom 13,gin/boom13,CCC,1,1.00,False,CCC:1
+Gin,Boomerang,gin/boomerang,CCC,2,1.00,False,CCC:2
+Gin,Boomerang 12,gin/boomerang12,CCC,25,1.00,True,CCC:25
+Gin,Boomerang 13,gin/boomerang13,CCC,2,1.00,False,CCC:2
+Gin,Calypso,gin/calypso,B,1,1.00,False,B:1
+Gin,Calypso 2,gin/calypso2,B,1,1.00,False,B:1
+Gin,Camino,gin/camino,C,4,0.75,True,C:3 B:1
+Gin,Camino 2,gin/camino2,C,11,1.00,True,C:11
+gin,carrera,gin/carrera,B,3,1.00,True,B:3
+Gin,Enzo 3,gin/enzo3,CCC,1,1.00,False,CCC:1
+Gin,Evora,gin/evora,B,2,1.00,False,B:2
+Gin,Explorer,gin/explorer,B,2,1.00,False,B:2
+Gin,Explorer 2,gin/explorer2,B,12,1.00,True,B:12
+Gin,GTO,gin/gto,C,3,1.00,True,C:3
+Gin,GTO3,gin/gto3,C,75,1.00,True,C:75
+Gin,Leopard,gin/leopard,D,4,1.00,True,D:4
+Gin,Light,gin/light,C,1,1.00,False,C:1
+Gin,PHOTON,gin/photon,C,3,1.00,True,C:3
+Gin,Zeno 2,gin/zeno2,C,2,0.50,False,C:1 D:1
+Gin glider,Boomerang 11,ginglider/boomerang11,CCC,1,1.00,False,CCC:1
+Gin gliders,Bonanza 2,gingliders/bonanza2,C,1,1.00,False,C:1
+Gin Gliders,Bonanza 3,gingliders/bonanza3,C,3,1.00,True,C:3
+Gin Gliders,GTO 3,gingliders/gto3,C,9,1.00,True,C:9
+Gin Gliders,Leopard,gingliders/leopard,D,2,1.00,False,D:2
+Gingliders,Boomerang 12,gingliders/boomerang12,CCC,2,1.00,False,CCC:2
+Gingliders,Boomerang 13,gingliders/boomerang13,CCC,1,1.00,False,CCC:1
+Gradient,Aspen 6,gradient/aspen6,C,3,1.00,True,C:3
+Mac Para,Eden 7,macpara/eden7,B,2,1.00,False,B:2
+Mac Para,Eden 8,macpara/eden8,B,2,1.00,False,B:2
+Mac Para,Elan 3,macpara/elan3,C,4,1.00,True,C:4
+Mac para,Illusion 2,macpara/illusion2,B,1,1.00,False,B:1
+mac para,élan 3,macpara/lan3,C,1,1.00,False,C:1
+Mac Para,Verve,macpara/verve,C,13,1.00,True,C:13
+Macpara,illusion,macpara/illusion,B,1,1.00,False,B:1
+Niviuk,Arctic R,niviuk/arcticr,C,1,1.00,False,C:1
+Niviuk,Artick 5,niviuk/artick5,C,1,1.00,False,C:1
+Niviuk,Artic R,niviuk/articr,C,4,1.00,True,C:4
+Niviuk,Artic r 2,niviuk/articr2,C,1,1.00,False,C:1
+Niviuk,Artik,niviuk/artik,C,1,1.00,False,C:1
+Niviuk,Artik 4,niviuk/artik4,C,1,1.00,False,C:1
+Niviuk,Artik 6,niviuk/artik6,C,19,1.00,True,C:19
+Niviuk,Artik 7,niviuk/artik7,B,1,1.00,False,B:1
+Niviuk,Artik 7P,niviuk/artik7p,C,12,1.00,True,C:12
+Niviuk,Artik R,niviuk/artikr,C,72,1.00,True,C:72
+Niviuk,Artik R2,niviuk/artikr2,C,12,1.00,True,C:12
+Niviuk,Artik Race,niviuk/artikrace,C,32,1.00,True,C:32
+Niviuk,Artik Race R,niviuk/artikracer,C,2,1.00,False,C:2
+Niviuk,artikR R,niviuk/artikrr,C,1,1.00,False,C:1
+Niviuk,Hiko P,niviuk/hikop,B,2,1.00,False,B:2
+Niviuk,Hook 6p,niviuk/hook6p,A,2,1.00,False,A:2
+Niviuk,Iceapeak X-one,niviuk/iceapeakxone,CCC,7,0.86,True,CCC:6 C:1
+Niviuk,Icepeak 6,niviuk/icepeak6,D,1,1.00,False,D:1
+Niviuk,Icepeak X-One,niviuk/icepeakxone,CCC,152,0.97,True,CCC:148 D:4
+Niviuk,Ikuma 2,niviuk/ikuma2,B,4,1.00,True,B:4
+Niviuk,Ikuma 2p,niviuk/ikuma2p,B,1,1.00,False,B:1
+Niviuk,Ikuma 3,niviuk/ikuma3,B,15,1.00,True,B:15
+Niviuk,Ikuma 3p,niviuk/ikuma3p,B,8,1.00,True,B:8
+niviuk,Klimber 3,niviuk/klimber3,D,1,1.00,False,D:1
+Niviuk,Klimber 3p,niviuk/klimber3p,D,4,1.00,True,D:4
+Niviuk,Niviuk,niviuk/niviuk,D,1,1.00,False,D:1
+Niviuk,Peak 5,niviuk/peak5,D,10,1.00,True,D:10
+Niviuk,Peak 6,niviuk/peak6,D,18,1.00,True,D:17 ?:1
+Niviuk,X-0ne,niviuk/x0ne,CCC,1,1.00,False,CCC:1
+Niviuk,X2,niviuk/x2,CCC,1,1.00,False,CCC:1
+Niviuk,X-Two,niviuk/xtwo,CCC,1,1.00,False,CCC:1
+Nivius,Artik R2,nivius/artikr2,C,1,1.00,False,C:1
+Nivuik,Artik R,nivuik/artikr,C,1,1.00,False,C:1
+Nivuik,hook 5,nivuik/hook5,C,1,1.00,False,C:1
+nivuk,ikuma,nivuk/ikuma,B,1,1.00,False,B:1
+Nk,X-one,nk/xone,CCC,1,1.00,False,CCC:1
+Nova,Codec,nova/codec,C,1,1.00,False,C:1
+Nova,Codex,nova/codex,C,22,0.95,True,C:21 B:1
+Nova,Ion 5,nova/ion5,B,2,1.00,False,B:2
+Nova,Ion 6,nova/ion6,B,2,1.00,False,B:2
+NOVA,ION 7,nova/ion7,B,1,1.00,False,B:1
+Nova,Mentor 5,nova/mentor5,B,1,1.00,False,B:1
+Nova,Mentor 5 light,nova/mentor5light,B,1,1.00,False,B:1
+Nova,Mentor 6,nova/mentor6,B,2,1.00,False,B:2
+Nova,Mentor 6 Light,nova/mentor6light,B,2,1.00,False,B:2
+Nova,Mentor 7,nova/mentor7,B,10,1.00,True,B:10
+Nova,Mentor 7 light,nova/mentor7light,B,6,1.00,True,B:6
+Nova,Phantom,nova/phantom,B,6,1.00,True,B:6
+Nova,Vortex,nova/vortex,C,9,1.00,True,C:9
+Nova,Xenon,nova/xenon,D,3,1.00,True,D:3
+Nova,Xenon 2,nova/xenon2,D,1,1.00,False,D:1
+Noviuk,X one,noviuk/xone,CCC,3,1.00,True,CCC:3
+Nuviuk,Icepeak X-One,nuviuk/icepeakxone,CCC,2,1.00,False,CCC:2
+Onone,Zeno 2,onone/zeno2,D,1,1.00,False,D:1
+onoze,Enzo 3,onoze/enzo3,CCC,3,1.00,True,CCC:3
+ozoen,enzo3,ozoen/enzo3,CCC,4,1.00,True,CCC:4
+Ozon,Foton,ozon/foton,C,1,1.00,False,C:1
+Ozon,Photon,ozon/photon,C,4,1.00,True,C:4
+Ozon,Photon/ bonanza,ozon/photonbonanza,C,1,1.00,False,C:1
+Ozone,TBC,ozone/,CCC,5,0.60,True,CCC:3 C:1 D:1
+ozone,2019,ozone/2019,CCC,1,1.00,False,CCC:1
+Ozone,2020,ozone/2020,D,1,1.00,False,D:1
+Ozone,2025,ozone/2025,C,1,1.00,False,C:1
+Ozone,Alpina,ozone/alpina,C,5,1.00,True,C:5
+Ozone,Alpina 4,ozone/alpina4,C,68,0.97,True,C:66 D:2
+Ozone,Artik R,ozone/artikr,CCC,1,1.00,False,CCC:1
+ozone,buzzard 7,ozone/buzzard7,B,1,1.00,False,B:1
+Ozone,Buzz Z6,ozone/buzzz6,B,2,1.00,False,B:2
+Ozone,Buzz Z7,ozone/buzzz7,B,3,1.00,True,B:3
+Ozone,Cure 3,ozone/cure3,C,1,1.00,False,C:1
+Ozone,Delta,ozone/delta,C,1,1.00,False,C:1
+Ozone,Delta 3,ozone/delta3,C,4,1.00,True,C:4
+Ozone,Delta 4,ozone/delta4,C,41,1.00,True,C:41
+Ozone,Delta 5,ozone/delta5,C,15,1.00,True,C:15
+Ozone,E3,ozone/e3,CCC,3,1.00,True,CCC:3
+Ozone,Ennzo 3,ozone/ennzo3,CCC,1,1.00,False,CCC:1
+Ozone,Enzo,ozone/enzo,CCC,28,0.93,True,CCC:26 D:2
+Ozone,Enzo 3,ozone/enzo3,CCC,569,0.96,True,CCC:545 C:11 D:11 A:1 B:1
+Ozone,Enzo 3 L,ozone/enzo3l,CCC,1,1.00,False,CCC:1
+Ozone,Enzo 3 M,ozone/enzo3m,CCC,1,1.00,False,CCC:1
+Ozone,Enzo 3 S,ozone/enzo3s,CCC,3,1.00,True,CCC:3
+Ozone,Enzo 3 XL,ozone/enzo3xl,CCC,1,1.00,False,CCC:1
+Ozone,Foton,ozone/foton,C,2,1.00,False,C:2
+Ozone,Futon,ozone/futon,C,1,1.00,False,C:1
+Ozone,Futon turbo S,ozone/futonturbos,C,3,1.00,True,C:3
+Ozone,Geo 5,ozone/geo5,B,1,1.00,False,B:1
+Ozone,Geo 6,ozone/geo6,A,4,0.50,False,A:2 B:2
+Ozone,Geo 7,ozone/geo7,B,5,1.00,True,B:5
+Ozone,Gin,ozone/gin,C,1,1.00,False,C:1
+Ozone,GTO 3,ozone/gto3,C,1,1.00,False,C:1
+Ozone,Henzo 3,ozone/henzo3,CCC,1,1.00,False,CCC:1
+Ozone,Icepeak X-One,ozone/icepeakxone,CCC,2,0.50,False,CCC:1 B:1
+Ozone,Light,ozone/light,C,2,1.00,False,C:2
+OZONE,LIGTH,ozone/ligth,D,1,1.00,False,D:1
+Ozone,LM6,ozone/lm6,D,1,1.00,False,D:1
+Ozone,LM7,ozone/lm7,D,2,1.00,False,D:2
+Ozone,Lyght,ozone/lyght,C,122,0.98,True,C:120 D:1 CCC:1
+Ozone,Lyght L,ozone/lyghtl,D,1,1.00,False,D:1
+Ozone,Lygth,ozone/lygth,D,1,1.00,False,D:1
+ozone,Lyte,ozone/lyte,C,1,1.00,False,C:1
+Ozone,Ozone M7,ozone/m7,D,2,0.50,False,D:1 C:1
+Ozone,Mantra 7,ozone/mantra7,D,1,1.00,False,D:1
+Ozone,Ozone,ozone/ozone,C,2,1.00,False,C:2
+Ozone,Photom,ozone/photom,C,1,1.00,False,C:1
+Ozone,Photon,ozone/photon,C,595,0.99,True,C:589 CCC:3 D:2 A:1
+Ozone,Photone,ozone/photone,C,1,1.00,False,C:1
+Ozone,Photon L,ozone/photonl,C,1,1.00,False,C:1
+Ozone,Photon light,ozone/photonlight,C,1,1.00,False,C:1
+Ozone,Photon MS,ozone/photonms,C,1,1.00,False,C:1
+Ozone,Rush,ozone/rush,B,1,1.00,False,B:1
+Ozone,Rush 4,ozone/rush4,B,2,1.00,False,B:2
+Ozone,Rush 5,ozone/rush5,B,4,1.00,True,B:4
+Ozone,Rush 6,ozone/rush6,B,36,0.97,True,B:35 A:1
+Ozone,Rush six,ozone/rushsix,B,1,1.00,False,B:1
+Ozone,swifsix,ozone/swifsix,B,1,1.00,False,B:1
+Ozone,Swift 4,ozone/swift4,B,3,1.00,True,B:3
+Ozone,Swift 5,ozone/swift5,B,3,1.00,True,B:3
+Ozone,Swift 6,ozone/swift6,B,35,1.00,True,B:35
+Ozone,SwiftMax2,ozone/swiftmax2,B,1,1.00,False,B:1
+Ozone,SwiftSix,ozone/swiftsix,B,12,1.00,True,B:12
+Ozone,Volt 5,ozone/volt5,C,2,1.00,False,C:2
+Ozone,Zeno,ozone/zeno,D,18,0.94,True,D:17 C:1
+OZONE,zeno11,ozone/zeno11,D,1,1.00,False,D:1
+Ozone,Zeno 2,ozone/zeno2,D,346,0.93,True,D:323 C:11 CCC:10 A:2
+ozone,zeno 3,ozone/zeno3,CCC,2,1.00,False,CCC:2
+Ozone,Zeno II,ozone/zenoii,D,7,1.00,True,D:7
+Ozone,Zeno II ML,ozone/zenoiiml,D,1,1.00,False,D:1
+Ozone,Zeno ll,ozone/zenoll,D,1,1.00,False,D:1
+Ozone,Zeolight,ozone/zeolight,D,1,1.00,False,D:1
+Ozone,Zeolight2,ozone/zeolight2,D,2,1.00,False,D:2
+Ozone,Zeolite,ozone/zeolite,D,6,1.00,True,D:6
+Ozone,Zeolite 2,ozone/zeolite2,D,3,1.00,True,D:3
+Ozone,Zeolite 2 GT,ozone/zeolite2gt,D,13,0.92,True,D:12 C:1
+Ozone,Zeolite GT,ozone/zeolitegt,D,6,1.00,True,D:6
+Ozone,Zeolite GT 2,ozone/zeolitegt2,D,6,1.00,True,D:6
+Ozone,ZOOM X2C LT,ozone/zoomx2clt,C,1,1.00,False,C:1
+Ozone paraglider,Rush 6,ozoneparaglider/rush6,B,1,1.00,False,B:1
+Ozone paragliders,Enzo 3,ozoneparagliders/enzo3,CCC,1,1.00,False,CCC:1
+OZONNE,enzo3,ozonne/enzo3,CCC,1,1.00,False,CCC:1
+ozono,Photon,ozono/photon,C,1,1.00,False,C:1
+PHI,Allegro,phi/allegro,C,4,0.75,True,C:3 B:1
+Phi,Allegro light,phi/allegrolight,C,4,1.00,True,C:4
+PHI,Allegro X-Alps,phi/allegroxalps,C,5,1.00,True,C:5
+Phi,Beat,phi/beat,B,3,1.00,True,B:3
+Phi,Beat 2,phi/beat2,B,3,1.00,True,B:3
+Phi,Beat Light,phi/beatlight,B,2,1.00,False,B:2
+Phi,Maestro,phi/maestro,B,6,1.00,True,B:6
+Phi,Maestro 2,phi/maestro2,B,20,1.00,True,B:20
+Phi,Maestro 2 light,phi/maestro2light,B,15,1.00,True,B:15
+Phi,Maestro 3,phi/maestro3,B,2,1.00,False,B:2
+PHI,Maestro 3 Light,phi/maestro3light,B,1,1.00,False,B:1
+Phi,Maestro X alps,phi/maestroxalps,B,4,1.00,True,B:4
+Phi,Meastro,phi/meastro,B,1,1.00,False,B:1
+Phi,Scala 2,phi/scala2,C,21,1.00,True,C:21
+PHI,Scala 2 20,phi/scala220,C,1,1.00,False,C:1
+Phi,Scala 2 Light,phi/scala2light,C,5,1.00,True,C:5
+Phi,Scala X Alps,phi/scalaxalps,D,1,1.00,False,D:1
+Phi,Scalia 2,phi/scalia2,C,1,1.00,False,C:1
+Phi,Symphonia 2,phi/symphonia2,A,3,1.00,True,A:3
+Phi,Symphonia II Lite,phi/symphoniaiilite,A,1,1.00,False,A:1
+Phi,Tenor2,phi/tenor2,B,1,1.00,False,B:1
+Photon,Ozone,photon/ozone,C,1,1.00,False,C:1
+Qzone,Photon,qzone/photon,C,2,1.00,False,C:2
+Rush 6,Ozono,rush6/ozono,B,1,1.00,False,B:1
+SKY,Apollo2,sky/apollo2,B,1,1.00,False,B:1
+Sky,Merlin,sky/merlin,C,9,1.00,True,C:9
+Sky,Merlin L,sky/merlinl,C,1,1.00,False,C:1
+Sky Paragliders,Apollo 2,skyparagliders/apollo2,B,2,1.00,False,B:2
+Sky paragliders,Merlin,skyparagliders/merlin,C,6,1.00,True,C:6
+Skygliders,Merlin,skygliders/merlin,C,1,1.00,False,C:1
+Skywalk,Arak,skywalk/arak,B,4,1.00,True,B:4
+Skywalk,Arak 2,skywalk/arak2,B,1,1.00,False,B:1
+skywalk,arak air,skywalk/arakair,B,2,1.00,False,B:2
+Skywalk,Arriba,skywalk/arriba,B,1,1.00,False,B:1
+Skywalk,Cayenne,skywalk/cayenne,C,1,1.00,False,C:1
+Skywalk,Cayenne 5,skywalk/cayenne5,C,2,1.00,False,C:2
+Skywalk,Cayenne 6,skywalk/cayenne6,C,1,1.00,False,C:1
+Skywalk,Chili 4,skywalk/chili4,B,1,1.00,False,B:1
+Skywalk,Chili 5,skywalk/chili5,B,6,1.00,True,B:6
+Skywalk,Chilli 5,skywalk/chilli5,B,6,1.00,True,B:6
+Skywalk,Cumeo,skywalk/cumeo,B,3,1.00,True,B:3
+Skywalk,Cumeo 2,skywalk/cumeo2,B,4,1.00,True,B:4
+Skywalk,Masala 4,skywalk/masala4,A,1,1.00,False,A:1
+Skywalk,Mint,skywalk/mint,C,77,1.00,True,C:77
+Skywalk,Mint 95,skywalk/mint95,C,1,1.00,False,C:1
+Skywalk,Mint ML,skywalk/mintml,C,1,1.00,False,C:1
+Skywalk,Poison,skywalk/poison,D,3,0.67,True,D:2 CCC:1
+Skywalk,Poison 4,skywalk/poison4,D,6,1.00,True,D:6
+Skywalk,Sage,skywalk/sage,C,12,1.00,True,C:12
+Skywalk,Spice,skywalk/spice,B,1,1.00,False,B:1
+Skywalk,XAlps5,skywalk/xalps5,D,3,1.00,True,D:3
+SOL,"LT""",sol/lt,C,1,1.00,False,C:1
+Sol,LT2,sol/lt2,C,1,1.00,False,C:1
+SOL,TR27,sol/tr27,CCC,1,1.00,False,CCC:1
+Supair,Leaf,supair/leaf,B,1,1.00,False,B:1
+Supair,Savage,supair/savage,C,2,1.00,False,C:2
+Supair,Wild,supair/wild,CCC,1,1.00,False,CCC:1
+Swing,Arcus 2 RS,swing/arcus2rs,B,2,1.00,False,B:2
+Swing,Libra,swing/libra,D,1,1.00,False,D:1
+Swing,Libra RS,swing/librars,C,7,1.00,True,C:7
+Swing,Libra RS L,swing/librarsl,C,1,1.00,False,C:1
+Swing,Nyos,swing/nyos,B,1,1.00,False,B:1
+Swing,Nyos 2RS,swing/nyos2rs,B,1,1.00,False,B:1
+Swing,Nyos RS,swing/nyosrs,B,3,1.00,True,B:3
+Swing,Nyos Rs2,swing/nyosrs2,B,1,1.00,False,B:1
+Swing,Sphera,swing/sphera,D,1,1.00,False,D:1
+Swing,Sphera RS,swing/spherars,D,1,1.00,False,D:1
+Swing,Stellar RS,swing/stellarrs,B,9,1.00,True,B:9
+Swing,StellaRS,swing/stellars,B,2,1.00,False,B:2
+TBA,TBA,tba/tba,B,1,1.00,False,B:1
+TBC,TBC,/,D,2,1.00,False,D:2
+TBC - Axis,TBC - Vega,axis/vega,C,1,1.00,False,C:1
+TBC - skywall,TBC - kayene,skywall/kayene,C,1,1.00,False,C:1
+Triple 7,Rook4,triple7/rook4,B,1,1.00,False,B:1
+Triple Seven,Gambit,tripleseven/gambit,CCC,3,1.00,True,CCC:3
+Triple Seven,Knight,tripleseven/knight,B,1,1.00,False,B:1
+Triple Seven,Queen 3,tripleseven/queen3,C,3,1.00,True,C:3
+Triple Seven,Rook 4,tripleseven/rook4,B,2,1.00,False,B:2
+U Turn,Vison,uturn/vison,B,1,1.00,False,B:1
+UP,Guru,up/guru,CCC,1,1.00,False,CCC:1
+UP,Kangri,up/kangri,B,1,1.00,False,B:1
+Up,Kangri X,up/kangrix,B,1,1.00,False,B:1
+UP,Meru,up/meru,D,9,1.00,True,D:9
+UP,Meru 2,up/meru2,D,5,1.00,True,D:5
+UP,Summit X,up/summitx,B,3,1.00,True,B:3
+UP,Trango,up/trango,C,1,1.00,False,C:1
+UP,Trango X,up/trangox,C,16,1.00,True,C:16
+UP,Trango XC3,up/trangoxc3,C,1,1.00,False,C:1
+Uturn,Crossrock,uturn/crossrock,B,2,1.00,False,B:2
+WAY,Ruby2,way/ruby2,B,2,1.00,False,B:2
+woody valley,xr7,woodyvalley/xr7,B,1,1.00,False,B:1
+Zeno 2,2023,zeno2/2023,CCC,1,1.00,False,CCC:1
+Zoom,X2C,zoom/x2c,C,14,0.93,True,C:13 B:1
+Zoom,X2C LT,zoom/x2clt,C,1,1.00,False,C:1
+오존,엔조3,/3,CCC,3,1.00,True,CCC:3
