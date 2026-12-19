@@ -23,8 +23,19 @@ RANK_BANDS = [(1, 300, "top 300"), (301, 1500, "301-1500"), (1501, 99998, "1501+
 UNRANKED_SENTINEL = 99999  # Airtribune's value for a pilot with no CIVL ranking
 MAJORITY_MIN_ENTRIES = 3
 MAJORITY_MIN_SHARE = 0.6
+# Spellings of one maker that normalising alone does not join.
+MAKER_ALIASES = {"ozon": "ozone", "nuviuk": "niviuk", "tripleseven": "777"}
+MAKER_SUFFIXES = ("paragliders", "gliders", "international")
 # Spellings of one model that normalising alone does not join.
 ALIASES = {
+    ("ozone", "zenoll"): "zeno2",
+    ("ozone", "zeno1"): "zeno",
+    ("ozone", "zeo2gt"): "zeolite2gt",
+    ("ozone", "zeolitegt2"): "zeolite2gt",
+    ("ozone", "zeolight2gt"): "zeolite2gt",
+    ("ozone", "zeolight2"): "zeolite2",
+    ("flow", "xcr2"): "xcracer2",
+    ("advance", "uls"): "omegauls",
     ("niviuk", "xone"): "icepeakxone",
     ("niviuk", "x1"): "icepeakxone",
     ("niviuk", "icepeakx1"): "icepeakxone",
@@ -55,6 +66,10 @@ def compact(s: str) -> str:
 
 def model_key(row: dict) -> tuple[str, str]:
     man = compact(row["glider_manufacturer"])
+    for suffix in MAKER_SUFFIXES:
+        if man.endswith(suffix) and len(man) > len(suffix):
+            man = man[: -len(suffix)]
+    man = MAKER_ALIASES.get(man, man)
     model = compact(row["glider_model"])
     if man and model.startswith(man) and len(model) > len(man):
         model = model[len(man):]
@@ -125,6 +140,13 @@ def main() -> int:
             w.writerow([v["manufacturer"], v["model"], "/".join(k), v["class"], v["entries"],
                         f"{v['agreement']:.2f}", v["trusted"], v["labels"]])
 
+    # Line count per model, hand-kept in data/glider_lines.csv with a source per row.
+    lines_path = srcs[0].parent / "glider_lines.csv"
+    lines = {}
+    if lines_path.exists():
+        for lr in csv.DictReader(lines_path.open(encoding="utf-8")):
+            lines[tuple(lr["model_key"].split("/", 1))] = lr["lines"]
+
     overridden, filled = Counter(), 0
     for r in rows:
         r["cls"] = r["label_cls"]
@@ -136,6 +158,8 @@ def main() -> int:
                 filled += 1
             r["cls"] = info["class"]
 
+    for r in rows:
+        r["lines"] = lines.get(model_key(r), "") if r["glider_model"] else ""
     entries = [r for r in rows if r["status"] != "wind_dummy"]
     total = len(entries)
     by_cls = defaultdict(list)
@@ -185,6 +209,34 @@ def main() -> int:
             out.append(f"| {season} | {len({r['event_slug'] for r in rs})} | {len(rs)} | " +
                        " | ".join(pct(c[k], len(rs)) for k in CLASSES) +
                        f" | {med['D']} | {med['CCC']} |")
+
+    # EN-D split by line count: modern two-liners may sit much closer to CCC.
+    d_rows = by_cls.get("D", [])
+    out.append("\n## EN-D by line count\n")
+    out.append(f"Line counts come from `{lines_path.name}`, kept by hand with a source per "
+               "model.\n")
+    out.append("| EN-D | Entries | Share of D | Pilots | Median rank | Middle half of ranks |")
+    out.append("| --- | --- | --- | --- | --- | --- |")
+    for label, val in (("two-liner", "2"), ("three-liner", "3"), ("line count unknown", "")):
+        rs = [r for r in d_rows if r["lines"] == val]
+        ranks = sorted(r["rank"] for r in rs if r["rank"] is not None)
+        q = statistics.quantiles(ranks, n=4) if len(ranks) >= 4 else []
+        out.append(f"| {label} | {len(rs)} | {pct(len(rs), len(d_rows))} | "
+                   f"{len({r['civl_id'] for r in rs if r['civl_id']})} | "
+                   f"{f'{statistics.median(ranks):.0f}' if ranks else 'n/a'} | "
+                   f"{f'{q[0]:.0f} to {q[2]:.0f}' if q else 'n/a'} |")
+    if len(seasons) > 1:
+        out.append("\n| Season | D entries | Two-liner | Three-liner | Unknown |")
+        out.append("| --- | --- | --- | --- | --- |")
+        for season in seasons:
+            rs = [r for r in d_rows if r["season"] == season]
+            c = Counter(r["lines"] for r in rs)
+            out.append(f"| {season} | {len(rs)} | {pct(c['2'], len(rs))} | "
+                       f"{pct(c['3'], len(rs))} | {pct(c[''], len(rs))} |")
+    unknown = Counter(" ".join(model_key(r)).strip() or "model not given"
+                      for r in d_rows if not r["lines"])
+    out.append("\nMost common EN-D models with no line count yet: " + ", ".join(
+        f"{m} ({n})" for m, n in unknown.most_common(8)) + "\n")
 
     # Pilots seen on more than one class: each is their own control in part 2.
     by_pilot = defaultdict(list)

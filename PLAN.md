@@ -30,7 +30,9 @@ The correction rests on two ideas:
 
 - **CCC**: CIVL Competition Class.
 - **EN-D**: certified EN D. Split into two-liners and three-liners, since modern
-  two-liner EN-D wings may sit much closer to CCC than older EN-D wings do.
+  two-liner EN-D wings may sit much closer to CCC than older EN-D wings do. In
+  2023 to 2026 competitions 94% of EN-D entries were two-liners, so competition data
+  can only answer the question for two-liner EN-D; three-liners would need XContest.
 - Map each glider model, and the year it was made, to its class with a lookup table built
   from manufacturer and certification data. Results list the glider model, not its class.
 
@@ -118,5 +120,5 @@ automated collection.
 2. Ask CIVL for competition results data, since civlcomps.org is closed to automated
    access.
 3. Ask XContest and DHV for data access.
-4. Mark two-liner EN-D models in the glider lookup.
+4. Check the line counts marked "not checked" in `data/glider_lines.csv`.
 5. Add seasons before 2023 if part 2 needs more pilots who changed class.

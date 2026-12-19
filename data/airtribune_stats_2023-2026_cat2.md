@@ -4,8 +4,8 @@
 - Events with a pilot list: 150
 - Registrations: 14442; pilots after removing wind dummies: 14433
 - Unique pilots by CIVL ID: 4055; entries with no CIVL ID: 103
-- Distinct glider models after normalising: 814
-- Entries whose own class label was replaced by their model's majority class: 378 (D to CCC: 71, C to D: 69, CCC to D: 65, B to C: 50, C to CCC: 42, D to C: 40, CCC to C: 11, C to B: 8, A to B: 8, B to D: 5, B to CCC: 3, A to C: 2, A to D: 2, A to CCC: 1, D to B: 1)
+- Distinct glider models after normalising: 747
+- Entries whose own class label was replaced by their model's majority class: 384 (D to CCC: 76, C to D: 69, CCC to D: 65, B to C: 50, C to CCC: 42, D to C: 40, CCC to C: 11, C to B: 8, A to B: 8, B to D: 5, B to CCC: 3, A to C: 2, A to D: 2, CCC to B: 1, A to CCC: 1, D to B: 1)
 - Entries with no label, given their model's class: 1
 - Entries whose class is still unknown: 0
 - CIVL ranking is the ranking when the page was fetched (December 2026), not at the event.
@@ -15,10 +15,10 @@
 | Class | Entries | Share | Unique pilots | Ranked | Median rank | Middle half of ranks |
 | --- | --- | --- | --- | --- | --- | --- |
 | A | 30 | 0% | 21 | 10 | 4648 | 4348 to 6264 |
-| B | 1569 | 11% | 923 | 865 | 3766 | 2796 to 4968 |
+| B | 1570 | 11% | 924 | 865 | 3766 | 2796 to 4968 |
 | C | 6260 | 43% | 2029 | 5307 | 1704 | 905 to 2956 |
-| D | 2861 | 20% | 1116 | 2533 | 1155 | 616 to 2044 |
-| CCC | 3713 | 26% | 896 | 3519 | 351 | 145 to 757 |
+| D | 2856 | 20% | 1116 | 2528 | 1156 | 618 to 2046 |
+| CCC | 3717 | 26% | 895 | 3524 | 351 | 145 to 757 |
 | unknown | 0 | 0% | 0 | 0 | n/a | n/a |
 
 ## Season by season
@@ -28,7 +28,27 @@
 | 2023 | 43 | 3918 | 0% | 13% | 33% | 27% | 26% | 1215 | 459 |
 | 2024 | 35 | 3421 | 0% | 11% | 41% | 21% | 27% | 1073 | 324 |
 | 2025 | 36 | 3612 | 0% | 12% | 47% | 16% | 24% | 1168 | 306 |
-| 2026 | 36 | 3482 | 0% | 7% | 52% | 14% | 27% | 1060 | 324 |
+| 2026 | 36 | 3482 | 0% | 7% | 52% | 14% | 27% | 1071 | 326 |
+
+## EN-D by line count
+
+Line counts come from `glider_lines.csv`, kept by hand with a source per model.
+
+| EN-D | Entries | Share of D | Pilots | Median rank | Middle half of ranks |
+| --- | --- | --- | --- | --- | --- |
+| two-liner | 2673 | 94% | 1029 | 1119 | 611 to 1954 |
+| three-liner | 55 | 2% | 30 | 2336 | 1519 to 3548 |
+| line count unknown | 128 | 4% | 106 | 1903 | 715 to 3039 |
+
+| Season | D entries | Two-liner | Three-liner | Unknown |
+| --- | --- | --- | --- | --- |
+| 2023 | 1077 | 92% | 4% | 4% |
+| 2024 | 716 | 95% | 2% | 3% |
+| 2025 | 585 | 95% | 1% | 4% |
+| 2026 | 478 | 93% | 0% | 7% |
+
+Most common EN-D models with no line count yet: model not given (7), skywalk poison (7), gin puma (3), macpara magus2020 (3), macpara magus (3), advance omegaxalps2 (2), triple7 777king2 (2), gin gto2 (2)
+
 
 ## Pilots who flew more than one class
 
@@ -51,9 +71,9 @@ Each such pilot can be compared with themselves, which removes skill better than
 
 ## Most flown models, D and CCC
 
-**D:** Ozone Zeno 2 (1644), Ozone Zeno (162), Flow XCRacer2 (99), Niviuk Peak 5 (91), Niviuk Peak 6 (86), BGD Diva 2 (71), Gin Leopard (59), UP Meru (58), Ozone Zeolite GT (49), Ozone Mantra 7 (40), Ozone Zeolite 2 GT (33), Flow XC-Racer (25)
+**D:** Ozone Zeno 2 (1657), Ozone Zeno (167), Flow XCRacer2 (112), Niviuk Peak 5 (91), Niviuk Peak 6 (86), BGD Diva 2 (71), Gin Leopard (66), UP Meru (58), Ozone Zeolite 2 GT (58), Ozone Zeolite GT (49), Ozone Mantra 7 (40), Flow XC-Racer (26)
 
-**CCC:** Ozone Enzo 3 (2344), Niviuk Icepeak X-One (697), Gin Boomerang 12 (210), Ozone Enzo (110), Flow Spectra 2 (45), Flow Spectra (18), UP Guru (17), Gin Boomerang 13 (17), Flow Spectra3 (12), Niviuk Evox (10), Ozone Enzo 2 (9), Ozone Icepeak X-One (9)
+**CCC:** Ozone Enzo 3 (2356), Niviuk Icepeak X-One (701), Gin Boomerang 12 (220), Ozone Enzo (110), Flow Spectra 2 (48), Gin Boomerang 13 (22), Flow Spectra (21), UP Guru (18), Flow Spectra3 (12), Niviuk Evox (10), Ozone Enzo 2 (9), Ozone Icepeak X-One (9)
 
 ## Entries per event
 
@@ -65,7 +85,7 @@ Each such pilot can be compared with themselves, which removes skill better than
 | open-chiquimula-2023 | 2023-01-22 | GUA | 31 | 13 | 3 |
 | flow-corryong-pg-open-2023 | 2023-01-28 | AUS | 80 | 26 | 16 |
 | americas2023 | 2023-01-29 | COL | 150 | 61 | 61 |
-| kontum-open-2023 | 2023-02-03 | VIE | 50 | 11 | 6 |
+| kontum-open-2023 | 2023-02-03 | VIE | 50 | 11 | 5 |
 | bright-open-2023 | 2023-02-11 | AUS | 94 | 26 | 14 |
 | open-trujillo-2023 | 2023-02-11 | VEN | 32 | 16 | 6 |
 | belgian-ardenne-paragliding-open-2023 | 2023-03-04 | BEL | 22 | 3 | 2 |
@@ -179,19 +199,19 @@ Each such pilot can be compared with themselves, which removes skill better than
 | openacional2026 | 2026-01-17 | COL | 130 | 26 | 44 |
 | copa-niviuk-2026-iii-edicion | 2026-01-25 | COL | 130 | 25 | 86 |
 | copadelasamericas2026 | 2026-02-02 | COL | 130 | 18 | 63 |
-| bwo2026 | 2026-02-10 | COL | 129 | 21 | 67 |
+| bwo2026 | 2026-02-10 | COL | 129 | 20 | 68 |
 | 1st-copa-dedalos-piedechinche-2026 | 2026-02-17 | COL | 30 | 5 | 1 |
 | corryong-pg-open-2026 | 2026-02-21 | AUS | 66 | 20 | 15 |
 | vv-open-2026 | 2026-03-12 | SLO | 83 | 20 | 38 |
-| mtg2026 | 2026-04-01 | ITA | 130 | 11 | 115 |
-| civl2026 | 2026-04-20 | ITA | 119 | 31 | 45 |
+| mtg2026 | 2026-04-01 | ITA | 130 | 10 | 116 |
+| civl2026 | 2026-04-20 | ITA | 119 | 30 | 46 |
 | srs-anzac-manilla-2026-test-event | 2026-04-24 | AUS | 21 | 0 | 0 |
 | mosel-trophy-2026 | 2026-05-01 | GER | 82 | 19 | 26 |
 | nrw-cup-3-sauerland-2026 | 2026-05-06 | GER | 107 | 26 | 22 |
 | dragon-hike-and-fly-26 | 2026-05-15 | GBR | 60 | 9 | 0 |
 | srs-2026-2 | 2026-05-23 | ITA | 130 | 0 | 0 |
 | srs-2026-3 | 2026-06-06 | SLO | 122 | 0 | 0 |
-| rs-paragliding | 2026-06-11 | ITA | 36 | 10 | 11 |
+| rs-paragliding | 2026-06-11 | ITA | 36 | 9 | 12 |
 | ozone-chelan-open-2026 | 2026-06-13 | USA | 130 | 1 | 0 |
 | no2026 | 2026-06-14 | SLO | 119 | 0 | 0 |
 | xl26-2day | 2026-06-18 | GBR | 35 | 12 | 0 |
@@ -200,7 +220,7 @@ Each such pilot can be compared with themselves, which removes skill better than
 | nn2026 | 2026-07-05 | ITA | 129 | 20 | 34 |
 | skydreamers2026 | 2026-07-05 | ROU | 45 | 6 | 9 |
 | pao2026 | 2026-07-08 | FRA | 98 | 25 | 45 |
-| alpen-cup-2026 | 2026-07-15 | ITA | 131 | 29 | 92 |
+| alpen-cup-2026 | 2026-07-15 | ITA | 131 | 28 | 93 |
 | srs-2026-4 | 2026-07-18 | FRA | 126 | 1 | 0 |
 | xxii-copa-piedechinche-open-fai2-2026 | 2026-08-07 | COL | 33 | 2 | 13 |
 | srs-2026-5 | 2026-08-22 | ESP | 116 | 0 | 0 |

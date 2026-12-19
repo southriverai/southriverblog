@@ -1,0 +1,39 @@
+model_key,model,lines,source
+ozone/zeno2,Ozone Zeno 2,2,not checked
+ozone/zeno,Ozone Zeno,2,not checked
+up/zeno2,Ozone Zeno 2 (entered under UP),2,not checked
+flow/xcracer2,Flow XC Racer 2,2,not checked
+flow/xcracer,Flow XC Racer,2,not checked
+flow/xcrace,Flow XC Racer (version not given; both are two-liners),2,not checked
+niviuk/peak4,Niviuk Peak 4,2,not checked
+niviuk/peak5,Niviuk Peak 5,2,not checked
+niviuk/peak6,Niviuk Peak 6,2,not checked
+niviuk/klimber2p,Niviuk Klimber 2P,2,not checked
+niviuk/klimber3p,Niviuk Klimber 3P,2,not checked
+niviuk/icepeak6,Niviuk Icepeak 6,2,not checked
+bgd/diva2,BGD Diva 2,2,not checked
+gin/leopard,Gin Leopard,2,not checked
+up/meru,UP Meru,2,not checked
+up/meru2,UP Meru 2,2,not checked
+ozone/zeolite,Ozone Zeolite,2,not checked
+ozone/zeolitegt,Ozone Zeolite GT,2,not checked
+ozone/zeolite2,Ozone Zeolite 2,2,not checked
+ozone/zeolite2gt,Ozone Zeolite 2 GT,2,not checked
+ozone/zalps,Ozone Z-Alps,2,not checked
+ozone/mantra7,Ozone Mantra M7,3,checked: https://xcmag.com/paraglider-reviews/ozone-mantra-m7-review-en-d/
+ozone/lm7,Ozone LM7,3,checked: https://flybubble.com/ozone-lm7
+ozone/mantra6,Ozone Mantra M6,3,not checked
+skywalk/xalps4,Skywalk X-Alps 4,2,not checked
+skywalk/xalps5,Skywalk X-Alps 5,2,not checked
+skywalk/poison4,Skywalk Poison 4,2,checked: https://xcmag.com/news/gear-news/skywalk-announce-poison4-en-d/
+advance/omegaxalps,Advance Omega X-Alps,2,not checked
+advance/omegaxalps3,Advance Omega X-Alps 3,2,not checked
+advance/omegaxalps4,Advance Omega X-Alps 4,2,not checked
+advance/omegauls,Advance Omega ULS,2,not checked
+advance/omega8,Advance Omega 8,3,not checked
+nova/xenon,Nova Xenon,2,checked: https://www.nova.eu/en/gliders/xenon/
+nova/xenon2,Nova Xenon 2,2,not checked
+777/king2,777 King 2,2,not checked
+davinci/xchord,Davinci Xchord,2,checked: https://www.paradrive.ru/upload/iblock/78f/78f5f74c38181b048a6c2fb01efb7225.pdf
+swing/sphera,Swing Sphera RS,2,checked: https://paraglidingequipment.com/swing-sphera-rs-en-d-two-liner/
+swing/sphera2,Swing Sphera 2 RS,2,checked: https://xcmag.com/?p=131453
