@@ -118,5 +118,5 @@ automated collection.
 2. Ask CIVL for competition results data, since civlcomps.org is closed to automated
    access.
 3. Ask XContest and DHV for data access.
-4. Add the 2023, 2024 and 2026 seasons to the registration data.
-5. Mark two-liner EN-D models in the glider lookup.
+4. Mark two-liner EN-D models in the glider lookup.
+5. Add seasons before 2023 if part 2 needs more pilots who changed class.

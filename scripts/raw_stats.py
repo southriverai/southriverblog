@@ -1,8 +1,9 @@
 """Build the glider class lookup and first raw statistics from registration CSVs.
 
-Usage: python3.11 scripts/raw_stats.py data/airtribune_registrations_2025_cat2.csv
+Usage: python3.11 scripts/raw_stats.py data/airtribune_registrations_*_cat2.csv
 
-Writes data/glider_classes.csv and a markdown report beside the input file.
+Writes data/glider_classes.csv and a markdown report beside the input files. With
+several files (one per season) the report covers them together, season by season.
 
 Pilots type their glider and its class themselves, so both are noisy. Model names are
 normalised (case, spaces, hyphens, a "TBC" prefix, the maker's name repeated), and an
@@ -27,6 +28,12 @@ ALIASES = {
     ("niviuk", "xone"): "icepeakxone",
     ("niviuk", "x1"): "icepeakxone",
     ("niviuk", "icepeakx1"): "icepeakxone",
+    ("niviuk", "iceapeakxone"): "icepeakxone",
+    ("gin", "boom12"): "boomerang12",
+    ("gin", "b12"): "boomerang12",
+    ("gin", "boom13"): "boomerang13",
+    ("ozone", "e3"): "enzo3",
+    ("ozone", "zenoii"): "zeno2",
 }
 
 
@@ -97,17 +104,19 @@ def build_lookup(rows: list[dict]) -> dict:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         print(__doc__)
         return 2
-    src = Path(sys.argv[1])
-    rows = list(csv.DictReader(src.open(encoding="utf-8")))
+    srcs = sorted(Path(a) for a in sys.argv[1:])
+    rows = [r for src in srcs for r in csv.DictReader(src.open(encoding="utf-8"))]
+    seasons = sorted({r["start_date"][:4] for r in rows})
     for r in rows:
+        r["season"] = r["start_date"][:4]
         r["label_cls"] = norm_class(r["glider_certification"])
         r["rank"] = rank_of(r["civl_ranking_at_fetch"])
 
     lookup = build_lookup(rows)
-    lookup_path = src.parent / "glider_classes.csv"
+    lookup_path = srcs[0].parent / "glider_classes.csv"
     with lookup_path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["manufacturer", "model", "model_key", "class", "entries",
@@ -133,7 +142,8 @@ def main() -> int:
     for r in entries:
         by_cls[r["cls"] or "unknown"].append(r)
 
-    out = [f"# Raw statistics: {src.name}\n"]
+    out = [f"# Raw statistics: {', '.join(src.name for src in srcs)}\n"]
+    out.append(f"- Seasons: {', '.join(seasons)}")
     out.append(f"- Events with a pilot list: {len({r['event_slug'] for r in rows})}")
     out.append(f"- Registrations: {len(rows)}; pilots after removing wind dummies: {total}")
     out.append(f"- Unique pilots by CIVL ID: {len({r['civl_id'] for r in entries if r['civl_id']})}; "
@@ -159,6 +169,55 @@ def main() -> int:
                    f"{statistics.median(ranks):.0f} | " if ranks else
                    f"| {cls} | {len(rs)} | {pct(len(rs), total)} | 0 | 0 | n/a | ")
         out[-1] += f"{q[0]:.0f} to {q[2]:.0f} |" if q else "n/a |"
+
+    if len(seasons) > 1:
+        out.append("\n## Season by season\n")
+        out.append("| Season | Events | Entries | " + " | ".join(CLASSES) +
+                   " | Median rank D | Median rank CCC |")
+        out.append("| --- | --- | --- | " + " | ".join("---" for _ in CLASSES) + " | --- | --- |")
+        for season in seasons:
+            rs = [r for r in entries if r["season"] == season]
+            c = Counter(r["cls"] for r in rs)
+            med = {}
+            for cls in ("D", "CCC"):
+                ranks = [r["rank"] for r in rs if r["cls"] == cls and r["rank"] is not None]
+                med[cls] = f"{statistics.median(ranks):.0f}" if ranks else "n/a"
+            out.append(f"| {season} | {len({r['event_slug'] for r in rs})} | {len(rs)} | " +
+                       " | ".join(pct(c[k], len(rs)) for k in CLASSES) +
+                       f" | {med['D']} | {med['CCC']} |")
+
+    # Pilots seen on more than one class: each is their own control in part 2.
+    by_pilot = defaultdict(list)
+    for r in entries:
+        if r["civl_id"] and r["cls"]:
+            by_pilot[r["civl_id"]].append(r)
+    out.append("\n## Pilots who flew more than one class\n")
+    out.append("Each such pilot can be compared with themselves, which removes skill "
+               "better than the CIVL ranking can.\n")
+    out.append("| Classes | Pilots | Moved up (first entry on the lower class) | "
+               "Moved down | Both in one season |")
+    out.append("| --- | --- | --- | --- | --- |")
+    for lo, hi in (("C", "D"), ("D", "CCC"), ("C", "CCC")):
+        up = down = same = 0
+        for rs in by_pilot.values():
+            lo_rs = [r for r in rs if r["cls"] == lo]
+            hi_rs = [r for r in rs if r["cls"] == hi]
+            if not lo_rs or not hi_rs:
+                continue
+            first_lo = min(r["start_date"] for r in lo_rs)
+            first_hi = min(r["start_date"] for r in hi_rs)
+            if {r["season"] for r in lo_rs} & {r["season"] for r in hi_rs}:
+                same += 1
+            if first_lo < first_hi:
+                up += 1
+            elif first_hi < first_lo:
+                down += 1
+        n = up + down + sum(
+            1 for rs in by_pilot.values()
+            if any(r["cls"] == lo for r in rs) and any(r["cls"] == hi for r in rs)
+            and min(r["start_date"] for r in rs if r["cls"] == lo)
+            == min(r["start_date"] for r in rs if r["cls"] == hi))
+        out.append(f"| {lo} and {hi} | {n} | {up} | {down} | {same} |")
 
     out.append("\n## Class share by CIVL ranking band\n")
     bands = [name for _, _, name in RANK_BANDS] + ["unranked"]
@@ -186,7 +245,9 @@ def main() -> int:
         c = Counter(r["cls"] for r in rs)
         out.append(f"| {slug} | {start} | {country} | {len(rs)} | {c['D']} | {c['CCC']} |")
 
-    report = src.with_name(src.stem.replace("registrations", "stats") + ".md")
+    name = (srcs[0].stem.replace("registrations", "stats") if len(srcs) == 1 else
+            f"airtribune_stats_{seasons[0]}-{seasons[-1]}_cat2")
+    report = srcs[0].with_name(name + ".md")
     report.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {lookup_path.name} ({len(lookup)} models) and {report.name}")
     return 0

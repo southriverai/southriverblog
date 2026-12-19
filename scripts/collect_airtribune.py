@@ -10,6 +10,7 @@ Usage: python3.11 scripts/collect_airtribune.py --year 2025
 
 import argparse
 import csv
+import datetime
 import json
 import re
 import sys
@@ -65,10 +66,12 @@ def select_events(html: str, year: str, category: int) -> list[dict]:
     if lists is None:
         raise RuntimeError("Event list not found on /events/past; the page layout changed")
     events = [e for v in lists.values() if isinstance(v, dict) for e in v.get("content", [])]
+    today = datetime.date.today().isoformat()  # only events that have finished
     seen, picked = set(), []
     for e in events:
         if (e["start_date"].startswith(year) and e["sport"] == SPORT_PARAGLIDING
-                and e["fai_category"] == category and e["url"] not in seen):
+                and e["fai_category"] == category and e["url"] not in seen
+                and e["end_date"] < today):
             seen.add(e["url"])
             picked.append(e)
     return picked

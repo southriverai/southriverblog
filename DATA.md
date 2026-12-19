@@ -4,9 +4,9 @@
 
 | File | What it is | How it was made |
 | --- | --- | --- |
-| `data/airtribune_registrations_2025_cat2.csv` | One row per pilot entry in 36 FAI Category 2 paragliding events on Airtribune in 2025: CIVL ID, CIVL ranking, gender, glider maker, model, size and certification. No names | `python3.11 scripts/collect_airtribune.py --year 2025` |
-| `data/glider_classes.csv` | Glider model to class lookup: each normalised model, its majority class, how many entries agree and whether that is trusted | `python3.11 scripts/raw_stats.py data/airtribune_registrations_2025_cat2.csv` |
-| `data/airtribune_stats_2025_cat2.md` | First raw statistics: class share, CIVL ranking per class, class share by ranking band, most flown D and CCC models, entries per event | Same command |
+| `data/airtribune_registrations_<year>_cat2.csv`, 2023 to 2026 | One row per pilot entry in FAI Category 2 paragliding events on Airtribune that have finished: CIVL ID, CIVL ranking, gender, glider maker, model, size and certification. No names | `python3.11 scripts/collect_airtribune.py --year <year>` |
+| `data/glider_classes.csv` | Glider model to class lookup: each normalised model, its majority class, how many entries agree and whether that is trusted | `python3.11 scripts/raw_stats.py data/airtribune_registrations_20*_cat2.csv` |
+| `data/airtribune_stats_2023-2026_cat2.md` | Raw statistics: class share, CIVL ranking per class, season by season, pilots who flew more than one class, class share by ranking band, most flown D and CCC models, entries per event | Same command |
 
 The page cache in `data/raw/` is not committed. Rerunning the collector uses the cache
 unless `--refresh` is passed.
@@ -18,26 +18,37 @@ unless `--refresh` is passed.
 - **The CIVL ranking is the one shown when the page was fetched** (December 2026), not
   the ranking at the event. Unranked pilots appear as 99999 in the source and are
   treated as unranked.
-- **Pilots type their glider and class themselves.** 83 of 3,612 entries had a class
+- **The ranking is more out of date the older the season**: a 2023 entry carries the
+  pilot's December 2026 ranking.
+- **Pilots type their glider and class themselves.** 378 of 14,433 entries had a class
   label that disagreed with their model's majority class and were corrected (for
-  example a Zeno 2 entered as CCC). A tail of misspelt models remains in the lookup.
-- **6 of 42 events had no pilot list** on their page and are missing: listed in the
-  collector's output.
+  example a Zeno 2 entered as CCC). Common misspellings are merged through an alias
+  table in `scripts/raw_stats.py`; a tail of rarer ones remains in the lookup.
+- **39 of 189 events are missing**: 20 event pages no longer exist (HTTP 404) and 19
+  had no pilot list. The collector lists them by name when it runs.
 
-## First results (2025, Category 2)
+## First results (2023 to 2026, Category 2)
+
+14,433 pilot entries from 150 events, 4,055 pilots.
 
 The skill gap between the classes is large, which is why the corrections in parts 2
 and 3 are needed:
 
-| Class | Entries | Median CIVL rank |
-| --- | --- | --- |
-| C | 1,707 | 1,711 |
-| D | 586 | 1,186 |
-| CCC | 865 | 305 |
+| Class | Entries | Pilots | Median CIVL rank |
+| --- | --- | --- | --- |
+| C | 6,260 | 2,029 | 1,704 |
+| D | 2,861 | 1,116 | 1,155 |
+| CCC | 3,713 | 896 | 351 |
 
-81% of top-300 pilots flew CCC; among pilots ranked 301 to 1500 the split was 46% C,
-25% D, 28% CCC. Many events had both D and CCC pilots in the same tasks, which is what
-part 2 needs once task results can be read.
+- **78% of top-300 entries were on CCC.** Among pilots ranked 301 to 1500 the split was
+  41% C, 27% D and 31% CCC.
+- **D is losing share to C**: from 27% of entries in 2023 to 14% in 2026, while C rose
+  from 33% to 52%. CCC held at about a quarter.
+- **256 pilots flew both D and CCC**, 192 of them moving up from D. They are the best
+  material for part 2, since each pilot can be compared with themselves. 336 pilots
+  flew both C and D.
+- **Many events had D and CCC pilots in the same tasks**, which is what part 2 needs
+  once task results can be read.
 
 ## Sources and access
 
