@@ -1,8 +1,9 @@
 # Are CCC wings dumb?
 
 Draft, started 2026-12-20. Follows the outline in
-[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the disclaimer,
-sections 1 to 4 and the verdict (section 9). Notes for the author are at the end and are not part of the post.
+[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the disclaimer and
+sections 1 to 9. Not yet drafted: "What CCC wings are for" and "What the pilots
+who fly them say". Notes for the author are at the end and are not part of the post.
 
 ---
 
@@ -134,7 +135,93 @@ Getting home tells the same story. The same pilot is no more likely to finish on
 +0.8 percentage points, with an interval from -1.7 to +3.3. The higher finish rate of CCC
 pilots is, again, the pilots.
 
-*Sections 5 to 8 not drafted yet.*
+## What this cannot tell an XC pilot
+
+Competition data has one big blind spot for this audience, and it is worth being plain
+about it.
+
+Competition pilots fly in groups. They share thermals, follow each other's lines and
+glide together, and the middle of a task, the part I measured, is mostly that. Leading
+out front alone, which is what most XC flying is, was not measured. Neither were the
+final glide and long transitions on full bar. Those are exactly where a CCC wing is
+designed to win. Ozone's own page for its two-liner D, the Zeno 2, says its top speed is
+only needed in a competitive final glide.
+
+So the 1% is the gain for flying with others in the middle of a task. On a solo line in
+strong air the gap could be bigger. The way to find out is free flights: pilots on
+different wings, from the same site on the same day. That data exists on XContest; I
+have not had access to it.
+
+This is the strongest argument for a CCC wing, and the honest position is that my data
+neither supports it nor rules it out.
+
+## Why competition pilots fly them anyway
+
+If the gain is that small, why is the top of every competition full of CCC wings? Three
+reasons, and only one of them is about speed.
+
+They have to. World and continental championships are flown on CCC wings, and pilots
+who aim for them race on what they will fly there.
+
+Small gains matter at the top. Among the best pilots everyone is close: among CCC pilots
+in my data, a pilot ranked twice as high flies only 0.4% faster. So 1% is worth a lot of
+places. Converted roughly, a pilot ranked 1,000 on a D might reach about 545 on a CCC,
+but the uncertainty runs from 160 to 1,855: it could be a lot, or nothing. None of it
+matters to an XC pilot with no ranking to chase.
+
+And fashion. Pilots copy the people they want to beat, and the people they want to beat
+fly CCC. Ozone says Enzo pilots have won 80% of World Cup and world-level competitions
+since 2017. That says more about who flies an Enzo than about the Enzo: it is the same
+selection as in section 2, at the very top. This last point is my opinion, not a
+finding.
+
+## The safety side I cannot measure
+
+The obvious next question is how much more dangerous a CCC wing is. I cannot answer it,
+and as far as I can find, nobody can yet.
+
+To answer it you need accidents per hour flown, per class, with the pilot's skill taken
+out. Accident reports name the glider but not the hours behind it, and I found no
+published source that gives this.
+
+What exists is weaker. A French analysis of fatal accidents
+([Secuparapente, via Lu-Glidz](https://lu-glidz.blogspot.com/2020/02/eine-bemerkenswerte-unfallstatistik.html))
+put EN-D wings at 4% of pilots and 13% of deaths, against 16% and 28% for EN-C: per
+pilot, about twice the risk of a C. CCC came out at 1% of pilots and 2% of deaths, which
+rests on one or two cases and says nothing either way. These are shares per pilot, not
+per hour, and D and CCC pilots fly more, so they overstate the risk per hour. The German
+association's [2024 accident analysis](https://sc-hw.at/wp-content/uploads/2026/01/DHV_Unfallanalyse_2024.pdf)
+reported that collapse incidents with cravat and spiral on two-liner EN-C wings nearly
+doubled in a year, and that the EN tests do not show how these wings behave.
+
+That second point matters for this audience. A two-liner D, and now a two-liner C, are
+closer to a CCC wing than their letters suggest. Part of the question "are CCC wings
+dumb?" is really "are two-liners dumb?", and that reaches the wings XC pilots actually
+buy.
+
+What would answer it is the same track data, used differently. A reserve throw or a
+crash shows in a track, and the tracks also give the hours each class flew. With tens of
+cases at most, it could show a doubling of risk, not a 20% difference. That is the next
+post.
+
+## What about EN-C?
+
+This is the result I did not expect, and for many readers it may be the most useful one.
+
+The same pilot looked 2.7% faster on a C than on a two-liner D (interval +0.7% to
++4.7%). Counting land-outs, the same pilot also placed higher on C: 3.6 places better in
+a field of 100 (+1.0 to +6.2). There is no sign of a D advantage at all.
+
+I do not fully trust it, and I cannot explain it. Placing among timed pilots only, the C
+edge disappears, which suggests the speed figure rests on a few large differences. One
+guess is that pilots are slow in their first season on a new D. Another is that the
+seasons a pilot flies D are the seasons they enter harder events.
+
+Competition pilots seem to be voting the same way, though. D fell from 27% of entries in
+2023 to 14% in 2026, while C rose from 33% to 52%.
+
+So, carefully: there is no evidence in this data that a D or a CCC wing makes you faster
+than a modern C. That is not the same as saying a C is faster.
 
 ## Verdict
 
@@ -236,3 +323,15 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
 - **"Results are not open to automated reading"**: Airtribune's results API is
   disallowed by robots.txt. Say it that plainly or leave it out; do not imply anything
   was scraped against the rules.
+- **Sections 5 to 8, sources:** Ozone's Zeno 2 and Enzo 3 pages (read 2026-12-20); the
+  ranking conversion and 0.4% per halving from `speeds/track_speeds_report.md`; the
+  French and DHV figures as summarised in PLAN.md (the Lu-Glidz post and the DHV PDF
+  were not re-read for this draft; check both before publishing); the C results from
+  the report's land-out table (speed +2.7%, placing +3.6, timed-only placing +0.0).
+- **Section 6, "they have to":** "flown on CCC wings", not "CCC only", as in the verdict.
+- **Section 6, Ozone's 80%:** a manufacturer's claim, used only to show selection at the
+  top. Attribute it as Ozone's.
+- **Section 7, "about twice the risk of a C":** 13/4 against 28/16, per pilot, from the
+  French shares. Rough; keep "about".
+- **XContest:** the draft says "I have not had access to it". Asking is still on the
+  to-do list in PLAN.md; update the sentence if access comes.
