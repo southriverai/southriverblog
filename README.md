@@ -5,6 +5,7 @@
 - [What does a CCC wing give you over an EN-D wing?](ccc-vs-en-d.md)
 - [Blog outline: Are CCC wings dumb?](blog/are-ccc-wings-dumb.md)
 - [What pilots and designers have said about competition wings](pilot-views.md)
+- [The same comments as one table, with who said it and a link to each](pilot-views-table.md)
 
 ## Running the scripts
 
