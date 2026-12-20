@@ -1,0 +1,121 @@
+# What pilots and designers have said about competition wings and competition design
+
+Background research, collected 2026-12-20. Each entry gives who said it, where, when,
+and what they argued, with a locator (timestamp, section or paragraph) so the exact
+wording can be checked in the source. Points are paraphrased; open the link for the
+verbatim text. Podcast transcripts are auto-generated, so check the audio before
+quoting them anywhere.
+
+## What CCC wings are for
+
+| Source | What it says |
+| --- | --- |
+| [CIVL Paragliding Committee, "Explained: Paragliders permitted in FAI Category 1 Cross-Country events"](https://xcmag.com/wp-content/uploads/2014/02/Annex-18c-PG-Competition-Class-explained-1.pdf), 2015 edition, rev. 1.9, published 7 Jan 2014 | **Section 3 (Goals), p. 8:** the class was created for World and Continental Championships, for safe, fair and satisfying contest flying. Three goals: *safety* (safe for adequately trained competition pilots in competition conditions), *fairness* (sizes for a wide range of pilot weights; no advantage from modifying the glider), *satisfaction* (a satisfying wing for the world's best competition pilots). **Section 1.1, pp. 4 to 5:** full EN 926-1 and 926-2 as the basis, plus a 65 km/h top-speed cap, an aspect-ratio cap at the highest flat AR certified by end of 2013, risers that stop pilots exceeding the certified top speed, flight tests at the top of the weight range in a competition harness, some EN tests dropped as irrelevant, and a shorter wait before the test pilot may intervene in collapse tests. **p. 5:** it grew out of officials' dissatisfaction with Cat 1 limited to EN-certified wings; 27 of 28 countries voted for it at the 2013 plenary. **p. 6:** the drafting committee included Luc Armant and Torsten Siegel. |
+| [Flybubble, "Understanding CIVL Competition Class (CCC)"](https://flybubble.com/blog/ccc), 2 Sep 2014 | Retailer explainer written before the rules took effect on 1 Jan 2015. Says cheaper certification and slightly easier tests within a strictly limited design are meant to stimulate new high-performance wings; contrasts EN-D as a wing for a broad range of experienced pilots with CCC as the competition class. Lists AR cap 7.9, 18 cm speed-bar travel, no central concaves, tests at maximum weight only, manufacturer test pilots allowed, and a 3 s intervention window (the CIVL draft above says 2 s; the final text may differ). |
+| [Cross Country, "How to: Move from EN D to CCC", Malin Lobb](https://xcmag.com/magazine-articles/moving-up-to-ccc/), 22 Jun 2021 | SIV instructor on stepping up to CCC. Argues CCC wings are not necessarily more aggressive than EN-D: their higher AR and flex absorb energy, where a lower-AR EN-D can dive hard as a block. Paywalled after the intro. |
+| FAI Sporting Code Section 7G, current text ([2024 PDF](https://www.fai.org/sites/default/files/civl/documents/sporting_code_s7_g_-_ccc_paragliders_requirements_2024.pdf)) | The binding rules. FAI's site refused automated access (HTTP 403), so not checked; open it in a browser for current limits. |
+
+## Critics of competition wings
+
+### Luc Armant (Ozone designer of the Enzo; competition pilot; member of the committee that wrote CCC)
+
+- **[Paragliding Atlas ep. 57, "Luc Armant talks about Debunking the Myths and Upgrading Enzo 3"](https://paraglidingatlas.com/episodes/luc-armant-talks-about-debunking-the-myths-and-upgrading.html), 19 Oct 2025, 40 min.**
+  [YouTube](https://www.youtube.com/watch?v=xNMHk_8qbzo),
+  [Spotify](https://creators.spotify.com/pod/profile/paragliding-atlas/episodes/Luc-Armant-talks-about-Debunking-the-Myths-and-Upgrading-Enzo-3-e39o00s).
+  Most on-topic source found.
+  - Gliders are designed to the rules and the scoring; the rules shape how competitors fly and how designers design. The page's pull quote is his line that it is "always the story of rules and the side effect of rules".
+  - The pre-2011 open class: scoring was mostly time points, which pushed designs toward absolute top speed without enough testing.
+  - The first Enzo was the open-class wing lightly modified to pass EN-D, and had nothing in common with the EN-D wings that existed before. Manufacturers wanted to win.
+  - A glider that performs but crashes the pilots it is sold to is, in his words, a bullet in his own foot. Results by expert pilots are used to promote wings to ordinary pilots.
+  - Chapter "Would racing on EN-C actually be safer" (from 22:26): forcing competitions onto EN-C would produce EN-C competition wings (AR around 8, top-pilot-only features), and pilots who were happy on an ordinary EN-C would then step onto those.
+  - Line count ("two-liner") is not the meaningful variable; certification looks only at the number of risers.
+  - CCC rules and scoring are evolving, with a lot of debate; he wants the CCC to evolve and the scoring with it. An Enzo 4 needs a paradigm shift in the rules first.
+  - Chapters: 02:01 open-class history; 22:26 EN-C racing; 28:31 two-liner EN-C after 50 to 70 hours; 32:52 judging wings beyond a single result.
+- **[Dust of the Universe interview, 28 Mar 2018](https://ziadbassil.blogspot.com/2018/03/ozone-r-department-luc-armant-interview.html).** On top speed for a D-class wing: it must stay reasonable for safety after collapses at full speed, and cannot be as fast as current CCC wings.
+- **[Dust of the Universe interview, 12 Dec 2019](https://dustoftheuniverse.com/2019/12/13/interview-with-ozone-r-mr-luc-armant/).** A top C-class wing is possible with a relatively low aspect ratio, which helps safety and manageability.
+- **[Dust of the Universe interview, 24 Mar 2020](https://dustoftheuniverse.com/2020/03/24/interview-ozone-luc-armant-2432020/).** Advice to intermediates: fly an easy wing for your level and build hours before stepping up; easy wings already give plenty of performance. Notes Enzo 3 was still selling in its fourth season because comp pilots want the best wing however old.
+
+### Chrigel Maurer (multiple Red Bull X-Alps winner, World Cup pilot)
+
+**[Cloudbase Mayhem #257, "Chrigel Maurer and the Safety Debate"](https://www.cloudbasemayhem.com/256-chrigel-maurer-and-the-safety-debate/), 13 Oct 2025** ([audio](https://media.blubrry.com/cloudbase_mayhem_podcast/content.blubrry.com/cloudbase_mayhem_podcast/CHRIGEL_SAFETY_Edit_001_mixdown_LVL.mp3)), host Gavin McClurg.
+
+- 01:54: around 2008 to 2009 top speeds were over 75 to 80 km/h; CCC cut top speed and accidents. Today's gliders are again rigid and fast, and in strong conditions handling them is stressful; it is still a two-liner, so big collapses have to be handled.
+- 05:21: on a CCC glider he feels somewhat stressed about 40% of the time, at the limit of his skill, feel and fun.
+- 17:36: if organisers are made to carry more of the safety burden, they will run fewer competitions.
+- 31:50: in the manufacturers' arms race everyone loses safety and nobody gains performance.
+- 36:34: two-liners can get bigger cravats because of their higher internal pressure.
+- 18:58 (McClurg, not Maurer): much talk at this year's X-Alps that it was too dangerous.
+
+### Julien Garcia (author of a book on paragliding safety)
+
+**[Cloudbase Mayhem #287, "Julien Garcia and Safety in Paragliding"](https://www.cloudbasemayhem.com/287-julien-garcia-and-safety-in-paragliding-at-your-own-risk-and-peril/), 3 Dec 2026** ([audio](https://media.blubrry.com/cloudbase_mayhem_podcast/content.blubrry.com/cloudbase_mayhem_podcast/Julien_Short_Edit_001_mixdown_LVL.mp3)).
+
+- 16:28: racing a CCC glider close to low terrain is partly a risk and sometimes a peril.
+- 24:04: he would give up flying a CCC wing if that bought better protection.
+- 30:15: compares competitions to the 1979 Fastnet sailing race (15 killed): launching a race in very poor conditions can kill someone.
+- 56:26 and 58:54: the incentives currently reward risk-taking; competitions should reward safe conduct and penalise risk.
+- 01:03:59: too much blame is put on victims, who become scapegoats.
+- 01:10:32: gliders are not safer, only more performant.
+- Not checked: the last ~20 minutes (after 01:17), where more CCC and two-liner material may be.
+
+### Mark Hayman (British team pilot), 2011
+
+**[Cross Country, "Open warfare: British Team pilot resigns"](https://xcmag.com/news/open-warfare-british-team-pilot-resigns/), 6 May 2011.** Full text of his letter resigning his place at the 2011 Worlds.
+
+- Doubts the strength of the uncertified two-line comp wings; calls thinning the remaining lines dangerous and stupid.
+- Large frontal collapses are close to irrecoverable even for very skilled pilots.
+- Every flight on an uncertified two-liner substantially raises his risk, and there is tacit pressure to fly the highest-performance (so often least safe) wing.
+- CIVL's plenary decided to do nothing; he would welcome a World Championship on certified, sensible gliders.
+
+### Mads Syndergaard (UP factory pilot), 2011
+
+- **[Cross Country, "Mads Syndergaard on the new rules"](https://xcmag.com/news/world-championships-2011-mads-syndergaard-on-the-new-rules/), 1 Jul 2011.** Asks what "more safety" is measured against; nobody will say what risk level is acceptable. The new rules leave only two-liner comp wings competitive, and when they bite they bite hard. Also defends them as great machines, and says if you want no accidents in comps you have to ban comps.
+- **[Cross Country, "Mads leaves"](https://xcmag.com/news/paragliding-world-championships-2011-mads-leaves/), 7 Jul 2011.** Left the Piedrahita Worlds after two pilots died in task 2. The 2-liners can become unrecoverable, perhaps from extra top speed but he thinks more than that. Still loves his wing and comp flying.
+
+### Rob Whittall (former world champion, originator of the Serial Class idea), 2011
+
+**[Cross Country, "The Godfather of Serial Class"](https://xcmag.com/news/the-godfather-of-serial-class-exclusive-interview-with-rob-whittall/), 28 Nov 2011.**
+
+- Open class should be an elite class with very high qualification to fly it.
+- In the late 1990s team leaders blocked Serial Class to keep their teams' advantages, even at the cost of safety; CIVL could have ruled across the board.
+- In competition pilots are often low, at full speed, near rock.
+- Calls for a return to basic instruments (altimeter, vario, logger) and criticises a performance-led culture.
+- Balances it: still sees a role for open class in developing performance and safety, and thinks certification is stringent enough.
+
+## Critics of competition design (task setting, scoring, organisation)
+
+### Zsolt Ero (Hungary's CIVL delegate), 2025
+
+**["About competition safety and how CIVL can improve"](https://hyperknot.com/hyperpilot/about-competition-safety-and-how/), 28 Sep 2025** (moved from [Substack](https://hyperpilot.substack.com/p/about-competition-safety-and-how)).
+
+- The tight CCC rules (speed-bar length plus limiter) block innovation, so almost every comp is won by the Enzo 3, an eight-year-old design.
+- Limiting comps to EN-C would only create fake EN-C wings.
+- New-style pod harnesses lack adequate protectors, which makes accidents worse.
+- Dozens of pilots arriving at goal a few metres up is the most dangerous part of the sport; proposes a minimum goal altitude (~200 m AGL) with time still stopping at ESS.
+- CIVL spends its annual meeting on scoring formulas and goal-line orientation instead of safety; the PWC's safety record is as bad as Cat 1's. Proposes a daily pilot safety questionnaire and a pilots' committee with proposal rights.
+
+### Evangelos Tsoukas (competition meteorologist, pilot since 1988)
+
+**[xc-news, "Competition Safety: some insights"](https://xc-news.blogspot.com/2025/09/competition-safety-some-insights.html), 22 Sep 2025.**
+
+- Without a CCC wing trimmed and loaded to the limit you cannot place in a serious comp; fields fly identical gear wing to wing, 5 to 15 km/h apart at full bar.
+- This breeds follower pilots pushing speed on equipment they cannot fully control.
+- Proposes EN-D comps (or a single world-class EN-D design), pre-launch weighing, random trim checks, and moving from equipment contests to pilot contests. Questions race-to-goal itself.
+
+### Pál Takáts open letter, Sep 2025 (summary only)
+
+**[Ad Nubes, "Competitions only with EN-C wings?"](https://adnubes.info/en/competitions-only-with-en-c-wings/), 27 Sep 2025.** A ChatGPT summary by Oliver Thomä of Facebook reactions to Takáts's open letter, which called for EN-C-only World Cup and Cat 1 events. The site warns its statements should be read critically; none are verbatim. Themes: money and prestige outweigh safety; pod harnesses; EN-C comps would push edge designs into EN-C; mandatory SIV; altitude-based goals; public incident database. The letter itself (on Facebook) was not read.
+
+## Counterpoints in the same sources
+
+- Maurer (#257, 01:54): CCC cut both top speed and accidents.
+- Armant (Atlas ep. 57): lowering the class moves the problem, it does not remove it; CCC and its scoring are already evolving the right way.
+- Ero: EN-C-only would create fake EN-C wings.
+- Syndergaard (2011): two-liners are great machines; only banning comps removes comp accidents.
+- [CIVL plenary live blog, 19 Feb 2010](https://xcmag.com/news/civl-plenary-day-2-the-big-debates/): Nicky Moss reports an analysis of the Serbian Europeans and Mexico Worlds that found no link between accidents and low-ranked pilots. The subcommittee voted 12 to 5 against excluding open class.
+
+## Gaps
+
+- Paragliding Forum threads ([CCC 2026](https://www.paraglidingforum.com/viewtopic.php?t=116292), [Worlds 2025 tribute](https://www.paraglidingforum.com/viewtopic.php?p=692639)) returned empty pages to automated reading; they likely hold more pilot posts and links to Armant's talks. Open in a browser.
+- The current Section 7G text and FAI's 2016 news item ["What's Up With The New CCC Paragliders?"](https://fai.org/node/21590) were blocked (HTTP 403).
+- Takáts's original letter and Bruce Goldsmith's views were not found.
