@@ -1,2 +1,4 @@
 __pycache__/
 .DS_Store
+# Data lives in ~/data/jaap-para (scripts/paths.py), not in git.
+data/

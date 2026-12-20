@@ -1,6 +1,8 @@
 """Compare on-course speed between glider classes, raw and with pilot skill taken out.
 
-Usage: poetry run python scripts/speed_model.py data/track_speeds.csv
+Usage: poetry run python scripts/speed_model.py [track_speeds.csv]
+
+With no argument it reads track_speeds.csv in ~/data/jaap-para/speeds/ (see paths.py).
 
 Reads the per-pilot, per-task speeds from track_speeds.py and writes a markdown report
 beside it. Speeds are relative to the task median, so the day's conditions are out.
@@ -33,7 +35,11 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 from statistics import NormalDist
+
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import speeds_dir  # noqa: E402
 
 GROUPS = ["B", "C", "D two-liner", "D three-liner", "CCC"]
 BASE = "D two-liner"
@@ -262,10 +268,10 @@ def landout_section(rows: list[dict], speed_fe: dict) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    if len(sys.argv) > 2:
         print(__doc__)
         return 2
-    src = Path(sys.argv[1])
+    src = Path(sys.argv[1]) if len(sys.argv) == 2 else speeds_dir() / "track_speeds.csv"
     rows = load(src)
 
     out = [f"# On-course speed by glider class: {src.name}\n"]

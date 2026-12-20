@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import pages_dir  # noqa: E402
+from paths import pages_dir, registrations_dir  # noqa: E402
 
 BASE = "https://airtribune.com"
 USER_AGENT = "jaap-para research script (Python urllib)"
@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 FIELDS = [
     "event_slug", "contest_id", "event_title", "start_date", "end_date", "country",
-    "fai_category", "civl_id", "civl_ranking_at_fetch", "status", "gender",
+    "fai_category", "civl_id", "pilot_name", "civl_ranking_at_fetch", "status", "gender",
     "glider_manufacturer", "glider_model", "glider_size", "glider_certification",
 ]
 
@@ -98,6 +98,7 @@ def rows_for_event(event: dict, html: str) -> tuple[list[dict], str | None]:
             "country": (event.get("country") or {}).get("ioc_code", ""),
             "fai_category": event["fai_category"],
             "civl_id": p.get("civl_id_official") or p.get("civl_id") or "",
+            "pilot_name": " ".join((p.get("name") or "").split()),
             "civl_ranking_at_fetch": p.get("current_civl_ranking") or "",
             "status": p.get("status", ""),
             "gender": p.get("gender", ""),
@@ -136,12 +137,13 @@ def main() -> int:
         all_rows.extend(rows)
         print(f"  {slug}: {len(rows)} pilots" + (f" (skipped: {reason})" if reason else ""))
 
-    out = ROOT / "data" / f"airtribune_registrations_{args.year}_cat{args.category}.csv"
+    out = registrations_dir() / f"airtribune_registrations_{args.year}_cat{args.category}.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(all_rows)
-    print(f"Wrote {len(all_rows)} rows to {out.relative_to(ROOT)}")
+    print(f"Wrote {len(all_rows)} rows to {out}")
     print(f"Skipped {len(skipped)} of {len(events)} events:")
     for slug, reason in skipped:
         print(f"  {slug}: {reason}")

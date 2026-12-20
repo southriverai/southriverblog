@@ -1,8 +1,10 @@
 """Build the glider class lookup and first raw statistics from registration CSVs.
 
-Usage: python3.11 scripts/raw_stats.py data/airtribune_registrations_*_cat2.csv
+Usage: poetry run python scripts/raw_stats.py [registration CSVs]
 
-Writes data/glider_classes.csv and a markdown report beside the input files. With
+With no arguments it reads every airtribune_registrations_*_cat2.csv in
+~/data/jaap-para/registrations/ (see paths.py). Writes glider_classes.csv and a
+markdown report beside the input files. With
 several files (one per season) the report covers them together, season by season.
 
 Pilots type their glider and its class themselves, so both are noisy. Model names are
@@ -17,6 +19,9 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import lines_file, registrations_dir  # noqa: E402
 
 CLASSES = ["A", "B", "C", "D", "CCC"]
 RANK_BANDS = [(1, 300, "top 300"), (301, 1500, "301-1500"), (1501, 99998, "1501+")]
@@ -119,10 +124,11 @@ def build_lookup(rows: list[dict]) -> dict:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print(__doc__)
+    srcs = (sorted(Path(a) for a in sys.argv[1:]) or
+            sorted(registrations_dir().glob("airtribune_registrations_*_cat2.csv")))
+    if not srcs:
+        print(f"No registration CSVs given or found in {registrations_dir()}\n\n{__doc__}")
         return 2
-    srcs = sorted(Path(a) for a in sys.argv[1:])
     rows = [r for src in srcs for r in csv.DictReader(src.open(encoding="utf-8"))]
     seasons = sorted({r["start_date"][:4] for r in rows})
     for r in rows:
@@ -140,12 +146,10 @@ def main() -> int:
             w.writerow([v["manufacturer"], v["model"], "/".join(k), v["class"], v["entries"],
                         f"{v['agreement']:.2f}", v["trusted"], v["labels"]])
 
-    # Line count per model, hand-kept in data/glider_lines.csv with a source per row.
-    lines_path = srcs[0].parent / "glider_lines.csv"
+    # Line count per model, hand-kept in reference/glider_lines.csv with a source per row.
     lines = {}
-    if lines_path.exists():
-        for lr in csv.DictReader(lines_path.open(encoding="utf-8")):
-            lines[tuple(lr["model_key"].split("/", 1))] = lr["lines"]
+    for lr in csv.DictReader(lines_file().open(encoding="utf-8")):
+        lines[tuple(lr["model_key"].split("/", 1))] = lr["lines"]
 
     overridden, filled = Counter(), 0
     for r in rows:
@@ -213,7 +217,7 @@ def main() -> int:
     # EN-D split by line count: modern two-liners may sit much closer to CCC.
     d_rows = by_cls.get("D", [])
     out.append("\n## EN-D by line count\n")
-    out.append(f"Line counts come from `{lines_path.name}`, kept by hand with a source per "
+    out.append(f"Line counts come from `{lines_file().name}`, kept by hand with a source per "
                "model.\n")
     out.append("| EN-D | Entries | Share of D | Pilots | Median rank | Middle half of ranks |")
     out.append("| --- | --- | --- | --- | --- | --- |")

@@ -58,7 +58,7 @@ MIN_PILOTS_AT_TO = 5     # a task needs this many pilots with a speed
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from raw_stats import model_key, norm_class, build_lookup  # noqa: E402
-from paths import pages_dir, tracks_dir  # noqa: E402
+from paths import lines_file, pages_dir, registrations_dir, speeds_dir, tracks_dir  # noqa: E402
 
 
 def atdata(html: str, key: str):
@@ -285,6 +285,7 @@ def registrations(html: str) -> dict[str, dict]:
             continue
         out[norm_name(p.get("name", ""))] = {
             "civl_id": p.get("civl_id_official") or p.get("civl_id") or "",
+            "name": " ".join((p.get("name") or "").split()),
             "rank": p.get("current_civl_ranking") or "",
             "glider_manufacturer": (p.get("glider_manufacturer") or "").strip(),
             "glider_model": (p.get("glider_model") or "").strip(),
@@ -308,17 +309,21 @@ def main() -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--events", nargs="+")
     g.add_argument("--all", action="store_true")
-    ap.add_argument("--out", default="data/track_speeds.csv")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="output CSV (default: track_speeds.csv in ~/data/jaap-para/speeds/)")
     args = ap.parse_args()
 
     # Glider class lookup from all registrations, as raw_stats builds it.
-    reg_rows = [r for f in sorted((ROOT / "data").glob("airtribune_registrations_*_cat2.csv"))
+    reg_files = sorted(registrations_dir().glob("airtribune_registrations_*_cat2.csv"))
+    if not reg_files:
+        raise SystemExit(f"No registration CSVs in {registrations_dir()}: run collect_airtribune.py first")
+    reg_rows = [r for f in reg_files
                 for r in csv.DictReader(f.open(encoding="utf-8"))]
     for r in reg_rows:
         r["label_cls"] = norm_class(r["glider_certification"])
     lookup = build_lookup(reg_rows)
     lines = {tuple(r["model_key"].split("/", 1)): r["lines"]
-             for r in csv.DictReader((ROOT / "data" / "glider_lines.csv").open(encoding="utf-8"))}
+             for r in csv.DictReader(lines_file().open(encoding="utf-8"))}
 
     pages = sorted(pages_dir().glob("*.html"))
     if not pages:
@@ -354,6 +359,7 @@ def main() -> int:
                        else norm_class(reg["glider_certification"]))
                 rows.append({
                     "event_slug": slug, "task_date": date, "civl_id": reg["civl_id"],
+                    "pilot_name": reg["name"],
                     "civl_ranking_at_fetch": reg["rank"], "glider_class": cls,
                     "glider_lines": lines.get(model_key(reg), ""),
                     "glider_model_key": "/".join(model_key(reg)),
@@ -372,7 +378,8 @@ def main() -> int:
                                     f"median {res['median_kmh']:.1f} km/h"))
             print(f"{slug} {date}: {log[-1][2]}", flush=True)
 
-    out = ROOT / args.out
+    out = args.out or speeds_dir() / "track_speeds.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]) if rows else ["event_slug"])
         w.writeheader()

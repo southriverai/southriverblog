@@ -1,6 +1,8 @@
 """Point clouds of on-course speed: every timed pilot-task, and pilots who flew both wings.
 
-Usage: poetry run python scripts/speed_plots.py data/track_speeds.csv
+Usage: poetry run python scripts/speed_plots.py [track_speeds.csv]
+
+With no argument it reads track_speeds.csv in ~/data/jaap-para/speeds/ (see paths.py).
 
 Writes two PNGs to figures/:
 
@@ -28,6 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import speeds_dir  # noqa: E402
 from speed_model import BASE, load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -125,10 +128,10 @@ def both(rows, path: Path) -> dict:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    if len(sys.argv) > 2:
         print(__doc__)
         return 2
-    rows = load(Path(sys.argv[1]))
+    rows = load(Path(sys.argv[1]) if len(sys.argv) == 2 else speeds_dir() / "track_speeds.csv")
     out = ROOT / "figures"
     out.mkdir(exist_ok=True)
     cloud(rows, out / "speed_cloud_by_rank.png")
