@@ -58,8 +58,8 @@ have little to do with XC.
     the aspect ratio limit in context against the wings of the day, and predicted
     two-liners with "possibly demanding spin recovery and increased cravatte risk".
   - Cross Country magazine, [How to: Move from EN D to CCC](https://xcmag.com/magazine-articles/moving-up-to-ccc/),
-    Malin Lobb, June 2021. **Not read yet**: the site refused automated access. Read
-    it before citing.
+    Malin Lobb, June 2021. **Not read yet**, and older than the sources preferred now;
+    link only if it holds up.
 - Caveat to keep in mind, not necessarily in the post: the 2014 explainer predates the
   final rules (Flybubble's summary differs on details such as the waiting time before
   the pilot may intervene). The current rules are FAI Sporting Code Section 7G, 2024
@@ -67,11 +67,12 @@ have little to do with XC.
 
 ## What the pilots who fly them say
 
-A short tour of written criticism from people who fly these wings, before any data.
-It answers the disclaimer: I have not flown them, so here is what those who have say.
-Mostly paraphrase; one short quote per source at most.
+A short tour of what people who fly these wings have written, before any data. It
+answers the disclaimer: I have not flown them, so here is what those who have say.
+Newest first; anything before 2023 is background only. Mostly paraphrase, one short
+quote per source at most. All read in full on 2026-12-20 unless marked otherwise.
 
-Read and checked (2026-12-20):
+**The current debate (2025)**
 
 - **Chrigel Maurer**, competition and X-Alps pilot and glider developer, on
   the [Cloudbase Mayhem podcast #257](https://www.cloudbasemayhem.com/256-chrigel-maurer-and-the-safety-debate/)
@@ -81,38 +82,81 @@ Read and checked (2026-12-20):
   cut top speed and also cut accidents. In a clear competition task, performance
   matters little. Candidate quote: "I feel 40 % of the time, I feel a bit stressed."
   Check it against the episode audio before using it.
-- **CIVL itself**, in the same 2014 explainer: the reason for capping aspect ratio was
-  that experts, manufacturers included, were tired of the arms race, and the number of
-  pilots able to fully control such wings in all situations was shrinking. Criticism
-  of the high end from the body that runs the class.
+- **Paragliding Forum, ["Worlds 2025, tribute"](https://www.paraglidingforum.com/viewtopic.php?p=693074)**
+  (October 2025), the argument among experienced pilots after the fatal accident at the
+  2025 World Championship in Brazil. The best single source for the post, because both
+  sides argue from experience:
+  - **For the wings** (handle "Mads S", long-time CCC pilot): the comp gliders are
+    "exceptionally nice to fly"; the Enzo 3 has spent about eight seasons at the top
+    with very few accidents traceable to the glider; he would fly one with no
+    competitions at all. Another (handle "Eduardo", Zeno 2 owner): "Wings are not the
+    cause of accidents"; weather and task setting are.
+  - **Against** (handle "dorant"): in an accident that starts with a collapse and ends
+    in a crash, a high-aspect wing is usually a contributing factor; proposes a
+    "CCC 2.0" with aspect ratio around 7. Says Pál Takáts enjoyed racing a two-liner
+    EN-C in the Sport Race Series; that is second-hand, so do not repeat it unsourced.
+  - **The middle, and the line for the post** (handle "Josh Cohn"): moving from CCC to a
+    high D gives "a significant decrease in risk with a small decrease in performance".
+    He prefers the D in stronger conditions, and notes the Nevada record was flown on a
+    Z-Alps and the North American triangle record on a Zeno 2. This is exactly what the
+    track data says: about 1% of speed.
+  - Attribution: forum handles only, or "a long-time CCC pilot" and so on. No real names
+    for people who post under handles.
+
+**Two-liner EN-C, the technology reaching XC pilots (2024)**
+
 - **EN-C two-liner pilots**, in Melchior Lindenstruth's
   [survey report](https://www.myparaworld.ch/media/files/enc-2-lines-survey-the-report-6.1.2024-.pdf)
-  (6 January 2024, 288 responses). Mostly happy: 92.5% feel good on the wing. But the
-  pilots who chose one average 18 years of flying and 134 hours a year, and only 4.5%
-  call themselves leisure pilots. 13.9% report trouble with rapid descent, and big ears
-  are often called difficult. Some pilots dropped the wing because they were not
-  convinced the performance was better while the safety was worse. SIV instructor
-  Dani Loritz is quoted saying half of the C two-liner pilots on their SIV courses end up in
-  the water. Two-liner C is not CCC, but it is the same technology reaching the wings XC
-  readers actually buy.
+  (6 January 2024, 288 responses; pages 1 to 8 read). Mostly happy: 92.5% feel good on
+  the wing. But the pilots who chose one average 18 years of flying and 134 hours a
+  year, and only 4.5% call themselves leisure pilots. 13.9% report trouble with rapid
+  descent, and big ears are often called difficult. Some dropped the wing because they
+  were not convinced the performance was better while the safety was worse. SIV
+  instructor Dani Loritz is quoted saying half of the C two-liner pilots on their SIV
+  courses end up in the water.
 
-Leads found in search results, **not read yet**; read each before using it:
+**What the manufacturer says (Ozone's pages as of December 2026)**
 
-- Cross Country magazine's [Ozone Zeno review](https://xcmag.com/paraglider-reviews/ozone-zeno-review-en-d/):
-  reportedly a test pilot rated it 30% to 40% more demanding than the King or M6 in
-  lively air.
-- Ozone's own product pages: the Enzo 3 reportedly "requires a high level of piloting
-  skills" and points unsure pilots to the Zeno; the Zeno 2 reportedly targets pilots
-  flying 100 hours a year with a solid SIV background. Manufacturers warning off their
-  own customers is a good line if the wording holds.
-- 2025 World Championship in Castelo, Brazil: reportedly a fatal accident, the FFVL
-  calling for the CIVL board to resign and a pause on Category 1 events for a safety
-  review. Check against [Cross Country's report](https://xcmag.com/news/comps-and-events/bram-declercq-1980-2025/)
-  and FAI's statement. Handle with care; one sentence at most, and only if verified.
-- Paragliding Forum threads such as "Flying a CCC wing without being a comp pilot"
-  (`paraglidingforum.com/viewtopic.php?t=107050`): anonymous posts, so use only to
-  show the range of opinion, never as evidence. The forum did not load for automated
-  reading.
+- [Enzo 3](https://flyozone.com/paragliders/products/gliders/enzo-3) (CCC, still Ozone's
+  current comp wing): designed for the world's best pilots, "requires a high level of
+  piloting skills", and if you are unsure, Ozone recommends the Zeno instead. Orders
+  are considered one by one, through a dealer.
+- [Zeno 2](https://flyozone.com/paragliders/products/gliders/zeno-2) (two-liner EN-D):
+  for pilots flying at least 100 hours a year with a solid SIV background who need
+  record or competition performance. Its top speed is "only necessary in a competitive
+  final glide". Good line for section 5: the part of the course our data leaves out
+  is, by the maker's own account, the only place the top speed matters.
+- The manufacturer of the most winning comp wing tells unsure buyers to take the D.
+  That fits the post's verdict.
+
+**Background (before 2023)**
+
+- **Hugh Miller, Cross Country magazine**, [Ozone Zeno 2 review](https://xcmag.com/gear-guide/paraglider-reviews/ozone-zeno-2-review-en-d-2/)
+  (August 2022). The Zeno 2 does not make CCC obsolete, since higher-aspect comp wings
+  have the edge in weak conditions. Ozone told him the last 2 to 3 cm of speed bar are
+  for World Cup pilots diving for the line, not general use. His verdict to readers on
+  older wings: make good decisions and good lines, and "those flash Zeno 2 pilots and
+  their cash won't get away from you."
+- **Paragliding Forum, ["Flying a CCC wing without being a comp pilot"](https://www.paraglidingforum.com/viewtopic.php?t=107050)**
+  (2022). The forum's admin argues that unless you are a top pilot you will make
+  slower XC progress on a CCC than on a top D, except in really nice conditions, and
+  that he saw no performance difference between an Enzo 3 and a two-liner D at half
+  bar. Others: a sponsored pilot calls EN-C "the sweet spot", with basically no
+  difference at trim; the original poster tried a CCC and concluded the performance
+  gain was not worth the risk for him. A clear XC-pilot view, but from 2022.
+- **CIVL itself**, in the 2014 explainer: aspect ratio was capped because experts,
+  manufacturers included, were tired of the arms race, and the number of pilots able to
+  fully control such wings in all situations was shrinking.
+
+Still not read; blocked for automated access on 2026-12-20:
+
+- Cross Country's report on the 2025 Worlds,
+  [Bram Declercq: 1980 to 2025](https://xcmag.com/news/comps-and-events/bram-declercq-1980-2025/)
+  (the page would not load), and the FAI's statement
+  [Recent World PG and HG Championships incidents](https://fai.org/news/recent-world-pg-and-hg-championships-incidents)
+  (behind a bot check). Read both by hand before writing a word about the 2025
+  accidents; one sentence at most, with care.
+- Cross Country's "How to: Move from EN D to CCC" (2021): background at best now.
 
 ## 1. The question
 
