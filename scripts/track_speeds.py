@@ -20,13 +20,13 @@ Usage:
   poetry run python scripts/track_speeds.py --events monarca2025   # some events
   poetry run python scripts/track_speeds.py --all                  # every cached event
 
-Tracks and event pages are cached in ~/data/jaap-para/ (see paths.py), outside the repo.
+It reads the raw track archives that fetch_igc.py keeps in ~/data/jaap-para/igc/ and
+needs no network; the parsed tracks are cached in tracks/ beside them (see paths.py).
 """
 
 import argparse
 import csv
 import gzip
-import io
 import json
 import math
 import re
@@ -36,7 +36,6 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,8 +56,10 @@ MEDIAN_KMH_RANGE = (10, 80)  # a task median outside this means the course rebui
 MIN_PILOTS_AT_TO = 5     # a task needs this many pilots with a speed
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from archives import igc_files, pilot_name, raw_path  # noqa: E402
 from raw_stats import model_key, norm_class, build_lookup  # noqa: E402
-from paths import lines_file, pages_dir, registrations_dir, speeds_dir, tracks_dir  # noqa: E402
+from paths import (archive_stem, igc_dir, lines_file, pages_dir, registrations_dir,  # noqa: E402
+                   speeds_dir, tracks_dir)
 
 
 def atdata(html: str, key: str):
@@ -240,6 +241,8 @@ def course_from_goal(pts, plen, longest, ends, goal) -> tuple[dict | None, str]:
 # ---------- collection ----------
 
 class Fetcher:
+    """HTTP GET with at least FETCH_INTERVAL seconds between one Fetcher's requests."""
+
     def __init__(self):
         self.last = 0.0
 
@@ -255,22 +258,21 @@ class Fetcher:
         return body
 
 
-def task_tracks(fetcher: Fetcher, slug: str, date: str, url: str) -> dict[str, list]:
-    """Sampled tracks for one task, cached as gzipped JSON (the zip is not kept)."""
-    cache = tracks_dir() / slug / f"{date}-{re.sub(r'[^A-Za-z0-9]', '', url)[-24:]}.json.gz"
+def task_tracks(slug: str, date: str, url: str) -> dict[str, list]:
+    """Sampled tracks for one task, parsed from the raw archive that fetch_igc.py kept in
+    igc/, and cached as gzipped JSON in tracks/."""
+    cache = tracks_dir() / slug / f"{archive_stem(date, url)}.json.gz"
     if cache.exists():
         return json.loads(gzip.decompress(cache.read_bytes()))
-    body = fetcher.get(url)
+    raw = raw_path(slug, date, url)
+    if raw is None:
+        raise FileNotFoundError(f"no raw archive in {igc_dir() / slug}: run fetch_igc.py first")
     tracks = {}
-    if len(body) > 100:
-        with zipfile.ZipFile(io.BytesIO(body)) as z:
-            for info in z.infolist():
-                if not info.filename.lower().endswith(".igc"):
-                    continue
-                name, fixes = parse_igc(z.read(info).decode("latin-1"))
-                name = name or Path(info.filename).stem.split(".")[0]
-                if fixes and (name not in tracks or len(fixes) > len(tracks[name])):
-                    tracks[name] = fixes
+    for member, data in igc_files(raw):
+        name, fixes = parse_igc(data.decode("latin-1"))
+        name = pilot_name(name, member)
+        if fixes and (name not in tracks or len(fixes) > len(tracks[name])):
+            tracks[name] = fixes
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_bytes(gzip.compress(json.dumps(tracks).encode()))
     return tracks
@@ -332,7 +334,7 @@ def main() -> int:
     if args.events:
         slugs = [s for s in slugs if s in args.events]
 
-    fetcher, rows, log = Fetcher(), [], []
+    rows, log = [], []
     for slug in slugs:
         html = (pages_dir() / f"{slug}.html").read_text(encoding="utf-8")
         regs = registrations(html)
@@ -340,9 +342,9 @@ def main() -> int:
                  if b.get("type") == "task" for i in (b.get("tracks") or {}).get("inner", [])]
         for date, url in tasks:
             try:
-                tracks = task_tracks(fetcher, slug, date, url)
+                tracks = task_tracks(slug, date, url)
             except Exception as exc:  # report, never drop silently
-                log.append((slug, date, f"download failed: {exc}"))
+                log.append((slug, date, f"archive unreadable: {exc}"))
                 continue
             res, reason = analyse_task(tracks)
             if res is None:

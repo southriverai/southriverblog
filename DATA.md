@@ -18,7 +18,11 @@ and they read and write the folders below.
 | `speeds/track_speeds_report.md` | Speed by class: raw, per pilot, skill-adjusted km/h, land-outs counted, ranking places from switching, by CIVL ranking, within pilot, and the code that computes it | `poetry run python scripts/speed_model.py` |
 | `reference/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not. Not in git, so Time Machine is its only history; versions up to 2026-12-20 are in the repo's git history | By hand |
 | `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC | `poetry run python scripts/speed_plots.py` |
-| `airtribune/`, `tracks/` | Cached event pages (46 MB) and parsed task tracks (443 MB); both can be downloaded again, and the scripts reuse them unless `--refresh` is passed | The two collectors |
+| `igc/` | Every task's track archive exactly as Airtribune serves it (538 archives, 8.6 GB), never changed: one IGC file per pilot with 1 Hz fixes, both altitudes and all headers. Everything else built from tracks is rebuilt from here offline | `poetry run python scripts/fetch_igc.py --all` |
+| `airtribune/`, `tracks/` | Cached event pages (46 MB) and the tracks parsed from `igc/` for speeds (447 MB: position every 10 s) | `collect_airtribune.py`, `track_speeds.py` |
+| `tracks_alt/` | The tracks parsed from `igc/` with altitude, every 2 s (2.8 GB) | `poetry run python scripts/build_tracks_alt.py` |
+| `incidents/flights.csv`, `incidents/candidates.csv` | One row per pilot-task (class, hours airborne, landing point, candidate grade, or why it was left out) and one per incident candidate | `poetry run python scripts/incidents.py` |
+| `incidents/incident_report.md`, `incidents/candidates/` | Incident rates by class and a chart per candidate | `poetry run python scripts/incident_model.py` |
 
 ### Caveats
 
@@ -135,6 +139,71 @@ The same pilot put on each wing, on a task whose median pilot flies 30.0 km/h:
   out; a CCC edge out in front, alone, would not show here.
 - **Rebuilt courses.** Where the field split across routes or the route doubles back,
   a pilot's progress can be misread. Tasks where this was evident were skipped.
+
+## Incidents from tracks (2023 to 2026, Category 2)
+
+Part 3, from the competition tracks alone: no incident reports were used. A reserve
+throw, a spin or a collapse that is not recovered ends a track the same way, with the
+pilot no longer flying forward and dropping to the ground. `scripts/incidents.py`
+looks for that in every track and measures hours airborne as the exposure;
+`incident_model.py` writes the rates.
+
+- **Coverage:** 43,668 pilot-tasks in 461 tasks of 106 events, 124,611 hours airborne.
+  The two hike-and-fly events are left out. 1,208 tracks (2.7%) could not be used: no
+  flight in the track, a flight under ten minutes, or altitude that cannot be read near
+  the end. The share is 2.0% to 2.7% for CCC, C and two-liner D, so it does not tilt the
+  comparison. A further 3,002 tracks could not be matched to a registration.
+- **Candidates:** 44 flights end in a long, fast descent straight to the ground. Each
+  is graded:
+  - **likely incident (22):** the descent starts with a plunge of 8 m/s or more, as a
+    collapse or a spin does, then the pilot drifts down at 5 to 7 m/s and 15 to
+    20 km/h, as under a reserve, and lands away from where the others land;
+  - **possible (14):** a steady descent of the same kind with no plunge at the start,
+    or one into the goal field. Some of these are surely big ears or a B-stall flown
+    on purpose, which looks the same in a track;
+  - **tracker artefact (8):** a gap in the track, or GNSS altitude the tracker filled
+    in with a straight line. Not counted.
+
+| Class | Hours | Likely | Per 1,000 hours (95% interval) | Likely or possible | Per 1,000 hours (95% interval) |
+| --- | --- | --- | --- | --- | --- |
+| B | 8,441 | 3 | 0.36 (0.07 to 1.04) | 5 | 0.59 (0.19 to 1.38) |
+| C | 53,168 | 5 | 0.09 (0.03 to 0.22) | 7 | 0.13 (0.05 to 0.27) |
+| Two-liner D | 22,769 | 2 | 0.09 (0.01 to 0.32) | 4 | 0.18 (0.05 to 0.45) |
+| CCC | 39,086 | 12 | 0.31 (0.16 to 0.54) | 19 | 0.49 (0.29 to 0.76) |
+
+Rate ratio of CCC (95% interval); "same ranking band" compares pilots of the same CIVL
+ranking band (Mantel-Haenszel):
+
+| CCC against | Count | Raw | Same ranking band |
+| --- | --- | --- | --- |
+| Two-liner D | Likely | 3.5 (0.8 to 32) | 3.3 (0.5 to 21) |
+| Two-liner D | Likely or possible | 2.8 (0.9 to 11) | 2.5 (0.7 to 9.5) |
+| C and two-liner D together | Likely | 3.3 (1.2 to 10) | 4.5 (1.1 to 19) |
+| C and two-liner D together | Likely or possible | 3.4 (1.5 to 7.8) | 3.2 (1.2 to 8.6) |
+
+- **CCC pilots come down in an incident about three times as often per hour as C and
+  two-liner D pilots, and this holds for pilots of the same ranking.** Against two-liner
+  D alone the ratio is the same size, but D's 22,769 hours hold only 2 incidents, too
+  few to rule out chance.
+- **The CCC incidents are among the best pilots.** 11 of the 12 likely CCC incidents
+  are pilots ranked in the top 1,000, in 29,279 CCC hours; C and two-liner D pilots of
+  that band flew 26,654 hours with none. The 7 on C and two-liner D are all pilots
+  ranked beyond 1,000 or unranked.
+- **Two CCC pilots came down together** at pao2026 on 2026-07-09: descents starting 2 s
+  apart, landing 15 m apart, as after a mid-air collision. Both are counted.
+- **B is as high as CCC** (0.36 per 1,000 hours), on few hours and lower-ranked pilots.
+
+**Caveats.**
+
+- **Not confirmed incidents.** Grades come from the shape of the track. The charts in
+  `incidents/candidates/` were checked by eye, and the thresholds were set by looking
+  at these same tracks. Event safety reports, where they exist, would confirm them.
+- **Only incidents that end the flight.** A collapse recovered in the air, or a crash
+  on launch or landing at low speed, does not show.
+- **Where and how they fly.** CCC pilots lead more and fly the strongest conditions of
+  a task. The ranking band adjusts for skill, not for how hard a pilot pushes.
+- **Small numbers.** 22 likely incidents in all; one or two either way moves a class
+  rate a lot.
 
 ## Sources and access
 

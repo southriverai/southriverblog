@@ -6,6 +6,7 @@ the layout. The repo keeps only the code and the write-ups.
 """
 
 import os
+import re
 from pathlib import Path
 
 def data_root() -> Path:
@@ -21,6 +22,30 @@ def pages_dir() -> Path:
 def tracks_dir() -> Path:
     """Parsed task tracks: tracks/<event slug>/<task date>-<archive id>.json.gz."""
     return data_root() / "tracks"
+
+
+def igc_dir() -> Path:
+    """Task track archives exactly as Airtribune serves them, never changed:
+    igc/<event slug>/<task date>-<archive id>.zip. Everything built from tracks is
+    derived from these."""
+    return data_root() / "igc"
+
+
+def archive_stem(date: str, url: str) -> str:
+    """<task date>-<archive id>: the file name stem of one task's archive, shared by the
+    raw zip in igc/ and the parsed caches in tracks/ and tracks_alt/."""
+    return f"{date}-{re.sub(r'[^A-Za-z0-9]', '', url)[-24:]}"
+
+
+def tracks_alt_dir() -> Path:
+    """Task tracks with altitude, parsed from igc/ for incident detection:
+    tracks_alt/<event slug>/<task date>-<archive id>.json.gz."""
+    return data_root() / "tracks_alt"
+
+
+def incidents_dir() -> Path:
+    """Flight hours and incident candidates per pilot-task, and the incident report."""
+    return data_root() / "incidents"
 
 
 def registrations_dir() -> Path:

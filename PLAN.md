@@ -121,6 +121,15 @@ Checked 2026-12-20. No source gives incidents per hour by class with skill taken
   crash shows in a track. With tens of cases at most, that could tell a doubling of
   risk, not a 20% difference.
 
+### Status (2026-12-20)
+
+Done from the competition tracks alone, with no reports requested: hours flown per
+class and flights that end in an incident-shaped descent, graded likely or possible.
+CCC comes out at about three times the incident rate per hour of C and two-liner D
+together, for pilots of the same ranking band (95% interval about 1.1 to 19). Against
+two-liner D alone there are too few D incidents to tell. Results and caveats are in
+[DATA.md](DATA.md), under Incidents from tracks.
+
 ## Known weaknesses
 
 - **Reporting bias.** Incidents are under-reported, possibly at different rates per
@@ -145,5 +154,7 @@ automated collection.
 3. Ask XContest and DHV for data access.
 4. Check the line counts marked "not checked" in `reference/glider_lines.csv` in the data folder.
 5. Add seasons before 2023 if part 2 needs more pilots who changed class.
-6. Part 3: detect reserve throws and crashes in the competition tracks, with hours per
-   class as the exposure.
+6. Part 3: check the likely incidents against event safety or stewards' reports where
+   they are published, and add seasons before 2023 for more two-liner D hours.
+7. Rerun `track_speeds.py --all`: it now parses the kept archives in `igc/`, which adds
+   two RAR-packed tasks (bayramoren-xc-open-2023) that the old download could not read.
