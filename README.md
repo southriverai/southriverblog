@@ -3,6 +3,7 @@
 - [Plan: CCC vs EN-D, measured](PLAN.md)
 - [Data collected and sources](DATA.md)
 - [What does a CCC wing give you over an EN-D wing?](ccc-vs-en-d.md)
+- [Blog outline: Are CCC wings dumb?](blog/are-ccc-wings-dumb.md)
 
 ## Running the scripts
 
