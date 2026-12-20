@@ -28,6 +28,92 @@ have little to do with XC.
 - Possible upside to say in one line: I have no wing of my own to justify.
 - Keep it to two or three sentences; it sets the tone, it is not an apology.
 
+## What CCC wings are for (straight after the disclaimer)
+
+- Link CIVL's own explainer here, as the first source in the post:
+  [Explained: Paragliders permitted in FAI Category 1 Cross-Country events](https://xcmag.com/wp-content/uploads/2014/02/Annex-18c-PG-Competition-Class-explained-1.pdf),
+  CIVL Paragliding Committee, 2015 edition, revision 1.9, published 7 January 2014
+  (hosted by Cross Country magazine). Wording below checked against that PDF on
+  2026-12-20.
+- Exact quote for the post, from its section 3 (Goals): the class was created "with
+  the purpose of World and Continental Championships in mind: safe, fair and satisfying
+  contest flying."
+- The three goals, paraphrased; only the satisfaction one is worth quoting:
+  - **Safety**: safe for adequately trained competition pilots in competition
+    conditions.
+  - **Fairness**: wings available for a wide range of pilot weights, and no advantage
+    from modifying a glider.
+  - **Satisfaction**: "a satisfactory flying experience to the world's best competition
+    pilots". Note the wording: satisfactory experience, not satisfying wing.
+- The limits in its summary (section 1.1), paraphrased: full EN certification as the
+  base, top speed capped at 65 km/h, flat aspect ratio capped at the highest of any EN
+  wing by the end of 2013 (7.90, §5.5), risers that stop pilots exceeding the certified
+  top speed, and flight tests at the top of each wing's weight range, in a competition
+  harness where relevant.
+- The punchline for XC readers: by CIVL's own description the class was designed for
+  championships and the world's best pilots. Nobody designed it for an XC pilot.
+- Pilot-facing explainers to link alongside:
+  - Flybubble, [Understanding CIVL Competition Class (CCC)](https://flybubble.com/blogs/blog/ccc),
+    2 September 2014 (read 2026-12-20). Written when the final rules came out; puts
+    the aspect ratio limit in context against the wings of the day, and predicted
+    two-liners with "possibly demanding spin recovery and increased cravatte risk".
+  - Cross Country magazine, [How to: Move from EN D to CCC](https://xcmag.com/magazine-articles/moving-up-to-ccc/),
+    Malin Lobb, June 2021. **Not read yet**: the site refused automated access. Read
+    it before citing.
+- Caveat to keep in mind, not necessarily in the post: the 2014 explainer predates the
+  final rules (Flybubble's summary differs on details such as the waiting time before
+  the pilot may intervene). The current rules are FAI Sporting Code Section 7G, 2024
+  edition. Cite the explainer for the purpose, not for today's limits.
+
+## What the pilots who fly them say
+
+A short tour of written criticism from people who fly these wings, before any data.
+It answers the disclaimer: I have not flown them, so here is what those who have say.
+Mostly paraphrase; one short quote per source at most.
+
+Read and checked (2026-12-20):
+
+- **Chrigel Maurer**, competition and X-Alps pilot and glider developer, on
+  the [Cloudbase Mayhem podcast #257](https://www.cloudbasemayhem.com/256-chrigel-maurer-and-the-safety-debate/)
+  (13 October 2025). On a CCC wing he feels stressed for about 40% of his airtime and
+  really stressed for about 10%. Two-liners are harder to handle than three-liners, with
+  bigger cravats and more dynamic collapses that need a lot of practice. The CCC rules
+  cut top speed and also cut accidents. In a clear competition task, performance
+  matters little. Candidate quote: "I feel 40 % of the time, I feel a bit stressed."
+  Check it against the episode audio before using it.
+- **CIVL itself**, in the same 2014 explainer: the reason for capping aspect ratio was
+  that experts, manufacturers included, were tired of the arms race, and the number of
+  pilots able to fully control such wings in all situations was shrinking. Criticism
+  of the high end from the body that runs the class.
+- **EN-C two-liner pilots**, in Melchior Lindenstruth's
+  [survey report](https://www.myparaworld.ch/media/files/enc-2-lines-survey-the-report-6.1.2024-.pdf)
+  (6 January 2024, 288 responses). Mostly happy: 92.5% feel good on the wing. But the
+  pilots who chose one average 18 years of flying and 134 hours a year, and only 4.5%
+  call themselves leisure pilots. 13.9% report trouble with rapid descent, and big ears
+  are often called difficult. Some pilots dropped the wing because they were not
+  convinced the performance was better while the safety was worse. SIV instructor
+  Dani Loritz is quoted saying half of the C two-liner pilots on their SIV courses end up in
+  the water. Two-liner C is not CCC, but it is the same technology reaching the wings XC
+  readers actually buy.
+
+Leads found in search results, **not read yet**; read each before using it:
+
+- Cross Country magazine's [Ozone Zeno review](https://xcmag.com/paraglider-reviews/ozone-zeno-review-en-d/):
+  reportedly a test pilot rated it 30% to 40% more demanding than the King or M6 in
+  lively air.
+- Ozone's own product pages: the Enzo 3 reportedly "requires a high level of piloting
+  skills" and points unsure pilots to the Zeno; the Zeno 2 reportedly targets pilots
+  flying 100 hours a year with a solid SIV background. Manufacturers warning off their
+  own customers is a good line if the wording holds.
+- 2025 World Championship in Castelo, Brazil: reportedly a fatal accident, the FFVL
+  calling for the CIVL board to resign and a pause on Category 1 events for a safety
+  review. Check against [Cross Country's report](https://xcmag.com/news/comps-and-events/bram-declercq-1980-2025/)
+  and FAI's statement. Handle with care; one sentence at most, and only if verified.
+- Paragliding Forum threads such as "Flying a CCC wing without being a comp pilot"
+  (`paraglidingforum.com/viewtopic.php?t=107050`): anonymous posts, so use only to
+  show the range of opinion, never as evidence. The forum did not load for automated
+  reading.
+
 ## 1. The question
 
 - Open on the familiar scene: the pilots who leave you behind on a big day are on
@@ -35,9 +121,8 @@ have little to do with XC.
 - Jargon box, kept short:
   - **EN A to D**: the certification classes most readers fly; D is the least
     forgiving certified class.
-  - **CCC** (CIVL Competition Class): competition wings, certified under a separate
-    standard in which the test pilot may intervene during collapse tests. Required at
-    world and continental championships.
+  - **CCC** (CIVL Competition Class): covered in "What CCC wings are for" above; one
+    line here at most.
   - **Two-liner**: a wing with two main line rows per side instead of three; less drag,
     more performance, and behaviour closer to CCC. Almost all current EN-D wings are
     two-liners, and two-liner EN-C wings now exist too.
