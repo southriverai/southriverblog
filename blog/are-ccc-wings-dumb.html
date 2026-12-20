@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Are CCC wings dumb?</title>
-<meta name="claude:search" content="Draft outline for a paragliding blog post asking whether CCC competition wings are worth it for cross-country pilots. Set as a plain black-on-white technical article: title, short answer and a small bar chart comparing the raw speed gap with the same-pilot gap. A contents sidebar leads to the outline sections, sources with read status, open decisions and a pre-publishing checklist.">
+<meta name="claude:search" content="Draft outline for a paragliding blog post asking whether CCC competition wings are worth it for cross-country pilots. Set as a plain black-on-white technical article: title, short answer and a small bar chart comparing the raw speed gap with the same-pilot gap. The disclaimer sits in a grey box, and a contents sidebar leads to the outline sections, some already drafted as prose, sources with read status, open decisions and a pre-publishing checklist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -58,6 +58,13 @@ section .wrap{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);ga
 .side .kicker{font-size:14px;color:var(--mute);margin-bottom:4px}
 .side p{color:var(--mute);font-size:15px}
 .body{max-width:44em}
+.disc{background:light-dark(#eeeeee,#242424);border:1px solid light-dark(#dcdcdc,#333333);border-radius:6px;padding:18px 22px;margin:4px 0 16px}
+.disc p{margin:0;font-style:italic}
+.drafted{font-size:14px;color:var(--mute);margin:0 0 10px}
+.jargon{border-left:2px solid var(--line);padding-left:16px;margin:14px 0}
+.jargon p{margin-bottom:10px}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--mute);min-height:36px;display:flex;align-items:center}
 .big{display:flex;flex-wrap:wrap;gap:12px 36px;margin:10px 0 16px}
 .big div{font-size:14px;color:var(--mute);max-width:16em}
 .big b{display:block;font-size:clamp(24px,3vw,32px);color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
@@ -100,13 +107,9 @@ footer{color:var(--mute);font-size:15px}
 <section id="disclaimer" class="band"><div class="wrap">
   <div class="side"><div class="kicker">Opens the post</div><h2>I have never flown one</h2></div>
   <div class="body">
-    <blockquote>I have never flown a C, D or CCC wing, and maybe never will.</blockquote>
-    <ul>
-      <li>First lines of the post, before anything else.</li>
-      <li>So this is a post about data, not about how these wings feel. Handling, workload and collapse behaviour come from the certification rules and from what others report, and should be read that way.</li>
-      <li>Possible upside, in one line: I have no wing of my own to justify.</li>
-      <li>Two or three sentences. It sets the tone; it is not an apology.</li>
-    </ul>
+    <p class="drafted">Drafted 20 December 2026</p>
+    <div class="disc"><p>First, a disclaimer: I have never flown a C, D or CCC wing, and maybe never will. So this is not a post about how these wings feel. Where I say anything about handling or collapses, it comes from the certification rules and from what the pilots who fly them have written. What I can do is count, and I have no wing of my own to justify.</p></div>
+    <p class="note">Four sentences, set apart as a preface rather than an apology.</p>
   </div>
 </div></section>
 
@@ -175,18 +178,29 @@ footer{color:var(--mute);font-size:15px}
 <section id="s1" class="band"><div class="wrap">
   <div class="side"><div class="kicker">Section 1</div><h2>The question</h2></div>
   <div class="body">
-    <ul>
-      <li>Open on the familiar scene: the pilots who leave you behind on a big day are on CCC wings. Easy conclusion: get one.</li>
-      <li>Jargon box, kept short:
-        <ul>
-          <li><b>EN A to D:</b> the certification classes most readers fly; D is the least forgiving certified class.</li>
-          <li><b>CCC:</b> covered in "What CCC is for" above; one line here at most.</li>
-          <li><b>Two-liner:</b> two main line rows per side instead of three; less drag, more performance, behaviour closer to CCC. Almost all current EN-D wings are two-liners, and two-liner EN-C wings now exist too.</li>
-        </ul>
-      </li>
-      <li>Why "dumb": a CCC wing gives up passive safety (less self-recovery, more violent collapses at speed, constant active flying) for performance.</li>
-      <li>That trade only makes sense if the performance is real. So: how much faster is a CCC wing for the same pilot?</li>
-    </ul>
+    <p class="drafted">Drafted 20 December 2026</p>
+    <p>You know the scene. A good day, a good climb, and you are working it carefully. A pilot on a long, thin wing joins underneath you, climbs through you, leaves at the top and is gone. By the next thermal they are a dot on the horizon. Later you look up the wing: a CCC. The conclusion writes itself. If you want to fly like that, you need one of those.</p>
+    <p>This post asks whether that conclusion holds.</p>
+    <p>Some terms first, for anyone who has never had a reason to care about competition rules.</p>
+    <div class="jargon">
+      <p><b>EN A to D</b> are the certification classes almost all of us fly. A wing is tested for how it behaves after collapses, stalls and spins, and the class says how much it asks of the pilot. D is the most demanding class that still passes those tests on its own.</p>
+      <p><b>CCC</b>, the CIVL Competition Class, is the class the international competition body created for its championships. More on what it is for in the next section.</p>
+      <p><b>A two-liner</b> has two main rows of lines on each side instead of three. Fewer lines mean less drag and more performance at speed, and behaviour closer to a CCC wing. Almost every current EN-D wing is a two-liner, and two-liner EN-C wings now exist as well.</p>
+    </div>
+    <p>What does a CCC wing ask of you in return for its performance? Mostly passive safety. An EN wing has to come back from its test collapses by itself. In the CCC tests the test pilot is allowed to step in and help the wing recover. So a CCC wing is not certified to sort itself out; it is certified to be sorted out by a good pilot. In practice that means collapses at speed that are more violent, cravats that are bigger, and a wing that wants active flying all the time, not only when the air gets rough.</p>
+    <p>That can be a fair trade. Pilots accept more risk for more performance in every corner of this sport, and nobody flies a wing for its certification letter. But the trade only makes sense if the performance is real, and if it is real for you rather than for the pilot who happens to fly it.</p>
+    <p>So the question of this post is narrow. Take the same pilot, on the same course, on the same day. Put them on a CCC wing instead of a two-liner EN-D. How much faster are they?</p>
+    <p>Why two-liner D, when most readers fly B or C? Because that is what the data can compare. In the competitions I measured, a D wing almost always meant a two-liner, and hundreds of pilots flew both a two-liner D and a CCC. That makes it the cleanest comparison there is. The C numbers come later, and they are the most surprising part.</p>
+    <details>
+      <summary>Notes on this draft</summary>
+      <ul>
+        <li><b>Order to decide:</b> this opening scene works best straight after the disclaimer, as the hook, with "What CCC wings are for" and "What the pilots who fly them say" after it. The jargon box already points forward.</li>
+        <li><b>No seconds</b> in the certification paragraph: the 2014 explainer and Flybubble's summary of the final rules give different waiting times. Check FAI Sporting Code Section 7G (2024) before adding a number.</li>
+        <li><b>"Bigger cravats" and "active flying all the time"</b> echo Chrigel Maurer's podcast, which the pilots section quotes.</li>
+        <li><b>No spoiler yet:</b> one option is a closing line "Spoiler: about 1%". Left out so section 2 does the work.</li>
+        <li><b>Numbers:</b> "almost always a two-liner" is 94% of D entries; "hundreds flew both" is 260 pilots registered on both D and CCC, 180 timed on both.</li>
+      </ul>
+    </details>
   </div>
 </div></section>
 
