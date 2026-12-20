@@ -13,6 +13,9 @@ poetry env use python3.11
 poetry install
 ```
 
+Large local data (cached pages and tracks) lives in `~/data/jaap-para/`, outside the
+repo; set `JAAP_PARA_DATA` to use another folder.
+
 | Step | Command |
 | --- | --- |
 | Collect registrations for a season | `poetry run python scripts/collect_airtribune.py --year 2025` |

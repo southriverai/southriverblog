@@ -39,6 +39,24 @@ The same pilot put on each wing. A pilot's skill is their own average speed with
 | Top quarter (75th percentile) | 31.2 | 31.4 (30.9 to 32.0) | 32.0 (31.4 to 32.7) |
 | Top 10% (90th percentile) | 33.8 | 34.1 (33.5 to 34.8) | 34.7 (34.1 to 35.4) |
 
+## Counting land-outs
+
+11131 of 37195 pilot-tasks (30%) landed out before the end of the timed stretch and have no speed. Speed alone times a class that lands out often only on its good days. Three per-pilot models on the same footing as the speed model, each relative to two-liner D:
+
+- **Placing, timed only**: each timed pilot's place among the timed pilots of that task, as places gained by a median pilot in a field of 100. Same pilots as the speed model, so it shows what changes with the measure alone.
+- **Placing, every pilot**: the same, with land-outs placed behind every timed pilot in order of how far they got.
+- **Finish rate**: the change in the chance of reaching the end of the timed stretch, in percentage points.
+
+| Class vs two-liner D | Speed, timed only | Placing, timed only | Placing, every pilot | Finish rate |
+| --- | --- | --- | --- | --- |
+| B | -0.3% (-5.3% to +5.0%) | -4.4 (-10.4 to +1.7) | +0.8 (-3.7 to +5.3) | -2.1 (-7.2 to +3.0) |
+| C | +2.7% (+0.7% to +4.8%) | +0.1 (-2.8 to +2.9) | +3.7 (+1.0 to +6.3) | +2.3 (-0.5 to +5.2) |
+| D three-liner | +0.1% (-9.1% to +10.2%) | -2.8 (-13.0 to +7.6) | -3.8 (-15.3 to +7.9) | +2.3 (-9.6 to +14.2) |
+| CCC | +0.9% (-1.0% to +2.8%) | +1.0 (-2.0 to +4.0) | +1.5 (-1.2 to +4.1) | +0.8 (-1.8 to +3.3) |
+| Pilot-tasks, pilots | 9989, 536 | 9989, 536 | 14115, 581 | 14115, 581 |
+
+In speed terms: among timed pilots one unit of placing score is worth 24.8% of speed, so the CCC placing effect with land-outs counted is worth about +0.8% (-0.7% to +2.3%).
+
 ## What switching from two-liner D to CCC would do to a CIVL ranking
 
 The per-pilot CCC effect, converted into ranking places with the relation between speed and ranking among pilots on the same class (so the wing is not in it):
@@ -89,11 +107,11 @@ A pilot who moves up has usually also improved, which flatters CCC; one who move
 The per-pilot model, the skill-adjusted speeds and the ranking conversion above come from these functions in `scripts/speed_model.py`, quoted from the code that produced this report. `ols_clustered` is ordinary least squares with standard errors clustered by pilot.
 
 ```python
-def fit_pilot_effects(rows: list[dict]) -> dict:
-    """Pilot fixed effects on log(speed ratio): class effects and a yearly trend, from
-    pilots timed on more than one class, plus every pilot's skill (their mean log speed
-    ratio with their wing's effect taken off)."""
-    timed = [r for r in rows if r["ratio"] and r["group"] in GROUPS and r["civl_id"]]
+def fit_pilot_effects(rows: list[dict], outcome=log_ratio) -> dict:
+    """Pilot fixed effects on an outcome, by default log(speed ratio): class effects and a
+    yearly trend, from pilots seen on more than one class, plus every pilot's skill (their
+    mean outcome with their wing's effect taken off)."""
+    timed = [r for r in rows if outcome(r) is not None and r["group"] in GROUPS and r["civl_id"]]
     by_p = defaultdict(list)
     for r in timed:
         by_p[r["civl_id"]].append(r)
@@ -105,7 +123,7 @@ def fit_pilot_effects(rows: list[dict]) -> dict:
         first = min(r["task_date"] for r in rs)
         feats = [[1.0 if r["group"] == g else 0.0 for g in fe_groups] +
                  [years_between(first, r["task_date"])] for r in rs]
-        yy = [math.log(r["ratio"]) for r in rs]
+        yy = [outcome(r) for r in rs]
         mx = [statistics.mean(c) for c in zip(*feats)]
         my = statistics.mean(yy)
         for f, v in zip(feats, yy):
@@ -122,7 +140,7 @@ def fit_pilot_effects(rows: list[dict]) -> dict:
         effect[fe_groups[i]], effect_se[fe_groups[i]] = beta[k], se[k]
     skill = {}
     for pid, rs in by_p.items():
-        vals = [math.log(r["ratio"]) - effect[r["group"]] for r in rs if r["group"] in effect]
+        vals = [outcome(r) - effect[r["group"]] for r in rs if r["group"] in effect]
         if vals:
             skill[pid] = statistics.mean(vals)
     return {"effect": effect, "effect_se": effect_se, "trend": beta[-1], "trend_se": se[-1],
@@ -152,4 +170,30 @@ def speed_rank_slope(rows: list[dict], glider_group: str) -> tuple[float, float,
 def rank_after_switch(rank: float, speed_effect: float, slope: float) -> float:
     """The CIVL rank whose pilots fly speed_effect (log) faster than pilots at `rank`."""
     return rank * math.exp(speed_effect / slope)
+
+
+def task_placing(rows: list[dict]) -> None:
+    """Per task, order pilots best first: timed pilots by speed, then land-outs by how far
+    they got. Each place becomes a normal score (0 is the middle of the field, +1 about
+    the 84th percentile), so fields of any size compare. Sets place_all, over every
+    pilot, and place_timed, over timed pilots only, the like-for-like check."""
+    by_task = defaultdict(list)
+    for r in rows:
+        by_task[r["task"]].append(r)
+    for rs in by_task.values():
+        for key, pool in (("place_all", rs), ("place_timed", [r for r in rs if r["ratio"]])):
+            order = sorted(pool, key=lambda r: (0, -r["ratio"]) if r["ratio"] else (1, -r["reached"]))
+            n, i = len(order), 0
+            while i < n:  # equal results share their average place
+                j = i
+                k = (order[i]["ratio"], order[i]["reached"] if not order[i]["ratio"] else 0)
+                while j + 1 < n and (order[j + 1]["ratio"], order[j + 1]["reached"]
+                                     if not order[j + 1]["ratio"] else 0) == k:
+                    j += 1
+                place = (i + j) / 2 + 1
+                for r in order[i:j + 1]:
+                    r[key] = NormalDist().inv_cdf(1 - (place - 0.5) / n)
+                i = j + 1
+        for r in rs:
+            r.setdefault("place_timed", None)
 ```

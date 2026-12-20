@@ -14,12 +14,13 @@ is rebuilt from the tracks themselves:
    route, divided by the time the pilot took between them. Every pilot flew that stretch
    on the same day, so dividing by the task median removes the day's conditions.
 
-Pilots are matched to registrations by name, in memory only: the output carries the
-CIVL ID and glider class, never a name.
+Pilots are matched to registrations by name; the output identifies them by CIVL ID.
 
 Usage:
-  python3.11 scripts/track_speeds.py --events monarca2025      # some events
-  python3.11 scripts/track_speeds.py --all                     # every cached event
+  poetry run python scripts/track_speeds.py --events monarca2025   # some events
+  poetry run python scripts/track_speeds.py --all                  # every cached event
+
+Tracks and event pages are cached in ~/data/jaap-para/ (see paths.py), outside the repo.
 """
 
 import argparse
@@ -39,7 +40,6 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw"
 USER_AGENT = "jaap-para research script (Python urllib)"
 FETCH_INTERVAL = 2.0
 
@@ -58,6 +58,7 @@ MIN_PILOTS_AT_TO = 5     # a task needs this many pilots with a speed
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from raw_stats import model_key, norm_class, build_lookup  # noqa: E402
+from paths import pages_dir, tracks_dir  # noqa: E402
 
 
 def atdata(html: str, key: str):
@@ -256,7 +257,7 @@ class Fetcher:
 
 def task_tracks(fetcher: Fetcher, slug: str, date: str, url: str) -> dict[str, list]:
     """Sampled tracks for one task, cached as gzipped JSON (the zip is not kept)."""
-    cache = RAW / "tracks" / slug / f"{date}-{re.sub(r'[^A-Za-z0-9]', '', url)[-24:]}.json.gz"
+    cache = tracks_dir() / slug / f"{date}-{re.sub(r'[^A-Za-z0-9]', '', url)[-24:]}.json.gz"
     if cache.exists():
         return json.loads(gzip.decompress(cache.read_bytes()))
     body = fetcher.get(url)
@@ -319,14 +320,16 @@ def main() -> int:
     lines = {tuple(r["model_key"].split("/", 1)): r["lines"]
              for r in csv.DictReader((ROOT / "data" / "glider_lines.csv").open(encoding="utf-8"))}
 
-    pages = sorted((RAW / "airtribune").glob("*.html"))
+    pages = sorted(pages_dir().glob("*.html"))
+    if not pages:
+        raise SystemExit(f"No cached event pages in {pages_dir()}: run collect_airtribune.py first")
     slugs = [p.stem for p in pages if p.stem != "events-past"]
     if args.events:
         slugs = [s for s in slugs if s in args.events]
 
     fetcher, rows, log = Fetcher(), [], []
     for slug in slugs:
-        html = (RAW / "airtribune" / f"{slug}.html").read_text(encoding="utf-8")
+        html = (pages_dir() / f"{slug}.html").read_text(encoding="utf-8")
         regs = registrations(html)
         tasks = [(b.get("date", ""), i["url"]) for b in atdata(html, "blog") or []
                  if b.get("type") == "task" for i in (b.get("tracks") or {}).get("inner", [])]
@@ -356,7 +359,11 @@ def main() -> int:
                     "glider_model_key": "/".join(model_key(reg)),
                     "route_km": f"{res['route_km']:.1f}",
                     "task_median_kmh": f"{res['median_kmh']:.2f}",
+                    # timed: reached the end of the timed stretch and has a speed.
+                    # landed_out: stopped before it; reached_km says how far it got.
+                    "outcome": "timed" if v["speed_kmh"] else "landed_out",
                     "reached_frac": f"{v['reached_frac']:.3f}",
+                    "reached_km": f"{v['reached_frac'] * res['route_km']:.1f}",
                     "speed_kmh": f"{v['speed_kmh']:.2f}" if v["speed_kmh"] else "",
                     "speed_ratio": f"{v['speed_ratio']:.4f}" if v["speed_ratio"] else "",
                 })
@@ -377,7 +384,7 @@ def main() -> int:
             fh.write("\t".join(e) + "\n")
     ok = sum(1 for e in log if e[2].startswith("ok"))
     print(f"Tasks analysed: {ok}; skipped: {len(log) - ok}. Wrote {len(rows)} rows to "
-          f"{out.relative_to(ROOT)} and the task log to {log_path.relative_to(ROOT)}")
+          f"{out} and the task log to {log_path}")
     return 0
 
 

@@ -1,6 +1,6 @@
 """Compare on-course speed between glider classes, raw and with pilot skill taken out.
 
-Usage: python3.11 scripts/speed_model.py data/track_speeds.csv
+Usage: poetry run python scripts/speed_model.py data/track_speeds.csv
 
 Reads the per-pilot, per-task speeds from track_speeds.py and writes a markdown report
 beside it. Speeds are relative to the task median, so the day's conditions are out.
@@ -14,12 +14,15 @@ Corrections for skill, best first:
 - Ranking: regress on class and log(CIVL ranking). The ranking is earned from
   competition results, which depend on the wing, so it partly measures the wing
   itself: at equal ranking a D pilot is likely the better pilot, which biases the CCC
-  advantage towards zero. Kept as a lower bound, not as the answer.
+  advantage towards zero, while the ranking being from December 2026 adds bias of
+  its own. Kept as a cross-check, not as the answer.
 
 Standard errors are clustered by pilot, since one pilot flies many tasks.
 
-Only pilots who reached the end of the measured stretch have a speed, so the report
-also gives each class's share that got there.
+Only pilots who reached the end of the measured stretch have a speed, which times a
+class that lands out often only on its good days. The land-out section fixes that by
+ranking every pilot in each task (timed pilots by speed, then land-outs by how far they
+got) and comparing places, and by comparing how often each pilot finishes.
 """
 
 import csv
@@ -29,6 +32,7 @@ import random
 import statistics
 import sys
 from collections import Counter, defaultdict
+from statistics import NormalDist
 from pathlib import Path
 
 GROUPS = ["B", "C", "D two-liner", "D three-liner", "CCC"]
@@ -98,7 +102,40 @@ def load(path: Path) -> list[dict]:
         r["rank"] = rank if 0 < rank <= RANKED_MAX else None
         r["ratio"] = float(r["speed_ratio"]) if r["speed_ratio"] else None
         r["task"] = f"{r['event_slug']} {r['task_date']}"
+        r["reached"] = float(r["reached_frac"])
+        r["finished"] = 1.0 if r["ratio"] else 0.0
+    task_placing(rows)
     return rows
+
+
+def task_placing(rows: list[dict]) -> None:
+    """Per task, order pilots best first: timed pilots by speed, then land-outs by how far
+    they got. Each place becomes a normal score (0 is the middle of the field, +1 about
+    the 84th percentile), so fields of any size compare. Sets place_all, over every
+    pilot, and place_timed, over timed pilots only, the like-for-like check."""
+    by_task = defaultdict(list)
+    for r in rows:
+        by_task[r["task"]].append(r)
+    for rs in by_task.values():
+        for key, pool in (("place_all", rs), ("place_timed", [r for r in rs if r["ratio"]])):
+            order = sorted(pool, key=lambda r: (0, -r["ratio"]) if r["ratio"] else (1, -r["reached"]))
+            n, i = len(order), 0
+            while i < n:  # equal results share their average place
+                j = i
+                k = (order[i]["ratio"], order[i]["reached"] if not order[i]["ratio"] else 0)
+                while j + 1 < n and (order[j + 1]["ratio"], order[j + 1]["reached"]
+                                     if not order[j + 1]["ratio"] else 0) == k:
+                    j += 1
+                place = (i + j) / 2 + 1
+                for r in order[i:j + 1]:
+                    r[key] = NormalDist().inv_cdf(1 - (place - 0.5) / n)
+                i = j + 1
+        for r in rs:
+            r.setdefault("place_timed", None)
+
+
+def log_ratio(r: dict) -> float | None:
+    return math.log(r["ratio"]) if r["ratio"] else None
 
 
 def years_between(a: str, b: str) -> float:
@@ -107,11 +144,11 @@ def years_between(a: str, b: str) -> float:
     return (days(b) - days(a)) / 365.0
 
 
-def fit_pilot_effects(rows: list[dict]) -> dict:
-    """Pilot fixed effects on log(speed ratio): class effects and a yearly trend, from
-    pilots timed on more than one class, plus every pilot's skill (their mean log speed
-    ratio with their wing's effect taken off)."""
-    timed = [r for r in rows if r["ratio"] and r["group"] in GROUPS and r["civl_id"]]
+def fit_pilot_effects(rows: list[dict], outcome=log_ratio) -> dict:
+    """Pilot fixed effects on an outcome, by default log(speed ratio): class effects and a
+    yearly trend, from pilots seen on more than one class, plus every pilot's skill (their
+    mean outcome with their wing's effect taken off)."""
+    timed = [r for r in rows if outcome(r) is not None and r["group"] in GROUPS and r["civl_id"]]
     by_p = defaultdict(list)
     for r in timed:
         by_p[r["civl_id"]].append(r)
@@ -123,7 +160,7 @@ def fit_pilot_effects(rows: list[dict]) -> dict:
         first = min(r["task_date"] for r in rs)
         feats = [[1.0 if r["group"] == g else 0.0 for g in fe_groups] +
                  [years_between(first, r["task_date"])] for r in rs]
-        yy = [math.log(r["ratio"]) for r in rs]
+        yy = [outcome(r) for r in rs]
         mx = [statistics.mean(c) for c in zip(*feats)]
         my = statistics.mean(yy)
         for f, v in zip(feats, yy):
@@ -140,7 +177,7 @@ def fit_pilot_effects(rows: list[dict]) -> dict:
         effect[fe_groups[i]], effect_se[fe_groups[i]] = beta[k], se[k]
     skill = {}
     for pid, rs in by_p.items():
-        vals = [math.log(r["ratio"]) - effect[r["group"]] for r in rs if r["group"] in effect]
+        vals = [outcome(r) - effect[r["group"]] for r in rs if r["group"] in effect]
         if vals:
             skill[pid] = statistics.mean(vals)
     return {"effect": effect, "effect_se": effect_se, "trend": beta[-1], "trend_se": se[-1],
@@ -170,6 +207,58 @@ def speed_rank_slope(rows: list[dict], glider_group: str) -> tuple[float, float,
 def rank_after_switch(rank: float, speed_effect: float, slope: float) -> float:
     """The CIVL rank whose pilots fly speed_effect (log) faster than pilots at `rank`."""
     return rank * math.exp(speed_effect / slope)
+
+
+def places_in_100(b: float, se: float) -> str:
+    """A placing effect as places gained by the median pilot in a field of 100."""
+    f = lambda z: 100 * (NormalDist().cdf(z) - 0.5)
+    return f"{f(b):+.1f} ({f(b - 1.96 * se):+.1f} to {f(b + 1.96 * se):+.1f})"
+
+
+def landout_section(rows: list[dict], speed_fe: dict) -> list[str]:
+    out = ["\n## Counting land-outs\n"]
+    n_out = sum(1 for r in rows if not r["ratio"])
+    out.append(f"{n_out} of {len(rows)} pilot-tasks ({100 * n_out / len(rows):.0f}%) landed out "
+               "before the end of the timed stretch and have no speed. Speed alone times a "
+               "class that lands out often only on its good days. Three per-pilot models "
+               "on the same footing as the speed model, each relative to two-liner D:\n")
+    out.append("- **Placing, timed only**: each timed pilot's place among the timed pilots of "
+               "that task, as places gained by a median pilot in a field of 100. Same pilots "
+               "as the speed model, so it shows what changes with the measure alone.")
+    out.append("- **Placing, every pilot**: the same, with land-outs placed behind every "
+               "timed pilot in order of how far they got.")
+    out.append("- **Finish rate**: the change in the chance of reaching the end of the timed "
+               "stretch, in percentage points.\n")
+    fits = {
+        "timed": fit_pilot_effects(rows, lambda r: r["place_timed"]),
+        "all": fit_pilot_effects(rows, lambda r: r["place_all"]),
+        "finish": fit_pilot_effects(rows, lambda r: r["finished"]),
+    }
+    out.append("| Class vs two-liner D | Speed, timed only | Placing, timed only | "
+               "Placing, every pilot | Finish rate |")
+    out.append("| --- | --- | --- | --- | --- |")
+    for g in GROUPS:
+        if g == BASE or g not in fits["all"]["effect"]:
+            continue
+        cell = lambda fe, fmt: fmt(fe["effect"][g], fe["effect_se"][g]) if g in fe["effect"] else "n/a"
+        pts = lambda b, se: f"{100 * b:+.1f} ({100 * (b - 1.96 * se):+.1f} to {100 * (b + 1.96 * se):+.1f})"
+        out.append(f"| {g} | {cell(speed_fe, pct_effect)} | {cell(fits['timed'], places_in_100)} | "
+                   f"{cell(fits['all'], places_in_100)} | {cell(fits['finish'], pts)} |")
+    out.append(f"| Pilot-tasks, pilots | {speed_fe['n_rows']}, {speed_fe['n_pilots']} | "
+               f"{fits['timed']['n_rows']}, {fits['timed']['n_pilots']} | "
+               f"{fits['all']['n_rows']}, {fits['all']['n_pilots']} | "
+               f"{fits['finish']['n_rows']}, {fits['finish']['n_pilots']} |")
+    # Placing in speed terms: how log speed moves with the placing score among timed pilots.
+    timed = [r for r in rows if r["ratio"] and r["civl_id"]]
+    beta, _ = ols_clustered([[1.0, r["place_timed"]] for r in timed],
+                            [math.log(r["ratio"]) for r in timed], [r["civl_id"] for r in timed])
+    slope = beta[1]
+    if "CCC" in fits["all"]["effect"]:
+        b, se = fits["all"]["effect"]["CCC"], fits["all"]["effect_se"]["CCC"]
+        out.append(f"\nIn speed terms: among timed pilots one unit of placing score is worth "
+                   f"{100 * (math.exp(slope) - 1):.1f}% of speed, so the CCC placing effect "
+                   f"with land-outs counted is worth about {pct_effect(b * slope, se * slope)}.")
+    return out
 
 
 def main() -> int:
@@ -250,6 +339,9 @@ def main() -> int:
                 v, lo, hi = skill_adjusted_kmh(fe, task_med, q, g)
                 cells.append(f"{v:.1f}" if g == BASE else f"{v:.1f} ({lo:.1f} to {hi:.1f})")
             out.append(f"| {label} | " + " | ".join(cells) + " |")
+
+    if fe:
+        out.extend(landout_section(rows, fe))
 
     if fe and "CCC" in fe["effect"]:
         out.append("\n## What switching from two-liner D to CCC would do to a CIVL ranking\n")
@@ -354,6 +446,9 @@ def main() -> int:
     out.append("")
     out.append("")
     out.append(inspect.getsource(rank_after_switch).rstrip())
+    out.append("")
+    out.append("")
+    out.append(inspect.getsource(task_placing).rstrip())
     out.append("```")
 
     report = src.with_name(src.stem + "_report.md")

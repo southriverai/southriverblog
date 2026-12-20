@@ -79,8 +79,8 @@ day, if access is granted.
 CCC is about 1% faster than two-liner D for the same pilot (-1.0% to +2.8%). Method,
 results and caveats are in [DATA.md](DATA.md#speed-from-tracks-2023-to-2026-category-2).
 The ranking is not used as the skill measure, since it is itself earned partly by the
-wing's speed; each pilot is compared with themselves instead. Land-outs are not yet
-counted.
+wing's speed; each pilot is compared with themselves instead. Counting land-outs, by
+placing every pilot in each task, gives the same answer: about +0.8% in speed terms.
 
 ## Part 3: competence-corrected incident rate
 
@@ -145,7 +145,5 @@ automated collection.
 3. Ask XContest and DHV for data access.
 4. Check the line counts marked "not checked" in `data/glider_lines.csv`.
 5. Add seasons before 2023 if part 2 needs more pilots who changed class.
-6. Count land-outs in part 2 through the distance reached, so classes that finish less
-   often are not timed only on their good days.
-7. Part 3: detect reserve throws and crashes in the competition tracks, with hours per
+6. Part 3: detect reserve throws and crashes in the competition tracks, with hours per
    class as the exposure.

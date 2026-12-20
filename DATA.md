@@ -4,17 +4,19 @@
 
 | File | What it is | How it was made |
 | --- | --- | --- |
-| `data/airtribune_registrations_<year>_cat2.csv`, 2023 to 2026 | One row per pilot entry in FAI Category 2 paragliding events on Airtribune that have finished: CIVL ID, CIVL ranking, gender, glider maker, model, size and certification. No names | `poetry run python scripts/collect_airtribune.py --year <year>` |
+| `data/airtribune_registrations_<year>_cat2.csv`, 2023 to 2026 | One row per pilot entry in FAI Category 2 paragliding events on Airtribune that have finished: CIVL ID, CIVL ranking, gender, glider maker, model, size and certification | `poetry run python scripts/collect_airtribune.py --year <year>` |
 | `data/glider_classes.csv` | Glider model to class lookup: each normalised model, its majority class, how many entries agree and whether that is trusted | `poetry run python scripts/raw_stats.py data/airtribune_registrations_20*_cat2.csv` |
 | `data/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not | By hand |
 | `data/airtribune_stats_2023-2026_cat2.md` | Raw statistics: class share, CIVL ranking per class, season by season, pilots who flew more than one class, class share by ranking band, most flown D and CCC models, entries per event | Same command |
-| `data/track_speeds.csv` | One row per pilot per task, from the tracks: CIVL ID, glider class and model, rebuilt course length, how much of it the pilot covered, on-course speed and speed relative to the task median. No names | `poetry run python scripts/track_speeds.py --all` |
+| `data/track_speeds.csv` | One row per pilot per task, from the tracks: CIVL ID, glider class and model, rebuilt course length, `outcome` (`timed`, or `landed_out` before 80% of the course), how far the pilot got (`reached_frac`, `reached_km`), and for timed pilots the on-course speed and speed relative to the task median | `poetry run python scripts/track_speeds.py --all` |
 | `data/track_speeds.log.tsv` | What happened to each task archive: analysed, or why it was skipped | Same command |
 | `data/track_speeds_report.md` | Speed by class: raw, per pilot, skill-adjusted km/h, ranking places from switching, by CIVL ranking, within pilot, and the code that computes it | `poetry run python scripts/speed_model.py data/track_speeds.csv` |
 | `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC | `poetry run python scripts/speed_plots.py data/track_speeds.csv` |
 
-The page and track caches in `data/raw/` (about 440 MB of tracks) are not committed. Rerunning the collector uses the cache
-unless `--refresh` is passed.
+The page cache (46 MB) and the track cache (443 MB) are too large for git and live
+outside the repo, in `~/data/jaap-para/` (or wherever `JAAP_PARA_DATA` points; see
+`scripts/paths.py`). That folder's `README.md` describes its layout. Both caches can
+be downloaded again; the collectors reuse them unless `--refresh` is passed.
 
 ### Caveats
 
@@ -70,8 +72,8 @@ the route is the track of the first pilot to arrive there, thinned to a point ev
 500 m. Every pilot's progress along that route is followed through time, and their
 on-course speed is measured between 30% and 80% of it, which leaves out the start
 gate and the final glide. Speed is then divided by the task's median, so tasks of
-different difficulty can be compared. Tracks are matched to registrations by name in
-memory; only the CIVL ID is written.
+different difficulty can be compared. Tracks are matched to registrations by name and
+written with the pilot's CIVL ID.
 
 **Coverage.** 534 task archives from 117 events. 371 tasks were analysed and 163
 skipped: 77 had too few usable tracks, 24 gave an implausible median speed (a bomb-out
@@ -89,6 +91,8 @@ not be matched to a registration.
 | Same pilot on both, per-pilot model with a yearly improvement trend (536 pilots who flew more than one class) | **+0.9% (-1.0% to +2.8%)** |
 | Same pilot on both, plain average (176 pilots) | +2.0% (-1.6% to +5.8%); 103 of 176 faster on CCC |
 | Pilots of the same CIVL ranking (cross-check) | +2.6% (+1.2% to +3.9%) |
+| Same pilot, land-outs counted: place in each task's whole field, in speed terms (581 pilots) | +0.8% (-0.7% to +2.3%) |
+| Same pilot, chance of finishing the timed stretch | +0.8 points (-1.8 to +3.3) |
 
 The same pilot put on each wing, on a task whose median pilot flies 30.0 km/h:
 
@@ -108,16 +112,23 @@ The same pilot put on each wing, on a task whose median pilot flies 30.0 km/h:
   about 580 on CCC, but the interval runs from 173 to 1,946. Among CCC pilots speed
   barely changes with ranking (0.5% per halving), so a small speed difference
   becomes a large, uncertain number of places.
-- **C looks faster than two-liner D per pilot (+2.7%)**, which is probably an artefact:
-  see below.
+- **Counting land-outs changes nothing for CCC.** 30% of pilot-tasks landed out and
+  have no speed. Ranking every pilot in each task, timed pilots by speed and then
+  land-outs by how far they got, the same pilot places about 1.5 places in 100 higher
+  on CCC (-1.2 to +4.1), about +0.8% in speed terms. The same pilot finishes no more
+  often on CCC either: CCC's higher raw finish rate (80% against 72%) is the pilots.
+- **C looks faster than two-liner D per pilot (+2.7% on speed)**, and also places higher
+  with land-outs counted (+3.7 places in 100, +1.0 to +6.3). This is not because C is
+  timed only on its good days: the same pilot finishes no less often on C. On place
+  among timed pilots alone the C edge disappears (+0.1), so the speed figure rests on a
+  few large ratios. Unexplained; one guess is pilots being slower in their first season
+  on a new D, which the straight-line yearly trend does not catch.
 
 **Caveats.**
 
-- **Only pilots who reach 80% of the course have a speed.** Classes that finish less
-  often are timed only on their better days, which flatters C and B against D, and D
-  against CCC. This is the most likely reason C looks faster, and it means the CCC
-  effect above may be slightly understated. Counting land-outs through the distance
-  they reached is the fix (see the plan).
+- **Only pilots who reach 80% of the course have a speed.** The land-out models above
+  cover the rest: land-outs are placed behind the timed pilots by distance, which
+  treats a long land-out as better than a short one, but says nothing about how much.
 - **The middle of the course only.** Leading, the start and the final glide are left
   out; a CCC edge out in front, alone, would not show here.
 - **Rebuilt courses.** Where the field split across routes or the route doubles back,

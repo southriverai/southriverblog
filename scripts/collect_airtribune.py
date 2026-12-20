@@ -2,10 +2,10 @@
 
 Airtribune's robots.txt allows event pages and disallows /api/, so this reads only
 the public event pages, which embed each pilot's glider, certification and CIVL
-ranking. Pages are cached under data/raw/ and fetched at most once every
+ranking. Pages are cached in ~/data/jaap-para/airtribune/ (see paths.py) and fetched at most once every
 FETCH_INTERVAL seconds.
 
-Usage: python3.11 scripts/collect_airtribune.py --year 2025
+Usage: poetry run python scripts/collect_airtribune.py --year 2025
 """
 
 import argparse
@@ -18,13 +18,15 @@ import time
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paths import pages_dir  # noqa: E402
+
 BASE = "https://airtribune.com"
 USER_AGENT = "jaap-para research script (Python urllib)"
 FETCH_INTERVAL = 3.0
 SPORT_PARAGLIDING = 0
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw" / "airtribune"
 
 FIELDS = [
     "event_slug", "contest_id", "event_title", "start_date", "end_date", "country",
@@ -115,7 +117,8 @@ def main() -> int:
     args = ap.parse_args()
 
     f = Fetcher()
-    listing = f.get("/events/past", RAW / "events-past.html", refresh=args.refresh)
+    pages = pages_dir()
+    listing = f.get("/events/past", pages / "events-past.html", refresh=args.refresh)
     events = select_events(listing, args.year, args.category)
     print(f"{len(events)} paragliding category {args.category} events in {args.year}")
 
@@ -123,7 +126,7 @@ def main() -> int:
     for e in events:
         slug = e["url"].strip("/")
         try:
-            html = f.get(e["url"], RAW / f"{slug}.html", refresh=args.refresh)
+            html = f.get(e["url"], pages / f"{slug}.html", refresh=args.refresh)
         except Exception as exc:  # report, never drop silently
             skipped.append((slug, f"fetch failed: {exc}"))
             continue
