@@ -99,12 +99,14 @@ before the fold is still within 3 km of the pilot, and never outruns 100 km/h. A
 whose speed still comes out above 75 km/h is dropped from the task and counted. The
 figures below replace the earlier ones; the CCC finding did not change.
 
-**Coverage.** 540 task archives from 118 events. 411 were analysed and 129 skipped: 77
+**Coverage.** 540 task links from 118 events. 413 were analysed and 127 skipped: 77
 had too few usable tracks, 23 rebuilt a course under 30 km, 12 had no goal cluster, 9
-had too few pilots reach 80% of it, 4 gave an implausible median speed and 4 archives
-were broken. The result is 40,904 pilot-tasks from 102 events, 27,925 of them timed and
-12,979 landed out, from 3,141 pilots. 2,748 of 43,733 tracks (6%) could not be matched
-to a registration. Cleaning removed 11,862 vehicle rides (2.3 million fixes, about 3%)
+had too few pilots reach 80% of it, 4 gave an implausible median speed and 2 links were
+not track archives (a task file and a web page). The result is 40,924 pilot-tasks from
+103 events, 27,936 of them timed and 12,988 landed out, from 3,150 pilots. 2,764 of
+43,688 tracks (6%) could not be matched to a registration. Since 2026-12-20 the speeds
+are read from the raw archives kept in `igc/`, which added the two RAR-packed tasks of
+bayramoren-xc-open-2023 (20 pilot-tasks); every other row is unchanged. Cleaning removed 11,862 vehicle rides (2.3 million fixes, about 3%)
 and 157 spike fixes; 81 pilot-tasks were dropped for a speed above 75 km/h.
 
 **Results.** The full numbers are in `speeds/track_speeds_report.md` in the data
@@ -113,39 +115,39 @@ folder.
 | Measure | CCC compared with two-liner D |
 | --- | --- |
 | Raw, median speed ratio | +3.9% (1.025 against 0.987) |
-| Same pilot on both, per-pilot model with a yearly improvement trend (548 pilots who flew more than one class) | **+0.8% (-0.5% to +2.2%)** |
-| Same pilot on both, plain average (176 pilots) | +2.6% (+0.6% to +4.7%); 98 of 176 faster on CCC |
+| Same pilot on both, per-pilot model with a yearly improvement trend (549 pilots who flew more than one class) | **+0.9% (-0.5% to +2.3%)** |
+| Same pilot on both, plain average (177 pilots) | +2.7% (+0.7% to +4.8%); 99 of 177 faster on CCC |
 | Pilots of the same CIVL ranking (cross-check) | +2.6% (+1.6% to +3.6%) |
-| Same pilot, land-outs counted: place in each task's whole field, in speed terms (602 pilots) | +0.9% (-0.2% to +2.1%) |
-| Same pilot, chance of finishing the timed stretch | +2.3 points (-0.2 to +4.8) |
+| Same pilot, land-outs counted: place in each task's whole field, in speed terms (603 pilots) | +1.0% (-0.2% to +2.2%) |
+| Same pilot, chance of finishing the timed stretch | +2.3 points (-0.2 to +4.9) |
 
 The same pilot put on each wing, on a task whose median pilot flies 29.5 km/h:
 
 | Pilot | Two-liner D | CCC | C |
 | --- | --- | --- | --- |
-| Median | 27.7 km/h | 27.9 km/h | 28.8 km/h |
-| Top quarter | 29.9 km/h | 30.2 km/h | 31.1 km/h |
-| Top 10% | 31.5 km/h | 31.8 km/h | 32.8 km/h |
+| Median | 27.6 km/h | 27.9 km/h | 28.7 km/h |
+| Top quarter | 29.9 km/h | 30.1 km/h | 31.1 km/h |
+| Top 10% | 31.4 km/h | 31.7 km/h | 32.7 km/h |
 
 - **On course, a CCC wing makes the same pilot at most about 2% faster than a
   two-liner D, and the best estimate is about 1%.** The per-pilot model, which separates
-  the wing from pilots improving over time, puts it between -0.5% and +2.2%. The plain
-  average and the ranking cross-check, which do not, give +2.6%.
+  the wing from pilots improving over time, puts it between -0.5% and +2.3%. The plain
+  average and the ranking cross-check, which do not, give +2.6% to +2.7%.
 - **CCC pilots finish more often**: 80% of CCC pilot-tasks reached 80% of the course,
-  against 71% on two-liner D. Per pilot the gap is +2.3 points (-0.2 to +4.8), so most of
+  against 71% on two-liner D. Per pilot the gap is +2.3 points (-0.2 to +4.9), so most of
   the raw difference is the pilots.
 - **Switching to CCC and the CIVL ranking.** Converted with the speed-to-ranking
   relation within one class, the central estimate takes a pilot ranked 1,000 on D to
-  about 750 on CCC, with an interval from 470 to 1,200. Among CCC pilots speed changes
+  about 740 on CCC, with an interval from 460 to 1,180. Among CCC pilots speed changes
   little with ranking (1.0% per halving), so a small speed difference becomes a large,
   uncertain number of places.
 - **Counting land-outs changes nothing for CCC.** 32% of pilot-tasks landed out and
   have no speed. Ranking every pilot in each task, timed pilots by speed and then
-  land-outs by how far they got, the same pilot places about 2.1 places in 100 higher
-  on CCC (-0.6 to +4.8), about +0.9% in speed terms.
-- **C is faster than two-liner D per pilot (+4.1% on speed, +2.6% to +5.5%)**, and also
-  places higher among timed pilots (+7.6 places in 100) and with land-outs counted
-  (+9.2, +6.7 to +11.5). Before the course matching fix the C edge vanished on place
+  land-outs by how far they got, the same pilot places about 2.2 places in 100 higher
+  on CCC (-0.5 to +4.9), about +1.0% in speed terms.
+- **C is faster than two-liner D per pilot (+4.1% on speed, +2.7% to +5.5%)**, and also
+  places higher among timed pilots (+7.7 places in 100) and with land-outs counted
+  (+9.2, +6.8 to +11.6). Before the course matching fix the C edge vanished on place
   among timed pilots, which suggested a few large ratios; with the misread speeds gone
   it holds on every measure. Unexplained; one guess is pilots being slower in their
   first season on a new D, which the straight-line yearly trend does not catch.

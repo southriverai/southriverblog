@@ -76,12 +76,12 @@ average pilot, and how it changes with skill level.
 day, if access is granted.
 
 **Status (2026-12-20):** done from the public task tracks, without the task results:
-CCC is about 1% faster than two-liner D for the same pilot (-0.5% to +2.2%). Method,
+CCC is about 1% faster than two-liner D for the same pilot (+0.9%, -0.5% to +2.3%). Method,
 results and caveats are in [DATA.md](DATA.md#speed-from-tracks-2023-to-2026-category-2).
 The ranking is not used as the skill measure, since it is itself earned partly by the
 wing's speed; each pilot is compared with themselves instead. Counting land-outs, by
-placing every pilot in each task, gives the same answer: about +0.9% in speed terms. Figures as of the course matching
-fix and track cleaning on 2026-12-20.
+placing every pilot in each task, gives the same answer: about +1.0% in speed terms. Figures as of the course matching
+fix and track cleaning on 2026-12-20, read from the kept raw archives.
 
 ## Part 3: competence-corrected incident rate
 
@@ -157,5 +157,3 @@ automated collection.
 5. Add seasons before 2023 if part 2 needs more pilots who changed class.
 6. Part 3: check the likely incidents against event safety or stewards' reports where
    they are published, and add seasons before 2023 for more two-liner D hours.
-7. Rerun `track_speeds.py --all`: it now parses the kept archives in `igc/`, which adds
-   two RAR-packed tasks (bayramoren-xc-open-2023) that the old download could not read.
