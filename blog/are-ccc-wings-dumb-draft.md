@@ -461,11 +461,20 @@ compared with what pilots of its ranking show across all classes.
 :::
 
 CCC wings showed 19 candidates in about 39,000 hours, two-liner D wings 4 in about
-23,000. Per hour that is nearly three times the rate, and about twice with the pilots'
-ranking taken into account. But the intervals overlap. With this few cases
-the data leans towards more incidents on CCC wings; it cannot rule out no difference,
-and it could never see a 20% one. The highest rate is on B wings, flown by the least
-experienced pilots in these fields, and the ranking does not explain it away.
+23,000. Per hour that is nearly three times the rate. Compared with two-liner D pilots of
+the same ranking, it is about two and a half times (95% interval 0.65 to 9.5). Counting
+only the clearest cases, the ones that start with a sudden plunge, it is 12 against 2:
+about three times, with an even wider interval. Four candidates on the D side is too few
+to rule out no difference, and far too few to see a 20% one.
+
+Two-liner D wings are not the only fair comparison, though. Put C and two-liner D wings
+together, 11 candidates in about 76,000 hours, and CCC wings show about three times
+their rate at the same ranking (95% interval 1.2 to 8.6). That interval stays above one:
+it is the one result here that chance struggles to explain. It is still a count of
+candidates, not of checked incidents, and it rests on a few dozen flights.
+
+The highest rate is on B wings, flown by the least experienced pilots in these fields,
+and the ranking does not explain it away.
 
 ## What about EN-C?
 
@@ -497,8 +506,9 @@ the data cannot find it. That is not the same as saying a C is faster.
 For an XC pilot the answer is short. In the part of a task I could measure, a CCC wing
 makes the same pilot about 1% faster than a two-liner D, and the data cannot rule out
 that it adds nothing at all. A season of flying is worth about as much. The price is
-passive safety: by the design of the class's own tests, and by the account of the
-pilots who fly them.
+passive safety: by the design of the class's own tests, by the account of the
+pilots who fly them, and in the tracks, where CCC wings show about three times the
+incident candidates per hour of C and two-liner D wings flown by pilots of the same ranking.
 As a way to get faster, buying one is mostly dumb.
 
 One door stays open: leading alone and the final glide, which I could not measure. A
@@ -689,7 +699,11 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   (`~/data/jaap-para/incidents`, read 2026-12-20 12:40): candidates graded likely or
   possible, tracker artefacts left out, adjusted by indirect standardisation over the CIVL
   ranking bands. The counts changed three times during the afternoon (7, 17, then 19 on
-  CCC). Rerun `blog_charts.py` and check the section 7 sentence before publishing.
+  CCC). The session's code then landed on main and the data did not change again.
+  The rate ratios in section 7 come from its report (`incident_report.md`): exact for the
+  raw ratio, Mantel-Haenszel across the ranking bands for the adjusted ones. Ignore
+  `incident_skill_report.md` there, which ran on an earlier candidate set. Rerun
+  `blog_charts.py` and check the section 7 numbers if the candidates are hand-checked.
 - **Specs sources.** Ozone product pages for the Photon, Zeno 2, Enzo 3 and Delta 4
   (read 2026-12-20). Polar points from J. Korner's EarthArXiv preprint
   (doi 10.31223/X5G23K, version 4, not peer reviewed) as shown on joerxc.org/ausentwickelt.
