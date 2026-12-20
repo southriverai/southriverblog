@@ -207,6 +207,13 @@ footer{color:var(--mute);font-size:15px}
 <section id="s2" class="band"><div class="wrap">
   <div class="side"><div class="kicker">Section 2</div><h2>"The fast pilots fly CCC" proves nothing</h2></div>
   <div class="body">
+    <p class="drafted">Drafted 20 December 2026</p>
+    <p>Start with who flies what. Competition pilots have a world ranking, the CIVL ranking, built from their results: number 1 is the best competition pilot in the world, number 3,000 is a long way down. In the Category 2 competitions I looked at, from 2023 to 2026, the median CCC pilot was ranked 354. The median pilot on a D was ranked 1,156, and on a C, 1,708. Of the entries from the world's top 300, 78% were on CCC.</p>
+    <p>So the pilots on CCC wings are, first of all, better pilots. Put the classes side by side without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 2.6% faster than D pilots, and 79% of them made it to the end of the measured stretch, against 72% on D.</p>
+    <p>It is tempting to read that as the wing. It is mostly the pilots. Better pilots buy CCC wings; the wings do not make them better pilots. The fastest cyclists ride the most expensive bikes, and nobody concludes that the bike won the race.</p>
+    <p>Correcting for the ranking is not enough either. The ranking is built from results, and results are earned partly with the wing, so a ranking correction quietly hands some of the credit back to the wing. And the rankings I have are today's, not the ones at each event. I needed a way to take the pilot out that does not lean on the ranking at all.</p>
+    <details>
+      <summary>Outline notes for this section</summary>
     <p>The CIVL ranking in one sentence: a world ranking of competition pilots, built from results; rank 1 is the best.</p>
     <div class="big">
       <div><b>354</b>median rank on CCC</div>
@@ -219,12 +226,21 @@ footer{color:var(--mute);font-size:15px}
       <li>The point to land: that gap is mostly the pilots. Better pilots buy CCC wings; the wings do not make them better pilots. Analogy: the fastest cyclists ride the most expensive bikes.</li>
       <li>Figure: <code>speed_cloud_by_rank.png</code>, restyled (every timed pilot-task by ranking, coloured by class).</li>
     </ul>
+    </details>
   </div>
 </div></section>
 
 <section id="s3" class="band"><div class="wrap">
-  <div class="side"><div class="kicker">Section 3</div><h2>How it was measured, in plain terms</h2><p>Method detail goes in a linked appendix, not the post.</p></div>
+  <div class="side"><div class="kicker">Section 3</div><h2>How I measured it</h2><p>Method detail goes in a linked appendix, not the post.</p></div>
   <div class="body">
+    <p class="drafted">Drafted 20 December 2026</p>
+    <p>Why competitions, when this post is for XC pilots? Because a competition is the only place where many pilots fly the same course on the same day. The weather, the route and the difficulty of the day are the same for everyone, so they drop out. Free flights cannot be lined up that cleanly.</p>
+    <p>The results of these competitions are not open to automated reading, but the GPS tracks are: each task publishes a zip of everyone's IGC files. I downloaded them for the Category 2 events on Airtribune from 2023 to 2026. 99 events gave usable tasks: about 37,600 pilot-tasks from 3,108 pilots. From the tracks I rebuilt each task's course and followed every pilot along it.</p>
+    <p>What I measured is speed over the middle of the course, from 30% to 80% of the way to goal. That leaves out the start, where everyone waits for the gate, and the final glide. Each pilot's speed is divided by the median pilot's speed on that task, so a fast day and a slow day count the same.</p>
+    <p>Then the step that matters. Hundreds of pilots in the data flew more than one class over these four seasons: 546 were timed on more than one, 180 on both a two-liner D and a CCC. Each of them is compared only with themselves. Pilots also get faster with experience, about 1% a year in this data, and most pilots who flew both moved up from D to CCC rather than down. So that improvement is taken out too; otherwise the wing would get the credit for the pilot's progress.</p>
+    <p>Last, the pilots who did not make it. 30% of pilot-tasks ended in a land-out before the end of the measured stretch, and a land-out has no speed. Leaving them out would compare each class on its good days only. So I also placed every pilot in every task, land-outs included, and repeated the comparison.</p>
+    <details>
+      <summary>Outline notes for this section</summary>
     <ul>
       <li><b>Why competition data:</b> the only place where many pilots fly the same course on the same day, so weather and route drop out. Free XC flights cannot be compared that cleanly.</li>
       <li><b>What was used:</b> public GPS tracks (IGC files) from 99 Category 2 events, about 37,600 pilot-tasks. Category 2 is the level below the championships, where CCC and EN wings fly the same tasks.</li>
@@ -232,12 +248,21 @@ footer{color:var(--mute);font-size:15px}
       <li><b>The key trick:</b> pilots who flew both a D and a CCC are each compared with themselves. Their improvement over the years is taken out, so "got better" is not credited to the wing.</li>
       <li><b>Land-outs count too</b> (30% of pilot-tasks), so the answer is not only about the good days.</li>
     </ul>
+    </details>
   </div>
 </div></section>
 
 <section id="s4" class="band"><div class="wrap">
   <div class="side"><div class="kicker">Section 4</div><h2>The answer: about 1%</h2></div>
   <div class="body">
+    <p class="drafted">Drafted 20 December 2026</p>
+    <p>Compared with themselves, pilots were 0.9% faster on a CCC wing than on a two-liner D. The 95% interval runs from -0.9% to +2.9%: the data cannot rule out that the wing adds nothing at all.</p>
+    <p>In plain numbers: on a day when the median pilot flies 30 km/h on course, a median pilot does 28.8 km/h on a two-liner D and 29.0 km/h on a CCC. Over 100 km that is about a minute and a half in three and a half hours. A pilot in the top 10% goes from 33.7 to 34.0 km/h.</p>
+    <table class="stack"><thead><tr><th>Way of measuring</th><th>CCC compared with two-liner D</th></tr></thead><tbody><tr><td>Raw, no correction</td><td>+2.6%</td></tr><tr><td>Same pilot, yearly improvement taken out</td><td>+0.9% (-0.9% to +2.9%)</td></tr><tr><td>Same pilot, land-outs counted</td><td>+0.9% (-0.6% to +2.4%)</td></tr><tr><td>Same pilot, simple average, no improvement trend (180 pilots)</td><td>+2.3% (-1.1% to +6.2%)</td></tr><tr><td>Pilots of the same ranking</td><td>+2.6% (+1.2% to +3.9%)</td></tr></tbody></table>
+    <p>The last two come out higher, and I think I know why. The simple average credits the wing with the progress pilots made in the seasons before they moved up, and the ranking comparison leans on a ranking that is partly earned with the wing. Even so, every method lands between 0% and 3%. None finds a large gap.</p>
+    <p>Getting home tells the same story. The same pilot is no more likely to finish on a CCC: +0.8 percentage points, with an interval from -1.7 to +3.3. The higher finish rate of CCC pilots is, again, the pilots.</p>
+    <details>
+      <summary>Outline notes for this section</summary>
     <div class="big">
       <div class="hot"><b>+0.9%</b>same pilot, CCC vs two-liner D (-0.9% to +2.9%)</div>
       <div><b>1.5 min</b>saved over 100 km, in about 3.5 hours</div>
@@ -255,6 +280,7 @@ footer{color:var(--mute);font-size:15px}
       <li>Getting home: the same pilot is no more likely to finish on CCC (+0.8 points, -1.7 to +3.3). The CCC pilots' higher finish rate is the pilots.</li>
       <li>Figure: <code>pilots_on_both.png</code>, restyled (each pilot on both wings).</li>
     </ul>
+    </details>
   </div>
 </div></section>
 

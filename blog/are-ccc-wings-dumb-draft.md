@@ -2,7 +2,7 @@
 
 Draft, started 2026-12-20. Follows the outline in
 [are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the disclaimer,
-section 1 and the verdict (section 9). Notes for the author are at the end and are not part of the post.
+sections 1 to 4 and the verdict (section 9). Notes for the author are at the end and are not part of the post.
 
 ---
 
@@ -54,7 +54,87 @@ compare. In the competitions I measured, a D wing almost always meant a two-line
 hundreds of pilots flew both a two-liner D and a CCC. That makes it the cleanest
 comparison there is. The C numbers come later, and they are the most surprising part.
 
-*Sections 2 to 8 not drafted yet.*
+## Why "the fast pilots fly CCC" proves nothing
+
+Start with who flies what. Competition pilots have a world ranking, the CIVL ranking,
+built from their results: number 1 is the best competition pilot in the world, number
+3,000 is a long way down. In the Category 2 competitions I looked at, from 2023 to 2026,
+the median CCC pilot was ranked 354. The median pilot on a D was ranked 1,156, and on a
+C, 1,708. Of the entries from the world's top 300, 78% were on CCC.
+
+So the pilots on CCC wings are, first of all, better pilots. Put the classes side by side
+without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 2.6%
+faster than D pilots, and 79% of them made it to the end of the measured stretch,
+against 72% on D.
+
+It is tempting to read that as the wing. It is mostly the pilots. Better pilots buy CCC
+wings; the wings do not make them better pilots. The fastest cyclists ride the most
+expensive bikes, and nobody concludes that the bike won the race.
+
+Correcting for the ranking is not enough either. The ranking is built from results, and
+results are earned partly with the wing, so a ranking correction quietly hands some of
+the credit back to the wing. And the rankings I have are today's, not the ones at each
+event. I needed a way to take the pilot out that does not lean on the ranking at all.
+
+## How I measured it
+
+Why competitions, when this post is for XC pilots? Because a competition is the only
+place where many pilots fly the same course on the same day. The weather, the route and
+the difficulty of the day are the same for everyone, so they drop out. Free flights
+cannot be lined up that cleanly.
+
+The results of these competitions are not open to automated reading, but the GPS tracks
+are: each task publishes a zip of everyone's IGC files. I downloaded them for the
+Category 2 events on Airtribune from 2023 to 2026. 99 events gave usable tasks: about
+37,600 pilot-tasks from 3,108 pilots. From the tracks I rebuilt each task's course and
+followed every pilot along it.
+
+What I measured is speed over the middle of the course, from 30% to 80% of the way to
+goal. That leaves out the start, where everyone waits for the gate, and the final glide.
+Each pilot's speed is divided by the median pilot's speed on that task, so a fast day
+and a slow day count the same.
+
+Then the step that matters. Hundreds of pilots in the data flew more than one class over
+these four seasons: 546 were timed on more than one, 180 on both a two-liner D and a CCC.
+Each of them is compared only with themselves. Pilots also get faster with experience,
+about 1% a year in this data, and most pilots who flew both moved up from D to CCC rather
+than down. So that improvement is taken out too; otherwise the wing would get the credit
+for the pilot's progress.
+
+Last, the pilots who did not make it. 30% of pilot-tasks ended in a land-out before the
+end of the measured stretch, and a land-out has no speed. Leaving them out would compare
+each class on its good days only. So I also placed every pilot in every task, land-outs
+included, and repeated the comparison.
+
+## The answer: about 1%
+
+Compared with themselves, pilots were 0.9% faster on a CCC wing than on a two-liner D.
+The 95% interval runs from -0.9% to +2.9%: the data cannot rule out that the wing adds
+nothing at all.
+
+In plain numbers: on a day when the median pilot flies 30 km/h on course, a median
+pilot does 28.8 km/h on a two-liner D and 29.0 km/h on a CCC. Over 100 km that is about
+a minute and a half in three and a half hours. A pilot in the top 10% goes from 33.7 to
+34.0 km/h.
+
+| Way of measuring | CCC compared with two-liner D |
+| --- | --- |
+| Raw, no correction | +2.6% |
+| Same pilot, yearly improvement taken out | +0.9% (-0.9% to +2.9%) |
+| Same pilot, land-outs counted | +0.9% (-0.6% to +2.4%) |
+| Same pilot, simple average, no improvement trend (180 pilots) | +2.3% (-1.1% to +6.2%) |
+| Pilots of the same ranking | +2.6% (+1.2% to +3.9%) |
+
+The last two come out higher, and I think I know why. The simple average credits the
+wing with the progress pilots made in the seasons before they moved up, and the ranking
+comparison leans on a ranking that is partly earned with the wing. Even so, every method
+lands between 0% and 3%. None finds a large gap.
+
+Getting home tells the same story. The same pilot is no more likely to finish on a CCC:
++0.8 percentage points, with an interval from -1.7 to +3.3. The higher finish rate of CCC
+pilots is, again, the pilots.
+
+*Sections 5 to 8 not drafted yet.*
 
 ## Verdict
 
@@ -141,3 +221,18 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
 - **"Two-liners are arriving in C"** rests on the 2024 survey and Ozone's range (Photon,
   Delta, Alpina listed as EN-C two-liners). XContest counted 732 pilots mostly on C
   two-liners in 2023, 12.6% of C pilots.
+- **Sections 2 to 4, numbers:** all from DATA.md (Speed from tracks, First results)
+  and `speeds/track_speeds_report.md`: median ranks 354, 1,156 and 1,708; 78% of
+  top-300 entries on CCC; raw +2.6% (median speed ratio 1.019 against 0.993); finish 79%
+  against 72%; 99 events, 37,605 pilot-tasks, 3,108 pilots; 546 pilots timed on more
+  than one class, 180 on both D and CCC; 195 of 260 pilots registered on both moved up
+  from D; +1.1% a year; 30% land-outs; the km/h table. A minute and a half is 1.4
+  minutes at the median, 1.6 for the top 10%.
+- **"I think I know why"** in section 4 is my reading, not a test. The plain average has
+  no improvement trend, and DATA.md itself calls the ranking comparison a cross-check
+  biased both ways (stale ranking, ranking earned partly with the wing).
+- **Figures:** section 2 wants `speed_cloud_by_rank.png`, section 4 `pilots_on_both.png`,
+  both restyled. Not placed in the draft yet.
+- **"Results are not open to automated reading"**: Airtribune's results API is
+  disallowed by robots.txt. Say it that plainly or leave it out; do not imply anything
+  was scraped against the rules.
