@@ -696,3 +696,12 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   The PDF itself was not downloaded; the full polars there could replace the one-point fit.
   The fit's split (38% pilot drag at the most flown speed) is from the summary page's "just
   under 40%" for D gliders; it reproduces the paper's Enzo 3 glide of 11.4 at 40 km/h.
+- **Live at https://are-ccc-wings-dumb.vercel.app** since 2026-12-20, on Jaap's personal
+  Vercel team (`jaap-oosterbroeks-projects`, project `are-ccc-wings-dumb`), not the Kyra
+  Law team. It serves the reader version: `scripts/blog_reader.py` strips the drafted
+  labels, side notes, outline notes, Open decisions, Before publishing and the private
+  pilot comments link, and writes `~/data/jaap-para/site/index.html`. To update: run
+  `blog_page.py`, `blog_charts.py` and `blog_reader.py`, then
+  `vercel deploy --prod --yes --scope jaap-oosterbroeks-projects --cwd ~/data/jaap-para/site`.
+  `vercel link` writes a `.env.local` with a token into that folder; it was deleted and
+  `.vercelignore` keeps `.env*` out of any deploy.
