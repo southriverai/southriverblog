@@ -1,8 +1,8 @@
 # Are CCC wings dumb?
 
 Draft, started 2026-12-20. Follows the outline in
-[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the disclaimer and
-section 1. Notes for the author are at the end and are not part of the post.
+[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the disclaimer,
+section 1 and the verdict (section 9). Notes for the author are at the end and are not part of the post.
 
 ---
 
@@ -54,6 +54,53 @@ compare. In the competitions I measured, a D wing almost always meant a two-line
 hundreds of pilots flew both a two-liner D and a CCC. That makes it the cleanest
 comparison there is. The C numbers come later, and they are the most surprising part.
 
+*Sections 2 to 8 not drafted yet.*
+
+## Verdict
+
+For an XC pilot the answer is short. In the part of a task I could measure, a CCC wing
+makes the same pilot about 1% faster than a two-liner D, and the data cannot rule out
+that it adds nothing at all. A season of flying is worth about as much. The price is passive safety:
+by the design of the class's own tests, and by the account of the pilots who fly them.
+As a way to get faster, buying one is mostly dumb.
+
+There is one door left open. Leading alone, long glides on bar and the final glide were
+not in the measurement, and those are exactly where a CCC wing is built to win. Ozone
+says the Zeno 2's top speed is only needed in a competitive final glide. A pilot who
+flies big solo lines in strong air, with the skill to handle the wing, may get more than
+1%. Nobody has shown it yet.
+
+People are free to choose their own risks, and this sport has always had pilots flying
+wings that bite. That is not my complaint. My complaint is with the competition rules.
+
+Championships are flown on CCC wings, and at the top of Category 2 nearly everyone is on
+one too: 78% of entries from the top 300 in my data. Whatever the wing adds, it adds to
+everyone in those fields, so it cancels out. If everybody is 1% faster, nobody is. The
+extra risk does not cancel. Every pilot carries it in full. Lower down, in mixed fields,
+the gain is real for the individual against the pilots on D, which is exactly why
+everyone has to buy in to keep up. That is an arms race in the textbook sense: costly for
+each pilot, pointless for the field.
+
+CIVL knows this. Its own 2014 explainer says the aspect ratio cap came about because
+experts, manufacturers included, were tired of the arms race, and fewer and fewer pilots
+could control such wings in every situation. Before 2015, championships were limited to
+EN-certified wings, and the race simply moved into EN-D, which by 2013 had wings with an
+aspect ratio close to 8. CCC was meant to take those out of the D class. But the
+Plenary's cap of 7 became 7.90 in the final rules, the highest aspect ratio on the
+market at the end of 2013. CCC did not roll the race back; it froze it at its peak. And
+the technology came back down anyway: two-liners are now the norm in D and are arriving
+in C.
+
+So "fly all competitions on D" would only repeat what happened before 2015: the race
+would move back into D. What would work is a lower limit written into the competition
+class itself, so that the gain which cancels out is bought with a smaller risk that
+everyone carries. Pilots in the 2025 debate after the World Championship proposed one at
+an aspect ratio of around 7. Whether 7 is the right number is a question for the people
+who fly these wings. The principle does not need me to have flown one.
+
+The wing is not dumb. Buying it to get faster mostly is. And a rule that has every
+championship pilot buy one, for a gain that cancels out, is the dumbest part.
+
 ---
 
 ## Notes for the author (not part of the post)
@@ -80,3 +127,17 @@ comparison there is. The C numbers come later, and they are the most surprising 
   D entries; "hundreds of pilots flew both" is 260 pilots registered on both D and CCC,
   180 of them timed on both. B wings are a real share of entries (about 8% of
   pilot-tasks), so the draft does not claim D was the only alternative to CCC.
+- **Verdict, built on the arms-race point.** Sources behind it: CIVL's 2014 explainer
+  (aspect ratio cap reasoning, EN-only championships before 2015, the Plenary's 7 raised
+  to 7.90), the 2025 forum thread ("CCC 2.0" at around 7), Ozone's Zeno 2 page (top
+  speed only for a final glide), and our data (78% of top-300 entries on CCC; +0.9%,
+  -0.9% to +2.9%).
+- **"Championships are flown on CCC wings"** is deliberately not "CCC only": the 2014
+  rules also admitted some classic EN-D wings. Check FAI Sporting Code Section 7B before
+  making it stronger.
+- **The collapsing-wing video** is left out. If it is found, it fits as history after
+  "this sport has always had pilots flying wings that bite", framed as where the race
+  goes without limits, not as evidence about today's wings.
+- **"Two-liners are arriving in C"** rests on the 2024 survey and Ozone's range (Photon,
+  Delta, Alpina listed as EN-C two-liners). XContest counted 732 pilots mostly on C
+  two-liners in 2023, 12.6% of C pilots.
