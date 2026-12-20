@@ -17,6 +17,17 @@ the pilots on it explain nearly all of the visible gap. A season of flying is wo
 about as much. CCC makes sense for a small group of competition pilots, for reasons that
 have little to do with XC.
 
+## Disclaimer (the post opens with this)
+
+- First lines of the post, before anything else: I have never flown a C, D or CCC wing,
+  and maybe never will.
+- So this is a post about data, not about how these wings feel. Nothing in it comes
+  from my own experience of flying them: handling, workload and collapse behaviour come
+  from the certification rules and from what others report, and should be read that
+  way.
+- Possible upside to say in one line: I have no wing of my own to justify.
+- Keep it to two or three sentences; it sets the tone, it is not an apology.
+
 ## 1. The question
 
 - Open on the familiar scene: the pilots who leave you behind on a big day are on
