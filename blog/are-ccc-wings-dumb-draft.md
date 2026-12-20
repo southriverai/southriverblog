@@ -58,9 +58,48 @@ comparison there is. The C numbers come later, and they are the most surprising 
 
 CCC stands for CIVL Competition Class. CIVL is the FAI's commission for hang gliding and
 paragliding: it runs the world and continental championships and keeps the world
-ranking. It defined the class in 2014, in force from 2015, and its own explainer from
-that year
-([Explained: Paragliders permitted in FAI Category 1 Cross-Country events](https://xcmag.com/wp-content/uploads/2014/02/Annex-18c-PG-Competition-Class-explained-1.pdf))
+ranking. The class is the end of a story that is worth telling, because it is the arms
+race this post is about, played out once already. I tell it not as evidence about
+today's wings, but because it is how today's rules came to be.
+
+Until 2011, championships were flown in an Open Class: prototypes that did not have to
+pass the EN flight tests. Designers had found that a wing with only two main rows of
+lines was faster, and the field was going over to two-liners. In September 2010 the manufacturers' association asked CIVL to restrict championships to
+EN-D wings. CIVL declined at its annual meeting in February 2011.
+
+Five months later, at the World Championship in Piedrahita, Spain, 95% of the field was
+on two-liners. On the second task two pilots died and four more threw their reserves.
+CIVL stopped the event and suspended the Open Class with immediate effect
+([Cross Country, July 2011](https://xcmag.com/news/paragliding-world-championships-2011-cancelled/)).
+The manufacturers repeated their advice: the only safe alternative they could see was
+EN-certified wings
+([open letter, July 2011](https://xcmag.com/news/pma-confirm-their-serial-position-in-cat1-events/)).
+
+So championships went to EN, and the race moved into EN-D. Manufacturers set out to get
+their competition two-liners through the D tests. In November 2011 the head of testing at
+Air Turquoise, one of the test labs, was badly hurt testing one: the second reserve
+throw in a month, both on two-liners trying for EN-D. The test houses announced they
+would no longer certify top-end EN-D wings, because "this kind of glider doesn't belong
+in [the] EN philosophy"
+([Cross Country, December 2011](https://xcmag.com/news/accident-halts-en-d-paraglider-development/)).
+The tests were stretched to fit instead. On wings with the A lines set far back, pulling
+the A risers in the standard way gave a far bigger collapse than the test intends, so
+some manufacturers fitted folding lines: an extra, slack set of lines used only to
+induce the test collapses. Critics asked how realistic such a collapse was
+([Cross Country, August 2012](https://xcmag.com/news/folding-lines-under-fire-as-changes-to-e-n-tests-are-discussed/)).
+
+By September 2012 CIVL and the European pilots' union agreed that putting competition
+wings into EN "has distorted and devalued the system", which was meant to tell leisure
+pilots how much skill a wing needs
+([Cross Country, September 2012](https://xcmag.com/news/competition-paragliders-distorting-the-en-system-say-civl/)).
+By 2013 there were EN-D wings with an aspect ratio close to 8. That is what "all
+championships on D" produced the last time it was tried: D wings that were competition
+wings in everything but the letter, and a letter that stopped meaning what most pilots
+thought it meant.
+
+In February 2013, 27 of the 28 countries at CIVL's annual meeting voted for a separate
+competition class. CIVL's explainer, published in January 2014
+([Explained: Paragliders permitted in FAI Category 1 Cross-Country events](https://xcmag.com/wp-content/uploads/2014/02/Annex-18c-PG-Competition-Class-explained-1.pdf)),
 is unusually frank about what the class is for. It was created "with the purpose of
 World and Continental Championships in mind: safe, fair and satisfying contest flying."
 
@@ -70,24 +109,39 @@ wide range of pilot weights, and nobody should gain an edge by modifying theirs.
 satisfaction, in CIVL's words "a satisfactory flying experience to the world's best
 competition pilots".
 
-To get there, the class starts from the same EN certification as every other wing and
-adds limits: a top speed of 65 km/h, enforced through the speed system; a cap on aspect
-ratio, set at 7.90, the highest of any EN wing on the market at the end of 2013; risers
-that stop pilots going faster than certified; and flight tests at the top of each size's
-weight range, in a competition harness where relevant. And, as above, a test pilot may
-step in during the collapse tests.
+It is just as frank about the arms race. Aspect ratio is capped, it says, because many
+experts, manufacturers included, were tired of the race towards ever higher aspect
+ratios, and the number of pilots able to fully control such wings in all situations was
+shrinking. The 2013 meeting had asked for a cap of 7. The final rules set 7.90, the
+highest of any EN wing on the market at the end of 2013, so that the top EN-D wings
+pilots had just bought could still be flown. The class took effect on 1 January 2015.
 
-Read that list again as an XC pilot. Every line is written for championships and for the
+Beyond the cap, the class starts from the same EN certification as every other wing and
+adds limits: a top speed of 65 km/h, enforced through the speed system; risers that stop
+pilots going faster than certified; no trim tabs, whose incorrect use CIVL named as a
+factor in most of the incidents in 2011; and flight tests at the top of each size's weight range, in a
+competition harness where relevant. And, as above, a test pilot may step in during the
+collapse tests.
+
+Read that again as an XC pilot. Every line is written for championships and for the
 world's best competition pilots. Even the safety goal is safety for trained competition
 pilots in competition conditions. Nothing in it was designed for someone flying a 100 km
 triangle from their home hill on a Saturday. That does not make the wing bad. It makes
 it a tool built for a job most of us do not have.
 
-Flybubble's explainer from the same year
-([Understanding CIVL Competition Class](https://flybubble.com/blogs/blog/ccc)) predicted
-where those limits would push design: two-liners, narrow tips, and "possibly demanding
-spin recovery and increased cravatte risk". Hold on to that prediction for the next
-section.
+The first criticism came before the class even took effect. Flybubble's explainer from
+September 2014 ([Understanding CIVL Competition Class](https://flybubble.com/blogs/blog/ccc))
+predicted where the limits would push design: two-liners, narrow tips, and "possibly
+demanding spin recovery and increased cravatte risk". The first season brought the first
+complaints from the pilots. In June 2015 Ivan Anissimov of the Australian squad
+[wrote](https://aupgsquad.blogspot.com/2015/06/two-liners.html) that certification now
+pushed designers to make wings more prone to collapse in order to pass the tests, and
+suspected that the extra rows of lines on the new wings carried nothing but drag until a
+big collapse, there mainly to produce the test numbers. With the speed system cut short, on a
+normal good day everyone now flew on full bar from start to finish, and tactical flying
+was gone. Anissimov still
+thought the wings were better, and that they belonged in a class of their own. His advice
+to anyone tempted to buy one: work towards it for years first.
 
 ## What the pilots who fly them say
 
@@ -337,22 +391,27 @@ whatever the wing adds is an edge over the pilots who do not have one, which is 
 everyone feels they have to buy in to keep up. That is an arms race in the textbook sense: costly for
 each pilot, pointless for the field.
 
-CIVL knows this. Its own 2014 explainer says the aspect ratio cap came about because
-experts, manufacturers included, were tired of the arms race, and fewer and fewer pilots
-could control such wings in every situation. Before 2015, championships were limited to
-EN-certified wings, and the race simply moved into EN-D, which by 2013 had wings with an
-aspect ratio close to 8. CCC was meant to take those out of the D class. But the cap of 7
-that CIVL's 2013 annual meeting voted for became 7.90 in the final rules, the highest aspect ratio on the
-market at the end of 2013. CCC did not roll the race back; it froze it at its peak. And
-the technology came back down anyway: two-liners are now the norm in D and are arriving
-in C.
+CIVL knows this; the history at the start of this post is its own account of the race.
+The Open Class ended in two deaths. EN-only turned EN-D into a competition class in all
+but name. CCC, meant to take those wings back out of D, set its cap at the highest aspect
+ratio on the market. It did not roll the race back; it froze it at its peak. And the
+technology came back down anyway: two-liners are now the norm in D and are arriving in
+C.
 
-So "fly all competitions on D" would only repeat what happened before 2015: the race
-would move back into D. What would work is a lower limit written into the competition
+So "fly all competitions on D" would only repeat what happened between 2011 and 2015:
+the race would move back into D. What would work is a lower limit written into the competition
 class itself, so that the gain which cancels out is bought with a smaller risk that
 everyone carries. Pilots in the 2025 debate after the World Championship proposed one at
 an aspect ratio of around 7. Whether 7 is the right number is a question for the people
 who fly these wings. The principle does not need me to have flown one.
+
+And this is not only about CCC; it holds for the sport as a whole. People are free to
+choose their own danger. Pilots will always push to be the fastest, and to fly later,
+closer and further than is wise; that is human nature, and it is their call. The problem
+starts when an institution turns that urge into a rule, and makes the risk the price of
+entry rather than a choice. A competition can reward skill, judgement and nerve. It
+should be wary of rewarding the one thing pilots will always offer more of: the
+willingness to fly a wing that fewer and fewer of them can control.
 
 The wing is not dumb. Buying it to get faster mostly is. And a rule that has every
 championship pilot buy one, for a gain that cancels out, is the dumbest part.
@@ -445,3 +504,19 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   point is made once, in "The question"; the Ozone final-glide line once, in section 5;
   "nearly everyone" became "most" (78%); the verdict no longer calls the mixed-field
   gain "real", since the interval includes zero; "Plenary" is explained.
+- **History in "What CCC wings are for", added 2026-12-20 at Jaap's request.** All read
+  in full that day in Chrome: Cross Country on the 2011 Worlds (8 July 2011), the PMA
+  open letter (20 July 2011), the Air Turquoise accident (2 December 2011), folding lines
+  (17 August 2012) and CIVL and EHPU on EN (26 September 2012); Ivan Anissimov's blog
+  post (June 2015). FAI's "A brief history of serial vs competition class paragliders"
+  could not be read (bot check). The dead pilots and the injured test pilot are not
+  named in the post. "The field was going over to two-liners" rests on the 95%
+  figure from Piedrahita, so the post gives no earlier date; Anissimov's account (Ozone R10 around 2009 to 2010, R11 in
+  2011) is a pilot's memory, so it is not used for dates.
+- **Anissimov quotes** are paraphrased; his post is informal and the wording does not
+  quote well. The "extra lines" point is labelled as his suspicion.
+- **The Ozone R11** (2011) was the two-liner Anissimov says was banned within three
+  months. It may be the "Aspect 11" wing in the video Jaap remembers.
+- **Verdict, sport as a whole (Jaap's point, 2026-12-20):** the paragraph before the
+  closing lines. The verdict's history paragraph now points back to the history section
+  instead of retelling it.
