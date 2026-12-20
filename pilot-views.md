@@ -46,7 +46,7 @@ quoting them anywhere.
 - 36:34: two-liners can get bigger cravats because of their higher internal pressure.
 - 18:58 (McClurg, not Maurer): much talk at this year's X-Alps that it was too dangerous.
 
-### Julien Garcia (author of a book on paragliding safety)
+### Julien Garcia (head of the French team, per Takáts; author of a book on paragliding safety)
 
 **[Cloudbase Mayhem #287, "Julien Garcia and Safety in Paragliding"](https://www.cloudbasemayhem.com/287-julien-garcia-and-safety-in-paragliding-at-your-own-risk-and-peril/), 3 Dec 2026** ([audio](https://media.blubrry.com/cloudbase_mayhem_podcast/content.blubrry.com/cloudbase_mayhem_podcast/Julien_Short_Edit_001_mixdown_LVL.mp3)).
 
@@ -82,6 +82,25 @@ quoting them anywhere.
 - Calls for a return to basic instruments (altimeter, vario, logger) and criticises a performance-led culture.
 - Balances it: still sees a role for open class in developing performance and safety, and thinks certification is stringent enough.
 
+### Pál Takáts (Ozone team pilot; leading the Sports Racing Series in 2025)
+
+- **Open letter, Sep 2025.** Original on [Facebook](https://www.facebook.com/takats.pal/posts/pfbid0YWq6habeqqyJY72VhgrYiucsHR6y2f4pgzB7T5iaxrzjaYP76UemCZ9m34bJ5PFMl) and [Instagram](https://www.instagram.com/p/DO4IU-bDqH5/) (not read). Read via Lucian Haas's German translation on [Lu-Glidz, "Von CCC zu EN-C?"](https://lu-glidz.blogspot.com/2025/09/von-ccc-zu-en-c.html), 22 Sep 2025 (DeepL translation edited by Haas, so not his English wording). Haas says the death of Belgian pilot Bram Declercq at the 2025 Worlds set off the debate.
+  - Claims someone dies or is seriously injured at every second top-level event.
+  - CCC development has stagnated for years while EN-C performance has climbed, so there is no real reason left to fly CCC except personal enjoyment.
+  - Contrasts the Sports Racing Series (EN-B and EN-C only): three full seasons, about 120 pilots per event, no deaths.
+  - Proposes taking World Cup and Cat 1 back to EN-C for a trial season, satellite GPS trackers as backup to mobile-network trackers, and video proof that a pilot can stall a CCC wing before entering high-level events.
+  - Quotes Julien Garcia (head of the French team) saying he no longer believes competition or leisure flying is safe.
+- **[Blog, "2014 Paragliding World Cup Superfinal: gone wrong"](https://paltakats.com/blog/2014-paragliding-world-cup-superfinal-%E2%80%93-gone-wrong), 1 Oct 2014.** About organisation, not wings: blames poor organisation and terrible communication with pilots in Pamukkale; a task and start time announced in very strong wind with rotor clouds just above launch; the meet director reacted angrily when Félix Rodríguez raised safety concerns; a last-day task set so that it was not only very hard but dangerous. He says he will not fly another event under that meet director, while defending the PWC's own crew.
+
+### Russ Ogden (World Cup pilot, Ozone test pilot), 2016: the critic from the other side
+
+**[Cloudbase Mayhem ep. 31, "Russ Ogden, a Masters Class in Paragliding"](https://www.cloudbasemayhem.com/episode-31-russ-ogden-and-a-masters-class-in-paragliding/), 24 Dec 2016** ([audio](https://media.blubrry.com/cloudbase_mayhem_podcast/content.blubrry.com/cloudbase_mayhem_podcast/Russ_Ogden.mp3), 2:07).
+
+- 00:17:40 to 00:18:20: he used to advocate serial class but now thinks top-level comps should go back to open class, which is better at World Cup and Worlds level and gives manufacturers more freedom to develop. So he criticises CCC as too restrictive, not too dangerous.
+- 00:58:24 and 01:01:08: on two-liners, hit the brakes immediately as a collapse starts; in turbulence pull the Bs back to trim speed with the bar still on.
+- 01:08:20: thinks there are fewer reserve rides and incidents in the World Cup than before.
+- Not checked: after 01:17, where the episode covers CCC certification, top speed and brakes on bar.
+
 ## Critics of competition design (task setting, scoring, organisation)
 
 ### Zsolt Ero (Hungary's CIVL delegate), 2025
@@ -102,9 +121,20 @@ quoting them anywhere.
 - This breeds follower pilots pushing speed on equipment they cannot fully control.
 - Proposes EN-D comps (or a single world-class EN-D design), pre-launch weighing, random trim checks, and moving from equipment contests to pilot contests. Questions race-to-goal itself.
 
-### Pál Takáts open letter, Sep 2025 (summary only)
+### Facebook reactions to the Takáts letter (AI summary only)
 
-**[Ad Nubes, "Competitions only with EN-C wings?"](https://adnubes.info/en/competitions-only-with-en-c-wings/), 27 Sep 2025.** A ChatGPT summary by Oliver Thomä of Facebook reactions to Takáts's open letter, which called for EN-C-only World Cup and Cat 1 events. The site warns its statements should be read critically; none are verbatim. Themes: money and prestige outweigh safety; pod harnesses; EN-C comps would push edge designs into EN-C; mandatory SIV; altitude-based goals; public incident database. The letter itself (on Facebook) was not read.
+**[Ad Nubes, "Competitions only with EN-C wings?"](https://adnubes.info/en/competitions-only-with-en-c-wings/), 27 Sep 2025.** A ChatGPT summary by Oliver Thomä of Facebook reactions to Takáts's open letter, which called for EN-C-only World Cup and Cat 1 events. The site warns its statements should be read critically; none are verbatim. Themes: money and prestige outweigh safety; pod harnesses; EN-C comps would push edge designs into EN-C; mandatory SIV; altitude-based goals; public incident database. See Takáts above for the letter itself.
+
+### Readers' comments on the Takáts letter (Lu-Glidz, Sep 2025)
+
+Comments under [Haas's post](https://lu-glidz.blogspot.com/2025/09/von-ccc-zu-en-c.html), in German, from pilots of unknown standing:
+
+- Manufacturers have a strong incentive to push competition wings to the very limit; one commenter now thinks the sport is poorly suited to centralised races at all.
+- Comps will not change as long as risk is rewarded.
+- Organisers and hot-shots should stop forcing tasks through in marginal weather; one suggests weather-based launch rules.
+- Task setting that lets pilots reach ESS just above the ground adds to the risk; rescue is slow in South America and Greece.
+- Anyone who wants a CCC wing can fly it outside competitions.
+- Against: one commenter sees no big accident problem and calls CCC wings very safe, saying the Enzo 3 has been the ceiling since 2017; another warns each regulatory limit closes a door on development.
 
 ## Counterpoints in the same sources
 
@@ -112,10 +142,12 @@ quoting them anywhere.
 - Armant (Atlas ep. 57): lowering the class moves the problem, it does not remove it; CCC and its scoring are already evolving the right way.
 - Ero: EN-C-only would create fake EN-C wings.
 - Syndergaard (2011): two-liners are great machines; only banning comps removes comp accidents.
+- Ogden (2016): fewer reserve rides and incidents in the World Cup than before, and open class would be better than CCC.
 - [CIVL plenary live blog, 19 Feb 2010](https://xcmag.com/news/civl-plenary-day-2-the-big-debates/): Nicky Moss reports an analysis of the Serbian Europeans and Mexico Worlds that found no link between accidents and low-ranked pilots. The subcommittee voted 12 to 5 against excluding open class.
 
 ## Gaps
 
 - Paragliding Forum threads ([CCC 2026](https://www.paraglidingforum.com/viewtopic.php?t=116292), [Worlds 2025 tribute](https://www.paraglidingforum.com/viewtopic.php?p=692639)) returned empty pages to automated reading; they likely hold more pilot posts and links to Armant's talks. Open in a browser.
 - The current Section 7G text and FAI's 2016 news item ["What's Up With The New CCC Paragliders?"](https://fai.org/node/21590) were blocked (HTTP 403).
-- Takáts's original letter and Bruce Goldsmith's views were not found.
+- Bruce Goldsmith's views were not found.
+- Leads not yet read: Cross Country timed out on every request for ["Paragliding Is Not A Racing Sport"](https://xcmag.com/news/comps-and-events/paragliding-is-not-a-racing-sport/) (2013 opinion piece), Gavin McClurg's column ["The Long Game: Taking a Step Back"](https://xcmag.com/magazine-articles/adventure-and-inspiration/the-long-game-taking-a-step-back/) on comp safety statistics after the 2025 Worlds, ["FAI pauses major comps and promises safety review"](https://xcmag.com/news/comps-and-events/fai-pauses-major-comps-and-promises-safety-review/), ["Working towards safer competition"](https://xcmag.com/news/working-towards-safer-competition-where-were-at/), the [Issue 261 editorial](https://xcmag.com/issues/cross-country-issue-261-nov-dec-2025/), and Guy Anderson's [reply in defence of comps](https://xcmag.com/news/comps-and-events/guy-anderson-why-i-love-flying-paragliding-comps/). Also the French [parapentiste.info thread on the Takáts letter](https://www.parapentiste.info/forum/index.php?action=printpage&topic=65449.0) and the Paragliding Forum thread on the [Timo Leonetti accident](https://www.paraglidingforum.com/viewtopic.php?p=p687972).
