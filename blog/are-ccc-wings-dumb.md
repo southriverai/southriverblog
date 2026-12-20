@@ -148,6 +148,10 @@ quote per source at most. All read in full on 2026-12-20 unless marked otherwise
   manufacturers included, were tired of the arms race, and the number of pilots able to
   fully control such wings in all situations was shrinking.
 
+Every comment collected for this post is on a separate page, linked in one line at the
+end of this section: [Are CCC wings dumb? Pilot comments](https://claude.ai/artifact/UDscsKqGQzNtgTzmcdvesF)
+(84 comments, 2011 to 2026, with sources).
+
 Set aside on purpose (decided 2026-12-20):
 
 - **The 2025 World Championship accident.** One line in the post: it was a single

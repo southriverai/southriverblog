@@ -149,11 +149,12 @@ I have not flown these wings, so here is what the people who do have said. Newes
 
 Chrigel Maurer, a competition and X-Alps pilot who also develops gliders, said on the
 [Cloudbase Mayhem podcast](https://www.cloudbasemayhem.com/256-chrigel-maurer-and-the-safety-debate/)
-in October 2025 that flying a CCC wing means feeling stressed for about 40% of the
-airtime, and really stressed for about 10% of it. Two-liners are harder to handle than
+(episode 257, October 2025) that flying a CCC wing feels fine about half the time, a
+bit stressed for about 40% of it, and for the other 10% "really stressed", on "the limit
+of my skills, of my feeling, and of fun". Two-liners are harder to handle than
 three-liners, with bigger cravats and more dynamic collapses that take a lot of
-practice: Flybubble's prediction, eleven years on. The same interview credits the CCC rules with cutting top speed and accidents
-together.
+practice: Flybubble's prediction, eleven years on. The same interview credits the CCC
+rules with cutting top speed and accidents together.
 
 The same autumn, after the fatal accident at the 2025 World Championship, experienced
 pilots argued about these wings at length on
@@ -198,6 +199,9 @@ from you."
 
 None of this is data, and the pilots disagree about the risk. The rest of this post
 tries to put a number on the other half of the trade: the speed.
+
+Every comment collected for this post, with who said it and a link to each source, is on
+a separate page: [Pilot comments](https://claude.ai/artifact/UDscsKqGQzNtgTzmcdvesF).
 
 ## Why "the fast pilots fly CCC" proves nothing
 
@@ -328,15 +332,20 @@ To answer it you need accidents per hour flown, per class, with the pilot's skil
 out. Accident reports name the glider but not the hours behind it, and I found no
 published source that gives this.
 
-What exists is weaker. A French analysis of fatal accidents
+What exists is weaker. A French analysis of fatal accidents from 2020
 ([Secuparapente, via Lu-Glidz](https://lu-glidz.blogspot.com/2020/02/eine-bemerkenswerte-unfallstatistik.html))
 put EN-D wings at 4% of pilots and 13% of deaths, against 16% and 28% for EN-C: per
-pilot, about twice the risk of a C. CCC came out at 1% of pilots and 2% of deaths, which
-rests on one or two cases and says nothing either way. These are shares per pilot, not
-per hour, and D and CCC pilots fly more, so they overstate the risk per hour. The German
-association's [2024 accident analysis](https://sc-hw.at/wp-content/uploads/2026/01/DHV_Unfallanalyse_2024.pdf)
-reported that collapse incidents with cravat and spiral on two-liner EN-C wings nearly
-doubled in a year, and that the EN tests do not show how these wings behave.
+pilot, about twice the risk of a C. CCC came out at 1% of pilots and 2% of deaths, too
+small a share to say anything either way. These are shares per pilot, not per hour.
+Pilots on higher classes probably fly more (the French pilots who died averaged 88
+hours a year, against 58 for all pilots), so per hour the gap is likely smaller. The
+German association's
+[2024 accident analysis](https://sc-hw.at/wp-content/uploads/2026/01/DHV_Unfallanalyse_2024.pdf)
+linked the boom in EN-C two-liners to a near doubling, within a year, of incidents in
+the EN-C class where a collapse led to a cravat and a spiral dive. These wings rarely
+collapse, it said, so pilots fly them on full bar even in strong turbulence; when they
+do collapse, it can cascade. And it found that the EN collapse tests, flown with folding
+lines, only partly reflect how such wings behave in practice.
 
 That second point matters for this audience. A two-liner D, and now a two-liner C, are
 closer to a CCC wing than their letters suggest. Part of the question "are CCC wings
@@ -514,10 +523,35 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   named in the post. "The field was going over to two-liners" rests on the 95%
   figure from Piedrahita, so the post gives no earlier date; Anissimov's account (Ozone R10 around 2009 to 2010, R11 in
   2011) is a pilot's memory, so it is not used for dates.
-- **Anissimov quotes** are paraphrased; his post is informal and the wording does not
-  quote well. The "extra lines" point is labelled as his suspicion.
+- **Anissimov quotes** are paraphrased; the post is informal and the wording does not
+  quote well. The "extra lines" point is labelled as a suspicion.
 - **The Ozone R11** (2011) was the two-liner Anissimov says was banned within three
   months. It was checked as a lead for the video and is not it.
 - **Verdict, sport as a whole (Jaap's point, 2026-12-20):** the paragraph before the
   closing lines. The verdict's history paragraph now points back to the history section
   instead of retelling it.
+- **Source checks, 2026-12-20:**
+  - **Chrigel Maurer** checked against the episode's YouTube auto-transcript
+    (youtube.com/watch?v=cZai_SjrRXo, around minute 9): "with the CCC glider I feel 40%
+    of the time I feel a bit stressed. 50% of the time I feel okay... But 10% of the
+    time I'm really stressed... on the limit of my skills, of my feeling, and of fun."
+    Cravats and collapses around minute 40; the CCC rule cutting top speed and
+    accidents around minute 4. The episode is #257 (13 October 2025); the site's
+    address says 256. Auto-transcripts can mishear, so the quoted words are close to,
+    not guaranteed to be, verbatim.
+  - **French figures** read off Secuparapente's chart in the Lu-Glidz post (3 February
+    2020): A 24/8, B 52/38, C 16/28, D 4/13, CCC 1/2 (% of pilots / % of deaths). The
+    post gives no death counts, so "one or two cases" was removed. Pilots who died
+    averaged 52 years old, 8.3 years licensed and 88 hours a year (French averages 41,
+    4.7 and 58).
+  - **DHV figures** from DHV magazine 256, "Gleitschirm-Unfallstatistik 2024" (Karl
+    Slezak), p. 47: the near doubling is of incidents in the EN-C class as a whole,
+    from an EUPU database analysis, attributed to the EN-C two-liner boom; the folding
+    line tests reflect real behaviour "nur bedingt" (only partly). The link is a copy on
+    a club site (sc-hw.at); swap in a DHV link if one exists.
+- **Pilot comments page** linked at the end of the pilots section at Jaap's request
+  (relayed 2026-12-20 from the "Pilot quotes on competition wings" session): a separate
+  private artifact with 84 comments, built on branch
+  claude/pilot-quotes-competition-wings-d264fd. The link points to claude.ai, so it only
+  works for people the page is shared with; swap it for a public address before the post
+  goes out.
