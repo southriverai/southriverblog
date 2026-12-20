@@ -1,9 +1,8 @@
 # Are CCC wings dumb?
 
 Draft, started 2026-12-20. Follows the outline in
-[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the disclaimer and
-sections 1 to 9. Not yet drafted: "What CCC wings are for" and "What the pilots
-who fly them say". Notes for the author are at the end and are not part of the post.
+[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the whole post, in
+the outline's order. Notes for the author are at the end and are not part of the post.
 
 ---
 
@@ -11,6 +10,97 @@ who fly them say". Notes for the author are at the end and are not part of the p
 this is not a post about how these wings feel. Where I say anything about handling or
 collapses, it comes from the certification rules and from what the pilots who fly them
 have written. What I can do is count, and I have no wing of my own to justify.*
+
+## What CCC wings are for
+
+CCC stands for CIVL Competition Class. CIVL is the FAI's commission for hang gliding and
+paragliding: it runs the world and continental championships and keeps the world
+ranking. It defined the class in 2014, in force from 2015, and its own explainer from
+that year
+([Explained: Paragliders permitted in FAI Category 1 Cross-Country events](https://xcmag.com/wp-content/uploads/2014/02/Annex-18c-PG-Competition-Class-explained-1.pdf))
+is unusually frank about what the class is for. It was created "with the purpose of
+World and Continental Championships in mind: safe, fair and satisfying contest flying."
+
+It names three goals. Safety: the wings should be safe to fly for adequately trained
+competition pilots in competition conditions. Fairness: wings should be available for a
+wide range of pilot weights, and nobody should gain an edge by modifying theirs. And
+satisfaction, in CIVL's words "a satisfactory flying experience to the world's best
+competition pilots".
+
+To get there, the class starts from the same EN certification as every other wing and
+adds limits: a top speed of 65 km/h, enforced through the speed system; a cap on aspect
+ratio, set at 7.90, the highest of any EN wing on the market at the end of 2013; risers
+that stop pilots going faster than certified; and flight tests at the top of each size's
+weight range, in a competition harness where relevant. In the collapse tests, the test pilot may step
+in after a short wait.
+
+Read that list again as an XC pilot. Every line is written for championships and for the
+world's best competition pilots. Even the safety goal is safety for trained competition
+pilots in competition conditions. Nothing in it was designed for someone flying a 100 km
+triangle from their home hill on a Saturday. That does not make the wing bad. It makes
+it a tool built for a job most of us do not have.
+
+Flybubble's explainer from the same year
+([Understanding CIVL Competition Class](https://flybubble.com/blogs/blog/ccc)) predicted
+where those limits would push design: two-liners, narrow tips, and "possibly demanding
+spin recovery and increased cravatte risk". Hold on to that prediction for the next
+section.
+
+## What the pilots who fly them say
+
+I have not flown these wings, so here is what the people who do have said. Newest first.
+
+Chrigel Maurer, a competition and X-Alps pilot who also develops gliders, said on the
+[Cloudbase Mayhem podcast](https://www.cloudbasemayhem.com/256-chrigel-maurer-and-the-safety-debate/)
+in October 2025 that flying a CCC wing means feeling stressed for about 40% of the
+airtime, and really stressed for about 10% of it. Two-liners are harder to handle than
+three-liners, with bigger cravats and more dynamic collapses that take a lot of
+practice. The same interview credits the CCC rules with cutting top speed and accidents
+together.
+
+The same autumn, after the fatal accident at the 2025 World Championship, experienced
+pilots argued about these wings at length on
+[Paragliding Forum](https://www.paraglidingforum.com/viewtopic.php?p=693074). I leave the
+accident itself aside: it was one incident, and this post is about the classes. The
+argument it started is about the classes, and it is the best single source I found,
+because both sides argue from experience. A long-time CCC pilot called the comp wings
+"exceptionally nice to fly" and pointed out that the Enzo 3 has spent about eight
+seasons at the top with very few accidents traceable to the glider. A Zeno 2 owner held
+that wings are not the cause of accidents; weather and task setting are. A critic argued
+the opposite: in an accident that starts with a collapse and ends in a crash, a
+high-aspect wing is usually part of the story, and proposed a "CCC 2.0" capped at an
+aspect ratio of around 7. And one pilot in the middle put it in a way that matches my
+numbers almost exactly: going from CCC to a high-end D gives "a significant decrease in
+risk with a small decrease in performance". That pilot prefers the D in stronger
+conditions, and noted that the Nevada record was flown on a Z-Alps and the North American triangle
+record on a Zeno 2.
+
+The manufacturer says much the same, in its own way. Ozone's
+[page for the Enzo 3](https://flyozone.com/paragliders/products/gliders/enzo-3), the most
+successful CCC wing there is, says it "requires a high level of piloting skills" and
+that if you are unsure, you should take the Zeno instead. The
+[Zeno 2 page](https://flyozone.com/paragliders/products/gliders/zeno-2) in turn asks for
+at least 100 hours a year and a solid SIV background. The maker of the most winning comp
+wing tells unsure buyers to buy the D.
+
+Two-liner technology has now reached EN-C, the class many XC pilots fly. Melchior
+Lindenstruth's
+[2024 survey](https://www.myparaworld.ch/media/files/enc-2-lines-survey-the-report-6.1.2024-.pdf)
+of 288 pilots found most C two-liner pilots happy: 92.5% felt good on their wing. But
+the pilots who had chosen one averaged 18 years of flying and 134 hours a year, and only
+4.5% called themselves leisure pilots. 13.9% reported trouble getting down fast, and some
+had dropped the wing because they were not convinced the performance was better while
+the safety was worse. An SIV instructor quoted in the report says half of the C
+two-liner pilots on their courses end up in the water.
+
+Older voices say the same. Reviewing the Zeno 2 for
+[Cross Country](https://xcmag.com/gear-guide/paraglider-reviews/ozone-zeno-2-review-en-d-2/)
+in 2022, Hugh Miller told readers on older wings that good decisions and good lines
+would keep them in the game: "those flash Zeno 2 pilots and their cash won't get away
+from you."
+
+None of this is data, and the pilots disagree about the risk. The rest of this post
+tries to put a number on the other half of the trade: the speed.
 
 ## The question
 
@@ -29,7 +119,7 @@ Some terms first, for anyone who has never had a reason to care about competitio
 > own.
 >
 > **CCC**, the CIVL Competition Class, is the class the international competition body
-> created for its championships. More on what it is for in the next section.
+> created for its championships, as above.
 >
 > **A two-liner** has two main rows of lines on each side instead of three. Fewer lines
 > mean less drag and more performance at speed, and behaviour closer to a CCC wing. Almost
@@ -335,3 +425,19 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   French shares. Rough; keep "about".
 - **XContest:** the draft says "I have not had access to it". Asking is still on the
   to-do list in PLAN.md; update the sentence if access comes.
+- **"What CCC wings are for" and "What the pilots who fly them say":** placed between
+  the disclaimer and section 1, as in the outline. Section 1's jargon box now says CCC
+  is covered "as above". Moving section 1 up as the hook is still an option; if so, its
+  pointer goes back to "in the next section".
+- **CIVL explainer wording** (both quotes, the three goals, the limits) checked against
+  the PDF on 2026-12-20. "In a competition harness" is "where relevant" in the original.
+  The collapse-test waiting time is left vague on purpose (see section 1 notes).
+- **The 2025 accident** gets exactly one line, in the pilots section, as decided:
+  "it was one incident, and this post is about the classes".
+- **Forum posters** are described, not named: "a long-time CCC pilot", "a Zeno 2 owner",
+  "a critic", "one pilot in the middle", with no pronouns.
+- **Chrigel Maurer** is paraphrased, not quoted: the outline's candidate quote still
+  needs checking against the audio. The link's slug says 256 while the outline gives the
+  episode as #257 (13 October 2025); confirm which before publishing.
+- **The SIV instructor** is not named in the post (Dani Loritz in the report) and gets
+  "their courses".
