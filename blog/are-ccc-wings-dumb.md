@@ -280,6 +280,79 @@ useful finding.
 - For a pilot heading for championships: not dumb, and not optional.
 - Closing line idea: the wing is not dumb; buying it to get faster mostly is.
 
+### Author's notes for the conclusion (20 December 2026)
+
+In Jaap's words, lightly tidied:
+
+> People have been flying death traps since the beginning of time. Link the video of
+> the pilot flying an "Aspect 11" wing that keeps collapsing and failing.
+>
+> People should be free to choose their own risks. What is not responsible is to
+> recommend people take significantly more risk for marginal gains in competitions.
+> Competitions encourage young people to take risks that more experienced pilots deem
+> unacceptable, for next to no gain. The gains are real, but marginal, and they do not
+> improve the competition as a whole.
+>
+> There is something to be said for keeping competition wings out of the recreational
+> classes, but maybe it is a stretch to call these wings recreational anyway. Maybe
+> competitions should all be flown on D wings.
+
+### Pushback on these notes
+
+Point by point, as a hostile reader would:
+
+- **The video is an anecdote.** The post sets the 2025 World Championship accident aside
+  because it is one incident and the argument is structural. A clip of one wing
+  collapsing breaks that rule. It also cuts the wrong way: if the wings of the past were
+  death traps, today's CCC is the regulated, calmer result, and Chrigel Maurer says the
+  rules cut accidents. **Fix:** use the video only as history, "this is where the arms
+  race goes without limits", and say so. **Not found yet:** no video matching "aspect
+  ratio 11" or the Ozone R11 turned up in two searches. Title or channel needed.
+- **"Recommend" needs a subject.** Nobody in the sources recommends CCC to young pilots.
+  Ozone does the opposite. What pushes pilots is the structure: championships require
+  CCC, and the ranking rewards small gains. **Fix:** blame the rules and incentives, not
+  unnamed people.
+- **"Significantly more risk" is not measured.** Section 7 says plainly that no source
+  gives accidents per hour by class. The risk claim rests on certification rules and
+  what pilots say. **Fix:** "more risk, by the rules' own design and by the account of
+  the pilots who fly them", not "significantly".
+- **"Young pilots" has no data behind it.** There is no age in the competition data. The
+  2024 survey's two-liner C owners averaged 48, with 18 years of flying. The 2025 forum
+  thread shows experienced pilots split both ways on CCC, not lined up against it.
+  **Fix:** cut "young", or measure it: the data can show how many seasons pilots fly D
+  before moving to CCC, which is a proxy for experience, not age.
+- **"The gains are real" overstates the data.** The interval is -0.9% to +2.9%; the data
+  cannot rule out zero. **Fix:** "at most small, possibly nothing, in the part of the
+  course we can measure". And section 5 matters here: Ozone says top speed only matters
+  in a competitive final glide, which is exactly what the data leaves out, so the gain
+  could be bigger where races are decided.
+- **"Marginal" depends on who is asking.** For an XC pilot, 1% is nothing. For a ranked
+  competition pilot, 1% is many places (section 6). The post's own numbers say both.
+  **Fix:** say "marginal for XC" and own the competition case.
+- **"Does not improve the competition" is the strongest point, if argued properly.** In a
+  championship everyone is on CCC, so any gain cancels out: if everyone gets 1%, nobody
+  does. The extra risk stays, the advantage does not. That is a positional arms race,
+  and it is an argument the data supports. In mixed Category 2 fields the gain is real
+  for the individual against D pilots, which is why people buy in. **Fix:** make this the
+  centre of the conclusion.
+- **"Keep competition wings out of recreational classes" is what CIVL already did.** The
+  2014 explainer says CCC was created to replace the high-end EN-D wings that
+  championships had been flown on. It then failed the other way: two-liner technology
+  came back down into D (Zeno, 2017) and C (Photon and others). Ozone's own Zeno 2 page
+  asks for 100 hours a year and SIV, so "recreational" is indeed a stretch.
+- **"All competitions on D" was tried.** Before 2015, championships were limited to
+  EN-certified wings, and that produced high-end EN-D wings with aspect ratios close to
+  8, which CCC was invented to replace. The 2013 Plenary even voted an aspect ratio cap
+  of 7; CIVL raised it to 7.90, the highest on the market at the end of 2013, so the CCC
+  limit froze the arms race at its peak rather than rolling it back. **Fix:** a proposal
+  has to say what stops the race moving back into D. The 2025 forum's "CCC 2.0 with
+  aspect ratio around 7" is a version of the same idea, with a cap built in.
+
+**What survives:** people may choose their risks; competitions are a positional race in
+which a small speed gain cancels out across the field while the risk stays; the rules
+set the race, and the 2014 rules capped it at its peak. That is a sharper and more
+defensible ending than "death traps".
+
 ## Open decisions
 
 | Question | Options |
