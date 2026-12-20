@@ -76,11 +76,12 @@ average pilot, and how it changes with skill level.
 day, if access is granted.
 
 **Status (2026-12-20):** done from the public task tracks, without the task results:
-CCC is about 1% faster than two-liner D for the same pilot (-1.0% to +2.8%). Method,
+CCC is about 1% faster than two-liner D for the same pilot (-0.5% to +2.2%). Method,
 results and caveats are in [DATA.md](DATA.md#speed-from-tracks-2023-to-2026-category-2).
 The ranking is not used as the skill measure, since it is itself earned partly by the
 wing's speed; each pilot is compared with themselves instead. Counting land-outs, by
-placing every pilot in each task, gives the same answer: about +0.8% in speed terms.
+placing every pilot in each task, gives the same answer: about +0.9% in speed terms. Figures as of the course matching
+fix and track cleaning on 2026-12-20.
 
 ## Part 3: competence-corrected incident rate
 

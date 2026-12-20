@@ -9,12 +9,19 @@ is rebuilt from the tracks themselves:
 2. The reference route is the track of the pilot who reached that cluster soonest,
    thinned to one point every ROUTE_STEP_M metres so thermal circles drop out.
 3. Each pilot's progress is the furthest point of the reference route they reached,
-   moving only forward along it, so triangles and out-and-returns are not confused.
+   moving only forward along it, so triangles and out-and-returns are not confused. A
+   fix never jumps to a point the route reaches only by folding back (FOLD_FACTOR), so a
+   pilot on the way out is not matched to the way back where the two legs run close.
 4. On-course speed is the route distance between PROGRESS_FROM and PROGRESS_TO of the
    route, divided by the time the pilot took between them. Every pilot flew that stretch
    on the same day, so dividing by the task median removes the day's conditions.
 
+Before any of this, every track is cleaned by track_clean.py: GPS spikes and vehicle
+rides (the shuttle up, the retrieve) are removed, and the task log counts them.
+
 Pilots are matched to registrations by name; the output identifies them by CIVL ID.
+Archives not parsed yet are parsed in the main process; the cached tasks are then
+cleaned and analysed in parallel, one worker process per CPU unless --workers says otherwise.
 
 Usage:
   poetry run python scripts/track_speeds.py --events monarca2025   # some events
@@ -32,20 +39,30 @@ import math
 import re
 import statistics
 import sys
-import time
 import unicodedata
-import urllib.parse
-import urllib.request
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-USER_AGENT = "jaap-para research script (Python urllib)"
-FETCH_INTERVAL = 2.0
 
 SAMPLE_S = 10            # keep one fix every 10 seconds
 ROUTE_STEP_M = 500       # spacing of the reference route
 MATCH_RADIUS_M = 3000    # a fix counts as on the route within this distance
 LOOKAHEAD_POINTS = 30    # how far ahead along the route a fix may jump (15 km)
+# A fix may not jump to a route point that the route only reaches by doubling back: the
+# distance along the route may exceed the straight line by at most this factor and slack.
+# Without it, a pilot on an outbound leg matched the return leg within MATCH_RADIUS_M and
+# skipped half the course, giving on-course speeds of 100 to 300 km/h (found 2026-12-20).
+# A fold may still be crossed when no route point before it is within MATCH_RADIUS_M,
+# and only as far as the pilot could have flown at MAX_GROUND_KMH: without that, pilots
+# stalled behind the reference pilot's pre-start loops, and 4,768 timed pilot-tasks
+# became false land-outs. Allowing it while a point before the fold was still in reach
+# let thermalling pilots jump again (task medians of 50 to 60 km/h).
+FOLD_FACTOR = 1.5
+FOLD_SLACK_M = 2000
+MAX_GROUND_KMH = 100
+MAX_ON_COURSE_KMH = 75   # an on-course speed above this is a misread course, not flying
 PROGRESS_FROM = 0.30
 PROGRESS_TO = 0.80
 GOAL_RADIUS_M = 1500
@@ -60,6 +77,7 @@ from archives import igc_files, pilot_name, raw_path  # noqa: E402
 from raw_stats import model_key, norm_class, build_lookup  # noqa: E402
 from paths import (archive_stem, igc_dir, lines_file, pages_dir, registrations_dir,  # noqa: E402
                    speeds_dir, tracks_dir)
+from track_clean import Cleaning, clean_track  # noqa: E402
 
 
 def atdata(html: str, key: str):
@@ -126,15 +144,24 @@ def thin(points: list, step: float) -> list[int]:
 
 def progress(route: list, cum: list[float], track: list) -> list[tuple[int, float]]:
     """(time, metres along route) each time the pilot reaches a new route point."""
-    out, i = [], 0
+    out, i, t_i = [], 0, 0
     for t, p in track:
-        best, best_d = None, MATCH_RADIUS_M
+        # Route points the pilot can reach without crossing a fold come first. Only when
+        # none is within MATCH_RADIUS_M may a fix match beyond a fold (the reference
+        # pilot's loops before the start gate are folds too), and then no further on than
+        # the pilot could have flown since reaching point i.
+        reach = cum[i] + FOLD_SLACK_M + MAX_GROUND_KMH / 3.6 * (t - t_i)
+        near, beyond = (None, MATCH_RADIUS_M), (None, MATCH_RADIUS_M)
         for j in range(i, min(i + LOOKAHEAD_POINTS, len(route))):
             d = dist(p, route[j])
-            if d < best_d:
-                best, best_d = j, d
+            folded = out and cum[j] - cum[i] > FOLD_FACTOR * dist(route[i], route[j]) + FOLD_SLACK_M
+            if not folded and d < near[1]:
+                near = (j, d)
+            elif folded and cum[j] <= reach and d < beyond[1]:
+                beyond = (j, d)
+        best = near[0] if near[0] is not None else beyond[0]
         if best is not None and (best > i or not out):
-            i = best
+            i, t_i = best, t
             out.append((t, cum[i]))
     return out
 
@@ -226,6 +253,11 @@ def course_from_goal(pts, plen, longest, ends, goal) -> tuple[dict | None, str]:
         speed = ((m_to - m_from) / (t2 - t1) * 3.6
                  if t1 is not None and t2 is not None and t2 > t1 else None)
         pilots[n] = {"reached_frac": reached / cum[-1], "speed_kmh": speed}
+    # A speed no paraglider flies means this pilot's progress was misread. Drop the pilot
+    # from the task (not counted as a land-out either); the task log reports how many.
+    dropped = [n for n, v in pilots.items() if v["speed_kmh"] and v["speed_kmh"] > MAX_ON_COURSE_KMH]
+    for n in dropped:
+        del pilots[n]
     speeds = [v["speed_kmh"] for v in pilots.values() if v["speed_kmh"]]
     if len(speeds) < MIN_PILOTS_AT_TO:
         return None, f"only {len(speeds)} pilots reached {PROGRESS_TO:.0%} of the course"
@@ -235,35 +267,18 @@ def course_from_goal(pts, plen, longest, ends, goal) -> tuple[dict | None, str]:
     for v in pilots.values():
         v["speed_ratio"] = v["speed_kmh"] / med if v["speed_kmh"] else None
     return {"route_km": cum[-1] / 1000, "goal_count": len(in_goal), "median_kmh": med,
-            "pilots": pilots}, ""
+            "pilots": pilots, "dropped": len(dropped)}, ""
 
 
 # ---------- collection ----------
 
-class Fetcher:
-    """HTTP GET with at least FETCH_INTERVAL seconds between one Fetcher's requests."""
 
-    def __init__(self):
-        self.last = 0.0
-
-    def get(self, url: str) -> bytes:
-        wait = self.last + FETCH_INTERVAL - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        safe = urllib.parse.quote(url, safe=":/")
-        req = urllib.request.Request(safe, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            body = resp.read()
-        self.last = time.monotonic()
-        return body
-
-
-def task_tracks(slug: str, date: str, url: str) -> dict[str, list]:
-    """Sampled tracks for one task, parsed from the raw archive that fetch_igc.py kept in
-    igc/, and cached as gzipped JSON in tracks/."""
+def cached_tracks(slug: str, date: str, url: str) -> Path:
+    """Path of one task's sampled tracks, parsed from the raw archive that fetch_igc.py
+    kept in igc/ and cached as gzipped JSON in tracks/."""
     cache = tracks_dir() / slug / f"{archive_stem(date, url)}.json.gz"
     if cache.exists():
-        return json.loads(gzip.decompress(cache.read_bytes()))
+        return cache
     raw = raw_path(slug, date, url)
     if raw is None:
         raise FileNotFoundError(f"no raw archive in {igc_dir() / slug}: run fetch_igc.py first")
@@ -275,7 +290,18 @@ def task_tracks(slug: str, date: str, url: str) -> dict[str, list]:
             tracks[name] = fixes
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_bytes(gzip.compress(json.dumps(tracks).encode()))
-    return tracks
+    return cache
+
+
+def analyse_cached(cache: str) -> tuple[dict | None, str, dict]:
+    """Clean every track of one cached task and analyse it. Runs in a worker process.
+    Returns (result, reason when None, cleaning totals)."""
+    tracks, totals = {}, Cleaning()
+    for name, fixes in json.loads(gzip.decompress(Path(cache).read_bytes())).items():
+        tracks[name], c = clean_track(fixes)
+        totals.add(c)
+    res, reason = analyse_task(tracks)
+    return res, reason, asdict(totals)
 
 
 def registrations(html: str) -> dict[str, dict]:
@@ -313,6 +339,8 @@ def main() -> int:
     g.add_argument("--all", action="store_true")
     ap.add_argument("--out", type=Path, default=None,
                     help="output CSV (default: track_speeds.csv in ~/data/jaap-para/speeds/)")
+    ap.add_argument("--workers", type=int, default=None,
+                    help="processes analysing tasks (default: one per CPU)")
     args = ap.parse_args()
 
     # Glider class lookup from all registrations, as raw_stats builds it.
@@ -334,22 +362,29 @@ def main() -> int:
     if args.events:
         slugs = [s for s in slugs if s in args.events]
 
-    rows, log = [], []
+    # Phase 1, in this process: parse any archive not cached yet (no network).
+    rows, log, jobs, regs_by_slug = [], [], [], {}
     for slug in slugs:
         html = (pages_dir() / f"{slug}.html").read_text(encoding="utf-8")
-        regs = registrations(html)
+        regs_by_slug[slug] = registrations(html)
         tasks = [(b.get("date", ""), i["url"]) for b in atdata(html, "blog") or []
                  if b.get("type") == "task" for i in (b.get("tracks") or {}).get("inner", [])]
         for date, url in tasks:
             try:
-                tracks = task_tracks(slug, date, url)
+                jobs.append((slug, date, cached_tracks(slug, date, url)))
             except Exception as exc:  # report, never drop silently
                 log.append((slug, date, f"archive unreadable: {exc}"))
-                continue
-            res, reason = analyse_task(tracks)
+
+    # Phase 2: clean and analyse the cached tasks in worker processes, in job order.
+    cleaning = Cleaning()
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        results = pool.map(analyse_cached, [str(c) for _, _, c in jobs])
+        for (slug, date, _), (res, reason, clean) in zip(jobs, results):
+            regs = regs_by_slug[slug]
             if res is None:
                 log.append((slug, date, reason))
                 continue
+            cleaning.add(Cleaning(**clean))
             unmatched = 0
             for name, v in res["pilots"].items():
                 reg = match(name, regs)
@@ -376,6 +411,9 @@ def main() -> int:
                     "speed_ratio": f"{v['speed_ratio']:.4f}" if v["speed_ratio"] else "",
                 })
             log.append((slug, date, f"ok: {len(res['pilots'])} tracks, {unmatched} unmatched, "
+                                    f"{res['dropped']} dropped over {MAX_ON_COURSE_KMH} km/h, "
+                                    f"{clean['spikes']} spikes, {clean['vehicle_rides']} vehicle "
+                                    f"rides cutting {clean['cut_fixes']} fixes, "
                                     f"course {res['route_km']:.0f} km, {res['goal_count']} in goal, "
                                     f"median {res['median_kmh']:.1f} km/h"))
             print(f"{slug} {date}: {log[-1][2]}", flush=True)
@@ -394,6 +432,8 @@ def main() -> int:
     ok = sum(1 for e in log if e[2].startswith("ok"))
     print(f"Tasks analysed: {ok}; skipped: {len(log) - ok}. Wrote {len(rows)} rows to "
           f"{out} and the task log to {log_path}")
+    print(f"Cleaning, analysed tasks only: {cleaning.spikes} spike fixes dropped, "
+          f"{cleaning.vehicle_rides} vehicle rides removed with {cleaning.cut_fixes} fixes.")
     return 0
 
 

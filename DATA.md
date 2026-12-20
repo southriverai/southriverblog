@@ -14,7 +14,7 @@ and they read and write the folders below.
 | `registrations/glider_classes.csv` | Glider model to class lookup: each normalised model, its majority class, how many entries agree and whether that is trusted | `poetry run python scripts/raw_stats.py` |
 | `registrations/airtribune_stats_2023-2026_cat2.md` | Raw statistics: class share, CIVL ranking per class, season by season, pilots who flew more than one class, class share by ranking band, most flown D and CCC models, entries per event | Same command |
 | `speeds/track_speeds.csv` | One row per pilot per task, from the tracks: CIVL ID, pilot name (as registered), glider class and model, rebuilt course length, `outcome` (`timed`, or `landed_out` before 80% of the course), how far the pilot got (`reached_frac`, `reached_km`), and for timed pilots the on-course speed and speed relative to the task median | `poetry run python scripts/track_speeds.py --all` |
-| `speeds/track_speeds.log.tsv` | What happened to each task archive: analysed, or why it was skipped | Same command |
+| `speeds/track_speeds.log.tsv` | What happened to each task archive: analysed (with tracks dropped and cleaned), or why it was skipped | Same command |
 | `speeds/track_speeds_report.md` | Speed by class: raw, per pilot, skill-adjusted km/h, land-outs counted, ranking places from switching, by CIVL ranking, within pilot, and the code that computes it | `poetry run python scripts/speed_model.py` |
 | `reference/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not. Not in git, so Time Machine is its only history; versions up to 2026-12-20 are in the repo's git history | By hand |
 | `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC | `poetry run python scripts/speed_plots.py` |
@@ -81,54 +81,74 @@ gate and the final glide. Speed is then divided by the task's median, so tasks o
 different difficulty can be compared. Tracks are matched to registrations by name and
 written with the pilot's CIVL ID.
 
-**Coverage.** 540 task archives from 118 events. 377 were analysed and 163
-skipped: 77 had too few usable tracks, 24 gave an implausible median speed (a bomb-out
-day), 23 had no goal cluster, 22 rebuilt a course under 30 km, 13 had too few pilots
-reach 80% of it and 4 archives were broken. The result is 37,605 pilot-tasks from
-99 events, 26,242 of them timed and 11,363 landed out, from 3,108 pilots. 2,624 of
-40,229 tracks (7%) could not be matched to a registration.
+**Cleaning.** Before any of that, every track is cleaned by `scripts/track_clean.py`,
+after `clean_tracklog()` in [southriverai/paraai](https://github.com/southriverai/paraai)
+(`paraai/tools_tracklogbody.py`). paraai gates altitude spikes with a Kalman filter and
+cuts the track at landing; the cached tracks keep no altitude, so both are done on
+horizontal speed. One-fix GPS spikes and repeated timestamps are dropped. Vehicle rides,
+2 minutes above 80 km/h (the shuttle up, the retrieve), are cut off, back to the landing
+stop where a ride follows the flight. A survey of all 47,742 cached tracks found such a
+ride in 8% of them; a retrieve along the course road gave a land-out false progress and
+moved its end point, which goal detection uses.
+
+**Course matching, fixed on 2026-12-20.** Until then a pilot on the way out could be
+matched to the way back wherever the two legs passed within 3 km, skipping the timed
+stretch: 321 pilot-tasks had on-course speeds over 100 km/h (up to 3,581) and 28 tasks
+a median over 45 km/h. Progress now never crosses a fold in the route while a point
+before the fold is still within 3 km of the pilot, and never outruns 100 km/h. A pilot
+whose speed still comes out above 75 km/h is dropped from the task and counted. The
+figures below replace the earlier ones; the CCC finding did not change.
+
+**Coverage.** 540 task archives from 118 events. 411 were analysed and 129 skipped: 77
+had too few usable tracks, 23 rebuilt a course under 30 km, 12 had no goal cluster, 9
+had too few pilots reach 80% of it, 4 gave an implausible median speed and 4 archives
+were broken. The result is 40,904 pilot-tasks from 102 events, 27,925 of them timed and
+12,979 landed out, from 3,141 pilots. 2,748 of 43,733 tracks (6%) could not be matched
+to a registration. Cleaning removed 11,862 vehicle rides (2.3 million fixes, about 3%)
+and 157 spike fixes; 81 pilot-tasks were dropped for a speed above 75 km/h.
 
 **Results.** The full numbers are in `speeds/track_speeds_report.md` in the data
 folder.
 
 | Measure | CCC compared with two-liner D |
 | --- | --- |
-| Raw, median speed ratio | +2.6% (1.019 against 0.993) |
-| Same pilot on both, per-pilot model with a yearly improvement trend (546 pilots who flew more than one class) | **+0.9% (-0.9% to +2.9%)** |
-| Same pilot on both, plain average (180 pilots) | +2.3% (-1.1% to +6.2%); 107 of 180 faster on CCC |
-| Pilots of the same CIVL ranking (cross-check) | +2.6% (+1.2% to +3.9%) |
-| Same pilot, land-outs counted: place in each task's whole field, in speed terms (593 pilots) | +0.9% (-0.6% to +2.4%) |
-| Same pilot, chance of finishing the timed stretch | +0.8 points (-1.7 to +3.3) |
+| Raw, median speed ratio | +3.9% (1.025 against 0.987) |
+| Same pilot on both, per-pilot model with a yearly improvement trend (548 pilots who flew more than one class) | **+0.8% (-0.5% to +2.2%)** |
+| Same pilot on both, plain average (176 pilots) | +2.6% (+0.6% to +4.7%); 98 of 176 faster on CCC |
+| Pilots of the same CIVL ranking (cross-check) | +2.6% (+1.6% to +3.6%) |
+| Same pilot, land-outs counted: place in each task's whole field, in speed terms (602 pilots) | +0.9% (-0.2% to +2.1%) |
+| Same pilot, chance of finishing the timed stretch | +2.3 points (-0.2 to +4.8) |
 
-The same pilot put on each wing, on a task whose median pilot flies 30.0 km/h:
+The same pilot put on each wing, on a task whose median pilot flies 29.5 km/h:
 
 | Pilot | Two-liner D | CCC | C |
 | --- | --- | --- | --- |
-| Median | 28.8 km/h | 29.0 km/h | 29.6 km/h |
-| Top quarter | 31.1 km/h | 31.4 km/h | 32.0 km/h |
-| Top 10% | 33.7 km/h | 34.0 km/h | 34.6 km/h |
+| Median | 27.7 km/h | 27.9 km/h | 28.8 km/h |
+| Top quarter | 29.9 km/h | 30.2 km/h | 31.1 km/h |
+| Top 10% | 31.5 km/h | 31.8 km/h | 32.8 km/h |
 
-- **On course, a CCC wing makes the same pilot at most about 3% faster than a
-  two-liner D, and the best estimate is about 1%.** Every method puts it between 0% and
-  3%; none finds a large gap.
-- **CCC pilots finish more often**: 79% of CCC pilot-tasks reached 80% of the course,
-  against 72% on two-liner D. This is not yet corrected for skill.
+- **On course, a CCC wing makes the same pilot at most about 2% faster than a
+  two-liner D, and the best estimate is about 1%.** The per-pilot model, which separates
+  the wing from pilots improving over time, puts it between -0.5% and +2.2%. The plain
+  average and the ranking cross-check, which do not, give +2.6%.
+- **CCC pilots finish more often**: 80% of CCC pilot-tasks reached 80% of the course,
+  against 71% on two-liner D. Per pilot the gap is +2.3 points (-0.2 to +4.8), so most of
+  the raw difference is the pilots.
 - **Switching to CCC and the CIVL ranking.** Converted with the speed-to-ranking
   relation within one class, the central estimate takes a pilot ranked 1,000 on D to
-  about 545 on CCC, but the interval runs from 160 to 1,855. Among CCC pilots speed
-  barely changes with ranking (0.4% per halving), so a small speed difference
-  becomes a large, uncertain number of places.
-- **Counting land-outs changes nothing for CCC.** 30% of pilot-tasks landed out and
+  about 750 on CCC, with an interval from 470 to 1,200. Among CCC pilots speed changes
+  little with ranking (1.0% per halving), so a small speed difference becomes a large,
+  uncertain number of places.
+- **Counting land-outs changes nothing for CCC.** 32% of pilot-tasks landed out and
   have no speed. Ranking every pilot in each task, timed pilots by speed and then
-  land-outs by how far they got, the same pilot places about 1.6 places in 100 higher
-  on CCC (-1.0 to +4.2), about +0.9% in speed terms. The same pilot finishes no more
-  often on CCC either: CCC's higher raw finish rate (79% against 72%) is the pilots.
-- **C looks faster than two-liner D per pilot (+2.7% on speed)**, and also places higher
-  with land-outs counted (+3.6 places in 100, +1.0 to +6.2). This is not because C is
-  timed only on its good days: the same pilot finishes no less often on C. On place
-  among timed pilots alone the C edge disappears (+0.0), so the speed figure rests on a
-  few large ratios. Unexplained; one guess is pilots being slower in their first season
-  on a new D, which the straight-line yearly trend does not catch.
+  land-outs by how far they got, the same pilot places about 2.1 places in 100 higher
+  on CCC (-0.6 to +4.8), about +0.9% in speed terms.
+- **C is faster than two-liner D per pilot (+4.1% on speed, +2.6% to +5.5%)**, and also
+  places higher among timed pilots (+7.6 places in 100) and with land-outs counted
+  (+9.2, +6.7 to +11.5). Before the course matching fix the C edge vanished on place
+  among timed pilots, which suggested a few large ratios; with the misread speeds gone
+  it holds on every measure. Unexplained; one guess is pilots being slower in their
+  first season on a new D, which the straight-line yearly trend does not catch.
 
 **Caveats.**
 
@@ -138,7 +158,10 @@ The same pilot put on each wing, on a task whose median pilot flies 30.0 km/h:
 - **The middle of the course only.** Leading, the start and the final glide are left
   out; a CCC edge out in front, alone, would not show here.
 - **Rebuilt courses.** Where the field split across routes or the route doubles back,
-  a pilot's progress can be misread. Tasks where this was evident were skipped.
+  a pilot's progress can be misread. Gross misreads are blocked or dropped (see Course
+  matching); a misread of a few kilometres is not caught.
+- **Cleaning without altitude.** A vehicle ride that never reaches 80 km/h is not
+  caught, and a landing is found by the pilot standing still, not by height.
 
 ## Incidents from tracks (2023 to 2026, Category 2)
 

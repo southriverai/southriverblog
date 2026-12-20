@@ -30,9 +30,10 @@ scripts read and write there by default, so they need no path arguments.
 | Collect registrations for a season | `poetry run python scripts/collect_airtribune.py --year 2025` |
 | Glider class lookup and registration stats | `poetry run python scripts/raw_stats.py` |
 | Download every task's raw track archive (kept unchanged in `igc/`) | `poetry run python scripts/fetch_igc.py --all` |
-| Measure on-course speed from the kept archives | `poetry run python scripts/track_speeds.py --all` |
+| Clean the kept tracks and measure on-course speed (one process per CPU) | `poetry run python scripts/track_speeds.py --all` |
 | Speed comparison report | `poetry run python scripts/speed_model.py` |
 | Point clouds | `poetry run python scripts/speed_plots.py` |
 | Parse the kept archives into tracks with altitude | `poetry run python scripts/build_tracks_alt.py` |
 | Hours flown and incident candidates per pilot-task | `poetry run python scripts/incidents.py` |
 | Incident rate report, with a chart per candidate | `poetry run python scripts/incident_model.py` |
+| Tests (course matching, track cleaning) | `poetry run python -m unittest discover tests` |
