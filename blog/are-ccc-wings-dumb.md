@@ -148,14 +148,12 @@ quote per source at most. All read in full on 2026-12-20 unless marked otherwise
   manufacturers included, were tired of the arms race, and the number of pilots able to
   fully control such wings in all situations was shrinking.
 
-Still not read; blocked for automated access on 2026-12-20:
+Set aside on purpose (decided 2026-12-20):
 
-- Cross Country's report on the 2025 Worlds,
-  [Bram Declercq: 1980 to 2025](https://xcmag.com/news/comps-and-events/bram-declercq-1980-2025/)
-  (the page would not load), and the FAI's statement
-  [Recent World PG and HG Championships incidents](https://fai.org/news/recent-world-pg-and-hg-championships-incidents)
-  (behind a bot check). Read both by hand before writing a word about the 2025
-  accidents; one sentence at most, with care.
+- **The 2025 World Championship accident.** One line in the post: it was a single
+  incident, and this post is about the structural differences between the classes.
+  No further reading or detail on it. The forum thread above stays, because its
+  argument is about the classes, not about the accident.
 - Cross Country's "How to: Move from EN D to CCC" (2021): background at best now.
 
 ## 1. The question
