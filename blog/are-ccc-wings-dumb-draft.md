@@ -308,8 +308,8 @@ cannot be lined up that cleanly.
 
 The results of these competitions are not open to automated reading, but the GPS tracks
 are: each task publishes a zip of everyone's IGC files. I downloaded them for the
-Category 2 events on Airtribune from 2023 to 2026. 102 events gave usable tasks: about
-40,900 pilot-tasks from 3,140 pilots. From the tracks I rebuilt each task's course and
+Category 2 events on Airtribune from 2023 to 2026. 103 events gave usable tasks: about
+40,900 pilot-tasks from 3,150 pilots. From the tracks I rebuilt each task's course and
 followed every pilot along it.
 
 What I measured is speed over the middle of the course, from 30% to 80% of the way to
@@ -318,7 +318,7 @@ Each pilot's speed is divided by the median pilot's speed on that task, so a fas
 and a slow day count the same.
 
 Then the step that matters. Hundreds of pilots in the data flew more than one class over
-these four seasons: 548 were timed on more than one, 176 on both a two-liner D and a CCC.
+these four seasons: 549 were timed on more than one, 177 on both a two-liner D and a CCC.
 Each of them is compared only with themselves.
 
 ::: figure both
@@ -327,9 +327,9 @@ and a CCC: their average speed on each, against each task's median pilot. Above 
 diagonal means faster on the CCC.
 :::
 
-98 of the 176 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the
+99 of the 177 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the
 diagonal. And most of the pilots above it moved up from D to CCC, after seasons in which
-they also got better; the 33 who moved the other way were no faster on the CCC.
+they also got better; the 34 who moved the other way were no faster on the CCC.
 
 Pilots get faster with experience, just under 1% a year in this data, and most pilots who flew both moved up from D to CCC rather
 than down. So that improvement is taken out too; otherwise the wing would get the credit
@@ -342,21 +342,21 @@ included, and repeated the comparison.
 
 ## The answer: about 1%
 
-Compared with themselves, pilots were 0.8% faster on a CCC wing than on a two-liner D.
-The 95% interval runs from -0.5% to +2.2%: the data cannot rule out that the wing adds
+Compared with themselves, pilots were 0.9% faster on a CCC wing than on a two-liner D.
+The 95% interval runs from -0.5% to +2.3%: the data cannot rule out that the wing adds
 nothing at all.
 
 In plain numbers: on a task where the median pilot of the field flies 29.5 km/h on
-course, a pilot of median skill does 27.7 km/h on a two-liner D and 27.9 km/h on a CCC.
-Over 100 km that is about a minute and a half in three and a half hours. A pilot in the
-top 10% goes from 31.5 to 31.8 km/h.
+course, a pilot of median skill does 27.6 km/h on a two-liner D and 27.9 km/h on a CCC.
+Over 100 km that is about two minutes in three and a half hours. A pilot in the
+top 10% goes from 31.4 to 31.7 km/h.
 
 | Way of measuring | CCC compared with two-liner D |
 | --- | --- |
 | Raw, no correction | +3.8% |
-| Same pilot, yearly improvement taken out | +0.8% (-0.5% to +2.2%) |
-| Same pilot, land-outs counted | +0.9% (-0.2% to +2.1%) |
-| Same pilot, simple average, no improvement trend (176 pilots) | +2.6% (+0.6% to +4.7%) |
+| Same pilot, yearly improvement taken out | +0.9% (-0.5% to +2.3%) |
+| Same pilot, land-outs counted | +1.0% (-0.2% to +2.2%) |
+| Same pilot, simple average, no improvement trend (177 pilots) | +2.7% (+0.7% to +4.8%) |
 | Pilots of the same ranking | +2.6% (+1.6% to +3.6%) |
 
 The last two come out higher, and I think I know why. The simple average credits the
@@ -376,7 +376,7 @@ days tried (for C, the two-liner Photon).
 :::
 
 Getting home tells the same story. The same pilot is a little more likely to finish on a
-CCC, +2.3 percentage points, but the interval runs from -0.2 to +4.8. Most of the
+CCC, +2.3 percentage points, but the interval runs from -0.2 to +4.9. Most of the
 higher finish rate of CCC pilots, 80% against 71%, is again the pilots.
 
 ## What this cannot tell an XC pilot
@@ -408,9 +408,9 @@ They have to. World and continental championships are flown on CCC wings, and pi
 who aim for them race on what they will fly there.
 
 Small gains matter at the top. Among the best pilots everyone is close: among CCC pilots
-in my data, a pilot ranked twice as high flies only 0.4% faster. So 1% is worth a lot of
-places. Converted roughly, a pilot ranked 1,000 on a D might reach about 545 on a CCC,
-but the uncertainty runs from 160 to 1,855: it could be a lot, or nothing. None of it
+in my data, a pilot ranked twice as high flies only 1.0% faster. So 1% is worth a lot of
+places. Converted roughly, a pilot ranked 1,000 on a D might reach about 740 on a CCC,
+but the uncertainty runs from 460 to 1,180: it could be a lot, or nothing. None of it
 matters to an XC pilot with no ranking to chase.
 
 And fashion. Pilots copy the people they want to beat, and the people they want to beat
@@ -480,9 +480,9 @@ and the ranking does not explain it away.
 
 This is the result I did not expect, and for many readers it may be the most useful one.
 
-The same pilot was 4.1% faster on a C than on a two-liner D (interval +2.6% to +5.5%).
+The same pilot was 4.1% faster on a C than on a two-liner D (interval +2.7% to +5.5%).
 Counting land-outs, the same pilot also placed higher on C: 9 places better in a field of
-100 (+6.7 to +11.5), and the gap holds among timed pilots only.
+100 (+6.8 to +11.6), and the gap holds among timed pilots only.
 
 That is the opposite of what the polars predict. A two-liner C should be about 4% slower
 than a two-liner D, a mostly three-line C about 6% slower. The data says 4% faster: about eight
@@ -695,6 +695,18 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   +5.5%), +0.8% a year, 32% land-outs, finish 80% against 71%, finish +2.3 points (-0.2 to
   +4.8). The EN-C section changed with it: the C edge now holds among timed pilots only
   (placing +7.6), so the old line saying it disappears was dropped.
+- **Numbers moved again, to the speeds rerun from the kept archives**
+  (`~/data/jaap-para/speeds`, written 2026-12-20 14:50, commit 1f092dc): 103 events,
+  40,924 pilot-tasks, 3,149 pilots, 549 on more than one class, 177 on both D and CCC
+  (99 faster on CCC; 143 moved up, 34 down); CCC +0.9% (-0.5% to +2.3%), land-outs
+  counted +1.0% (-0.2% to +2.2%), simple average +2.7% (+0.7% to +4.8%), same ranking
+  +2.6% unchanged; C +4.1% (+2.7% to +5.5%), placing +9.2 (+6.8 to +11.6), timed-only
+  +7.7; +0.7% a year; finish +2.3 points (-0.2 to +4.9); km/h 27.6 against 27.9, top
+  10% 31.4 against 31.7. Two minutes over 100 km is the 0.9% effect at 3.6 hours (1.7
+  for the top 10%). Section 6 now uses this report's ranking conversion: 1.0% per
+  halving among CCC pilots, and 1,000 on D to about 740 on CCC (1,181 to 463); the
+  earlier 0.4% and 545 (160 to 1,855) came from an older report. Raw +3.8%, finish 80%
+  against 71%, 32% land-outs and the scatter reading are unchanged.
 - **Incident figures are a snapshot of work in progress** in another session
   (`~/data/jaap-para/incidents`, read 2026-12-20 12:40): candidates graded likely or
   possible, tracker artefacts left out, adjusted by indirect standardisation over the CIVL
