@@ -28,7 +28,7 @@ have little to do with XC.
 - Possible upside to say in one line: I have no wing of my own to justify.
 - Keep it to two or three sentences; it sets the tone, it is not an apology.
 
-## What CCC wings are for (straight after the disclaimer)
+## What CCC wings are for (after section 1, which opens the post as the hook)
 
 - Link CIVL's own explainer here, as the first source in the post:
   [Explained: Paragliders permitted in FAI Category 1 Cross-Country events](https://xcmag.com/wp-content/uploads/2014/02/Annex-18c-PG-Competition-Class-explained-1.pdf),

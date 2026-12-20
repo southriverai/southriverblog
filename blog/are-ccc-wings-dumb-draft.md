@@ -1,8 +1,8 @@
 # Are CCC wings dumb?
 
 Draft, started 2026-12-20. Follows the outline in
-[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the whole post, in
-the outline's order. Notes for the author are at the end and are not part of the post.
+[are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the whole post. Edited
+end to end on 2026-12-20, with "The question" moved up to open the post. Notes for the author are at the end and are not part of the post.
 
 ---
 
@@ -10,6 +10,49 @@ the outline's order. Notes for the author are at the end and are not part of the
 this is not a post about how these wings feel. Where I say anything about handling or
 collapses, it comes from the certification rules and from what the pilots who fly them
 have written. What I can do is count, and I have no wing of my own to justify.*
+
+## The question
+
+You know the scene. A good day, a good climb, and you are working it carefully. A pilot
+on a long, thin wing joins underneath you, climbs through you, leaves at the top and is
+gone. By the next thermal they are a dot on the horizon. Later you look up the wing: a
+CCC. The conclusion writes itself. If you want to fly like that, you need one of those.
+
+This post asks whether that conclusion holds.
+
+Some terms first, for anyone who has never had a reason to care about competition rules.
+
+> **EN A to D** are the certification classes almost all of us fly. A wing is tested
+> for how it behaves after collapses, stalls and spins, and the class says how much it
+> asks of the pilot. D is the most demanding class that still passes those tests on its
+> own.
+>
+> **CCC**, the CIVL Competition Class, is the class the international competition body
+> created for its championships. More on what it is for in the next section.
+>
+> **A two-liner** has two main rows of lines on each side instead of three. Fewer lines
+> mean less drag and more performance at speed, and behaviour closer to a CCC wing. Most
+> current EN-D wings are two-liners, and two-liner EN-C wings now exist as well.
+
+What does a CCC wing ask of you in return for its performance? Mostly passive safety. An
+EN wing has to come back from its test collapses by itself. In the CCC tests the test
+pilot is allowed to step in and help the wing recover. So a CCC wing is not certified to
+sort itself out; it is certified to be sorted out by a good pilot. In practice that
+means collapses at speed that are more violent, cravats that are bigger, and a wing that
+wants active flying all the time, not only when the air gets rough.
+
+That can be a fair trade. Pilots accept more risk for more performance in every corner
+of this sport, and nobody flies a wing for its certification letter. But the trade only
+makes sense if the performance is real, and if it is real for you rather than for the
+pilot who happens to fly it.
+
+So the question of this post is narrow. Take the same pilot, on the same course, on the
+same day. Put them on a CCC wing instead of a two-liner EN-D. How much faster are they?
+
+Why two-liner D, when most readers fly B or C? Because that is what the data can
+compare. In the competitions I measured, a D wing almost always meant a two-liner, and
+hundreds of pilots flew both a two-liner D and a CCC. That makes it the cleanest
+comparison there is. The C numbers come later, and they are the most surprising part.
 
 ## What CCC wings are for
 
@@ -31,8 +74,8 @@ To get there, the class starts from the same EN certification as every other win
 adds limits: a top speed of 65 km/h, enforced through the speed system; a cap on aspect
 ratio, set at 7.90, the highest of any EN wing on the market at the end of 2013; risers
 that stop pilots going faster than certified; and flight tests at the top of each size's
-weight range, in a competition harness where relevant. In the collapse tests, the test pilot may step
-in after a short wait.
+weight range, in a competition harness where relevant. And, as above, a test pilot may
+step in during the collapse tests.
 
 Read that list again as an XC pilot. Every line is written for championships and for the
 world's best competition pilots. Even the safety goal is safety for trained competition
@@ -55,15 +98,15 @@ Chrigel Maurer, a competition and X-Alps pilot who also develops gliders, said o
 in October 2025 that flying a CCC wing means feeling stressed for about 40% of the
 airtime, and really stressed for about 10% of it. Two-liners are harder to handle than
 three-liners, with bigger cravats and more dynamic collapses that take a lot of
-practice. The same interview credits the CCC rules with cutting top speed and accidents
+practice: Flybubble's prediction, eleven years on. The same interview credits the CCC rules with cutting top speed and accidents
 together.
 
 The same autumn, after the fatal accident at the 2025 World Championship, experienced
 pilots argued about these wings at length on
 [Paragliding Forum](https://www.paraglidingforum.com/viewtopic.php?p=693074). I leave the
 accident itself aside: it was one incident, and this post is about the classes. The
-argument it started is about the classes, and it is the best single source I found,
-because both sides argue from experience. A long-time CCC pilot called the comp wings
+argument it started is the best single source I found, because both sides argue from
+experience. A long-time CCC pilot called the comp wings
 "exceptionally nice to fly" and pointed out that the Enzo 3 has spent about eight
 seasons at the top with very few accidents traceable to the glider. A Zeno 2 owner held
 that wings are not the cause of accidents; weather and task setting are. A critic argued
@@ -72,10 +115,10 @@ high-aspect wing is usually part of the story, and proposed a "CCC 2.0" capped a
 aspect ratio of around 7. And one pilot in the middle put it in a way that matches my
 numbers almost exactly: going from CCC to a high-end D gives "a significant decrease in
 risk with a small decrease in performance". That pilot prefers the D in stronger
-conditions, and noted that the Nevada record was flown on a Z-Alps and the North American triangle
-record on a Zeno 2.
+conditions, and noted that the Nevada record was flown on a Z-Alps and the North
+American triangle record on a Zeno 2.
 
-The manufacturer says much the same, in its own way. Ozone's
+The manufacturer sides with the middle. Ozone's
 [page for the Enzo 3](https://flyozone.com/paragliders/products/gliders/enzo-3), the most
 successful CCC wing there is, says it "requires a high level of piloting skills" and
 that if you are unsure, you should take the Zeno instead. The
@@ -102,52 +145,9 @@ from you."
 None of this is data, and the pilots disagree about the risk. The rest of this post
 tries to put a number on the other half of the trade: the speed.
 
-## The question
-
-You know the scene. A good day, a good climb, and you are working it carefully. A pilot
-on a long, thin wing joins underneath you, climbs through you, leaves at the top and is
-gone. By the next thermal they are a dot on the horizon. Later you look up the wing: a
-CCC. The conclusion writes itself. If you want to fly like that, you need one of those.
-
-This post asks whether that conclusion holds.
-
-Some terms first, for anyone who has never had a reason to care about competition rules.
-
-> **EN A to D** are the certification classes almost all of us fly. A wing is tested
-> for how it behaves after collapses, stalls and spins, and the class says how much it
-> asks of the pilot. D is the most demanding class that still passes those tests on its
-> own.
->
-> **CCC**, the CIVL Competition Class, is the class the international competition body
-> created for its championships, as above.
->
-> **A two-liner** has two main rows of lines on each side instead of three. Fewer lines
-> mean less drag and more performance at speed, and behaviour closer to a CCC wing. Almost
-> every current EN-D wing is a two-liner, and two-liner EN-C wings now exist as well.
-
-What does a CCC wing ask of you in return for its performance? Mostly passive safety. An
-EN wing has to come back from its test collapses by itself. In the CCC tests the test
-pilot is allowed to step in and help the wing recover. So a CCC wing is not certified to
-sort itself out; it is certified to be sorted out by a good pilot. In practice that
-means collapses at speed that are more violent, cravats that are bigger, and a wing that
-wants active flying all the time, not only when the air gets rough.
-
-That can be a fair trade. Pilots accept more risk for more performance in every corner
-of this sport, and nobody flies a wing for its certification letter. But the trade only
-makes sense if the performance is real, and if it is real for you rather than for the
-pilot who happens to fly it.
-
-So the question of this post is narrow. Take the same pilot, on the same course, on the
-same day. Put them on a CCC wing instead of a two-liner EN-D. How much faster are they?
-
-Why two-liner D, when most readers fly B or C? Because that is what the data can
-compare. In the competitions I measured, a D wing almost always meant a two-liner, and
-hundreds of pilots flew both a two-liner D and a CCC. That makes it the cleanest
-comparison there is. The C numbers come later, and they are the most surprising part.
-
 ## Why "the fast pilots fly CCC" proves nothing
 
-Start with who flies what. Competition pilots have a world ranking, the CIVL ranking,
+Start with who flies what. Competition pilots have a world ranking, kept by CIVL and
 built from their results: number 1 is the best competition pilot in the world, number
 3,000 is a long way down. In the Category 2 competitions I looked at, from 2023 to 2026,
 the median CCC pilot was ranked 354. The median pilot on a D was ranked 1,156, and on a
@@ -234,8 +234,8 @@ Competition pilots fly in groups. They share thermals, follow each other's lines
 glide together, and the middle of a task, the part I measured, is mostly that. Leading
 out front alone, which is what most XC flying is, was not measured. Neither were the
 final glide and long transitions on full bar. Those are exactly where a CCC wing is
-designed to win. Ozone's own page for its two-liner D, the Zeno 2, says its top speed is
-only needed in a competitive final glide.
+designed to win. Ozone's own Zeno 2 page says the wing's top speed is only needed in a
+competitive final glide.
 
 So the 1% is the gain for flying with others in the middle of a task. On a solo line in
 strong air the gap could be bigger. The way to find out is free flights: pilots on
@@ -262,7 +262,7 @@ matters to an XC pilot with no ranking to chase.
 And fashion. Pilots copy the people they want to beat, and the people they want to beat
 fly CCC. Ozone says Enzo pilots have won 80% of World Cup and world-level competitions
 since 2017. That says more about who flies an Enzo than about the Enzo: it is the same
-selection as in section 2, at the very top. This last point is my opinion, not a
+selection as with the rankings earlier, at the very top. This last point is my opinion, not a
 finding.
 
 ## The safety side I cannot measure
@@ -291,7 +291,7 @@ buy.
 
 What would answer it is the same track data, used differently. A reserve throw or a
 crash shows in a track, and the tracks also give the hours each class flew. With tens of
-cases at most, it could show a doubling of risk, not a 20% difference. That is the next
+cases at most, it could detect a doubling of risk, but not a 20% difference. That is the next
 post.
 
 ## What about EN-C?
@@ -317,33 +317,32 @@ than a modern C. That is not the same as saying a C is faster.
 
 For an XC pilot the answer is short. In the part of a task I could measure, a CCC wing
 makes the same pilot about 1% faster than a two-liner D, and the data cannot rule out
-that it adds nothing at all. A season of flying is worth about as much. The price is passive safety:
-by the design of the class's own tests, and by the account of the pilots who fly them.
+that it adds nothing at all. A season of flying is worth about as much. The price is
+passive safety: by the design of the class's own tests, and by the account of the
+pilots who fly them.
 As a way to get faster, buying one is mostly dumb.
 
-There is one door left open. Leading alone, long glides on bar and the final glide were
-not in the measurement, and those are exactly where a CCC wing is built to win. Ozone
-says the Zeno 2's top speed is only needed in a competitive final glide. A pilot who
-flies big solo lines in strong air, with the skill to handle the wing, may get more than
-1%. Nobody has shown it yet.
+One door stays open: leading alone and the final glide, which I could not measure. A
+pilot who flies big solo lines in strong air, with the skill to handle the wing, may get
+more than 1%. Nobody has shown it yet.
 
 People are free to choose their own risks, and this sport has always had pilots flying
 wings that bite. That is not my complaint. My complaint is with the competition rules.
 
-Championships are flown on CCC wings, and at the top of Category 2 nearly everyone is on
+Championships are flown on CCC wings, and at the top of Category 2 most pilots are on
 one too: 78% of entries from the top 300 in my data. Whatever the wing adds, it adds to
 everyone in those fields, so it cancels out. If everybody is 1% faster, nobody is. The
 extra risk does not cancel. Every pilot carries it in full. Lower down, in mixed fields,
-the gain is real for the individual against the pilots on D, which is exactly why
-everyone has to buy in to keep up. That is an arms race in the textbook sense: costly for
+whatever the wing adds is an edge over the pilots who do not have one, which is why
+everyone feels they have to buy in to keep up. That is an arms race in the textbook sense: costly for
 each pilot, pointless for the field.
 
 CIVL knows this. Its own 2014 explainer says the aspect ratio cap came about because
 experts, manufacturers included, were tired of the arms race, and fewer and fewer pilots
 could control such wings in every situation. Before 2015, championships were limited to
 EN-certified wings, and the race simply moved into EN-D, which by 2013 had wings with an
-aspect ratio close to 8. CCC was meant to take those out of the D class. But the
-Plenary's cap of 7 became 7.90 in the final rules, the highest aspect ratio on the
+aspect ratio close to 8. CCC was meant to take those out of the D class. But the cap of 7
+that CIVL's 2013 annual meeting voted for became 7.90 in the final rules, the highest aspect ratio on the
 market at the end of 2013. CCC did not roll the race back; it froze it at its peak. And
 the technology came back down anyway: two-liners are now the norm in D and are arriving
 in C.
@@ -441,3 +440,8 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   episode as #257 (13 October 2025); confirm which before publishing.
 - **The SIV instructor** is not named in the post (Dani Loritz in the report) and gets
   "their courses".
+- **Full edit, 2026-12-20:** "The question" now opens the post, ahead of "What CCC
+  wings are for" and the pilots section, so the hook comes first. The collapse-test
+  point is made once, in "The question"; the Ozone final-glide line once, in section 5;
+  "nearly everyone" became "most" (78%); the verdict no longer calls the mixed-field
+  gain "real", since the interval includes zero; "Plenary" is explained.
