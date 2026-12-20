@@ -143,7 +143,7 @@ automated collection.
 2. Ask CIVL for competition results data, since civlcomps.org is closed to automated
    access.
 3. Ask XContest and DHV for data access.
-4. Check the line counts marked "not checked" in `reference/glider_lines.csv`.
+4. Check the line counts marked "not checked" in `reference/glider_lines.csv` in the data folder.
 5. Add seasons before 2023 if part 2 needs more pilots who changed class.
 6. Part 3: detect reserve throws and crashes in the competition tracks, with hours per
    class as the exposure.

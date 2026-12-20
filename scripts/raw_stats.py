@@ -146,7 +146,7 @@ def main() -> int:
             w.writerow([v["manufacturer"], v["model"], "/".join(k), v["class"], v["entries"],
                         f"{v['agreement']:.2f}", v["trusted"], v["labels"]])
 
-    # Line count per model, hand-kept in reference/glider_lines.csv with a source per row.
+    # Line count per model, hand-kept in reference/glider_lines.csv in the data folder, with a source per row.
     lines = {}
     for lr in csv.DictReader(lines_file().open(encoding="utf-8")):
         lines[tuple(lr["model_key"].split("/", 1))] = lr["lines"]

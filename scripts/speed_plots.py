@@ -4,7 +4,7 @@ Usage: poetry run python scripts/speed_plots.py [track_speeds.csv]
 
 With no argument it reads track_speeds.csv in ~/data/jaap-para/speeds/ (see paths.py).
 
-Writes two PNGs to figures/:
+Writes two PNGs to ~/data/jaap-para/figures/ (see paths.py):
 
 - speed_cloud_by_rank.png: every timed pilot-task on two-liner D, CCC and C. Across is
   the pilot's CIVL ranking, up is their speed on that task relative to the task median.
@@ -30,10 +30,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paths import speeds_dir  # noqa: E402
+from paths import figures_dir, speeds_dir  # noqa: E402
 from speed_model import BASE, load  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
 # Validated categorical slots 1 to 3 (blue, orange, aqua) and text inks.
 SERIES = {"D two-liner": "#257de0", "CCC": "#f47230", "C": "#00b894"}
 TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -132,11 +131,11 @@ def main() -> int:
         print(__doc__)
         return 2
     rows = load(Path(sys.argv[1]) if len(sys.argv) == 2 else speeds_dir() / "track_speeds.csv")
-    out = ROOT / "figures"
-    out.mkdir(exist_ok=True)
+    out = figures_dir()
+    out.mkdir(parents=True, exist_ok=True)
     cloud(rows, out / "speed_cloud_by_rank.png")
     summary = both(rows, out / "pilots_on_both.png")
-    print(f"Wrote figures/speed_cloud_by_rank.png and figures/pilots_on_both.png "
+    print(f"Wrote speed_cloud_by_rank.png and pilots_on_both.png to {out} "
           f"({summary['faster_on_ccc']} of {summary['pilots']} pilots faster on CCC)")
     return 0
 

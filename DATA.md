@@ -4,8 +4,8 @@
 
 Everything the scripts download or generate lives outside the repo, in
 `~/data/jaap-para/` (or wherever `JAAP_PARA_DATA` points; see `scripts/paths.py`).
-That folder's `README.md` describes its layout. The repo keeps the code, the hand-kept
-line counts, the figures and these write-ups. Run the scripts with no path arguments
+That folder's `README.md` describes its layout. The repo keeps only the code and these
+write-ups. Run the scripts with no path arguments
 and they read and write the folders below.
 
 | File | What it is | How it was made |
@@ -16,14 +16,9 @@ and they read and write the folders below.
 | `speeds/track_speeds.csv` | One row per pilot per task, from the tracks: CIVL ID, pilot name (as registered), glider class and model, rebuilt course length, `outcome` (`timed`, or `landed_out` before 80% of the course), how far the pilot got (`reached_frac`, `reached_km`), and for timed pilots the on-course speed and speed relative to the task median | `poetry run python scripts/track_speeds.py --all` |
 | `speeds/track_speeds.log.tsv` | What happened to each task archive: analysed, or why it was skipped | Same command |
 | `speeds/track_speeds_report.md` | Speed by class: raw, per pilot, skill-adjusted km/h, land-outs counted, ranking places from switching, by CIVL ranking, within pilot, and the code that computes it | `poetry run python scripts/speed_model.py` |
+| `reference/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not. Not in git, so Time Machine is its only history; versions up to 2026-12-20 are in the repo's git history | By hand |
+| `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC | `poetry run python scripts/speed_plots.py` |
 | `airtribune/`, `tracks/` | Cached event pages (46 MB) and parsed task tracks (443 MB); both can be downloaded again, and the scripts reuse them unless `--refresh` is passed | The two collectors |
-
-In the repo:
-
-| File | What it is |
-| --- | --- |
-| `reference/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not. Kept in git because it is written by hand |
-| `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC. `poetry run python scripts/speed_plots.py` |
 
 ### Caveats
 

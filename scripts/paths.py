@@ -2,15 +2,11 @@
 
 Everything the scripts download or generate goes under data_root(), by default
 ~/data/jaap-para (set JAAP_PARA_DATA to use another folder). Its README.md describes
-the layout. The repo keeps the code, the hand-kept reference/glider_lines.csv, the
-figures and the write-ups.
+the layout. The repo keeps only the code and the write-ups.
 """
 
 import os
 from pathlib import Path
-
-REPO = Path(__file__).resolve().parent.parent
-
 
 def data_root() -> Path:
     """JAAP_PARA_DATA if set, else ~/data/jaap-para."""
@@ -38,5 +34,10 @@ def speeds_dir() -> Path:
 
 
 def lines_file() -> Path:
-    """Two-liner or three-liner per EN-D model, kept by hand, so it stays in git."""
-    return REPO / "reference" / "glider_lines.csv"
+    """Two-liner or three-liner per EN-D model, kept by hand with a source per row."""
+    return data_root() / "reference" / "glider_lines.csv"
+
+
+def figures_dir() -> Path:
+    """Charts drawn by speed_plots.py."""
+    return data_root() / "figures"
