@@ -450,9 +450,10 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
 - **"Championships are flown on CCC wings"** is deliberately not "CCC only": the 2014
   rules also admitted some classic EN-D wings. Check FAI Sporting Code Section 7B before
   making it stronger.
-- **The collapsing-wing video** is left out. If it is found, it fits as history after
-  "this sport has always had pilots flying wings that bite", framed as where the race
-  goes without limits, not as evidence about today's wings.
+- **The collapsing-wing video: left out (decided 2026-12-20).** The clip Jaap remembered is
+  "The Deathblade" (YouTube Short by @evanburrows), which is footage from that
+  creator's Paragliding Sim game, not a real wing. A wider search found no real footage
+  of a wing near aspect ratio 11; real wings top out around 8.
 - **"Two-liners are arriving in C"** rests on the 2024 survey and Ozone's range (Photon,
   Delta, Alpina listed as EN-C two-liners). XContest counted 732 pilots mostly on C
   two-liners in 2023, 12.6% of C pilots.
@@ -516,7 +517,7 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
 - **Anissimov quotes** are paraphrased; his post is informal and the wording does not
   quote well. The "extra lines" point is labelled as his suspicion.
 - **The Ozone R11** (2011) was the two-liner Anissimov says was banned within three
-  months. It may be the "Aspect 11" wing in the video Jaap remembers.
+  months. It was checked as a lead for the video and is not it.
 - **Verdict, sport as a whole (Jaap's point, 2026-12-20):** the paragraph before the
   closing lines. The verdict's history paragraph now points back to the history section
   instead of retelling it.

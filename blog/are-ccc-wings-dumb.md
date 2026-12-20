@@ -306,8 +306,10 @@ Point by point, as a hostile reader would:
   collapsing breaks that rule. It also cuts the wrong way: if the wings of the past were
   death traps, today's CCC is the regulated, calmer result, and Chrigel Maurer says the
   rules cut accidents. **Fix:** use the video only as history, "this is where the arms
-  race goes without limits", and say so. **Not found yet:** no video matching "aspect
-  ratio 11" or the Ozone R11 turned up in two searches. Title or channel needed.
+  race goes without limits", and say so. **Decided 2026-12-20: left out.** The clip Jaap remembered is
+  "The Deathblade" (YouTube Short by @evanburrows), which is footage from that
+  creator's Paragliding Sim game, not a real wing. A wider search found no real footage
+  of a wing near aspect ratio 11; real wings top out around 8.
 - **"Recommend" needs a subject.** Nobody in the sources recommends CCC to young pilots.
   Ozone does the opposite. What pushes pilots is the structure: championships require
   CCC, and the ranking rewards small gains. **Fix:** blame the rules and incentives, not
