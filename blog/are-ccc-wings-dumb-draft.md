@@ -203,6 +203,69 @@ tries to put a number on the other half of the trade: the speed.
 Every comment collected for this post, with who said it and a link to each source, is on
 a separate page: [Pilot comments](https://claude.ai/artifact/UDscsKqGQzNtgTzmcdvesF).
 
+## What the specs say
+
+Before the data, the theory. How much faster should a CCC wing be?
+
+The makers do not say. Ozone, whose wings fill most of the competition fields in this
+data, publishes cells, areas and aspect ratios for each wing, but no speeds and no glide
+figures. The geometry points the way you would expect:
+
+| | Photon | Zeno 2 | Enzo 3 |
+| --- | --- | --- | --- |
+| Class | EN-C, two-liner | EN-D, two-liner | CCC |
+| Cells | 71 | 78 | 101 |
+| Flat aspect ratio | 6.5 | 6.9 | 7.55 |
+| Projected aspect ratio | 4.7 | 5.1 | 5.5 |
+
+Their words are more surprising. Ozone's [page for the Zeno 2](https://flyozone.com/paragliders/products/gliders/zeno-2)
+says it "matches the Enzo 3 in top speed and glide", and the
+[Photon's page](https://flyozone.com/paragliders/products/gliders/photon) puts its top
+speed only slightly below the Zeno 2's.
+
+Measured figures beat claimed ones. Jörg Korner measured the sink polars of 73 glider
+types from about 86,000 XContest flight logs in the Swiss Valais
+([paper](https://doi.org/10.31223/X5G23K), [summary](https://joerxc.org/ausentwickelt/)).
+These are his figures at the airspeed each wing is most often flown in glides, corrected
+to 2,000 m:
+
+| Wing | Most flown airspeed | Sink there | Glide there |
+| --- | --- | --- | --- |
+| Delta 4 (EN-C, three lines, two at the tips) | 37.8 km/h | 1.11 m/s | 9.5 |
+| Photon (EN-C, two-liner) | 38.9 km/h | 1.09 m/s | 9.9 |
+| Zeno 2 (EN-D, two-liner) | 41.1 km/h | 1.07 m/s | 10.7 |
+| Enzo 3 (CCC), flights to 2023 | 40.7 km/h | 1.03 m/s | 11.0 |
+| Enzo 3 (CCC), flights from 2024 | 40.7 km/h | 0.98 m/s | 11.5 |
+
+The Enzo 3's step in 2024 is not the wing. It is the faired competition harness, which
+the paper finds was worth more than any new wing of recent years. The flight logs do not
+say which harness a pilot flew, and the Zeno 2's figures probably include some faired
+harnesses too, which flatters that wing a little.
+
+Turning a polar into cross-country speed is old glider-pilot arithmetic: climb in a
+thermal, glide to the next, and the average speed follows from the climb rate and the
+sink on the glide. I fitted each wing's polar through its measured point, with the
+paper's split of the sink into wing drag and pilot drag, and put every wing on the same
+day: 3 m/s thermals, circling sink 1.3 times the wing's minimum sink, and everyone
+gliding at 45 km/h, as a gaggle does.
+
+| Wing | Average speed | Compared with the Zeno 2 |
+| --- | --- | --- |
+| Delta 4 (EN-C, mostly three-liner) | 25.0 km/h | -6.4% |
+| Photon (EN-C, two-liner) | 25.7 km/h | -3.6% |
+| Zeno 2 (EN-D, two-liner) | 26.7 km/h | |
+| Enzo 3 (CCC), flights to 2023 | 27.3 km/h | +2.4% |
+| Enzo 3 (CCC), flights from 2024 | 28.2 km/h | +5.8% |
+
+Change the day and the numbers move, but not the order. With thermals from 2.5 to 4 m/s
+and glides from 40 to 50 km/h, the Enzo 3 beats the Zeno 2 by 1.4% to 3.6% on the same
+kind of harness, and the Photon trails the Zeno 2 by 1.6% to 6.1%. Weak days spread the
+wings apart; strong days bring them together.
+
+So the theory says a CCC wing should be about 2% to 3% faster than a two-liner D, a
+two-liner C about 4% slower and a mostly three-line C about 6% slower. Hold on to those
+numbers: the data agrees with one of them and not with another.
+
 ## Why "the fast pilots fly CCC" proves nothing
 
 Start with who flies what. Competition pilots have a world ranking, kept by CIVL and
@@ -212,9 +275,20 @@ the median CCC pilot was ranked 354. The median pilot on a D was ranked 1,156, a
 C, 1,708. Of the entries from the world's top 300, 78% were on CCC.
 
 So the pilots on CCC wings are, first of all, better pilots. Put the classes side by side
-without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 2.6%
-faster than D pilots, and 79% of them made it to the end of the measured stretch,
-against 72% on D.
+without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 3.8%
+faster than two-liner D pilots, and 80% of them made it to the end of the measured
+stretch, against 71% on two-liner D.
+
+::: figure scatter
+**Figure 1. Speed against world ranking.** Every timed pilot-task on C, two-liner D and
+CCC, one dot each. Up is the pilot's speed on that task against the task's median pilot;
+right is a better world ranking. The lines are each class's median within ranking bands.
+:::
+
+The orange CCC cloud sits to the right, among the best-ranked pilots, which is most of
+why its dots sit high. Follow the lines and the gap shrinks. Among pilots of the same
+ranking, CCC pilots fly about 2% to 5% faster in the middle of the field, and no faster
+at the top, where the few top-ranked pilots on a C are the fastest of all.
 
 It is tempting to read that as the wing. It is mostly the pilots. Better pilots buy CCC
 wings; the wings do not make them better pilots. The fastest cyclists ride the most
@@ -234,8 +308,8 @@ cannot be lined up that cleanly.
 
 The results of these competitions are not open to automated reading, but the GPS tracks
 are: each task publishes a zip of everyone's IGC files. I downloaded them for the
-Category 2 events on Airtribune from 2023 to 2026. 99 events gave usable tasks: about
-37,600 pilot-tasks from 3,108 pilots. From the tracks I rebuilt each task's course and
+Category 2 events on Airtribune from 2023 to 2026. 102 events gave usable tasks: about
+40,900 pilot-tasks from 3,140 pilots. From the tracks I rebuilt each task's course and
 followed every pilot along it.
 
 What I measured is speed over the middle of the course, from 30% to 80% of the way to
@@ -244,44 +318,66 @@ Each pilot's speed is divided by the median pilot's speed on that task, so a fas
 and a slow day count the same.
 
 Then the step that matters. Hundreds of pilots in the data flew more than one class over
-these four seasons: 546 were timed on more than one, 180 on both a two-liner D and a CCC.
-Each of them is compared only with themselves. Pilots also get faster with experience,
-about 1% a year in this data, and most pilots who flew both moved up from D to CCC rather
+these four seasons: 548 were timed on more than one, 176 on both a two-liner D and a CCC.
+Each of them is compared only with themselves.
+
+::: figure both
+**Figure 2. The same pilots on both wings.** One dot per pilot timed on both a two-liner D
+and a CCC: their average speed on each, against each task's median pilot. Above the
+diagonal means faster on the CCC.
+:::
+
+98 of the 176 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the
+diagonal. And most of the pilots above it moved up from D to CCC, after seasons in which
+they also got better; the 33 who moved the other way were no faster on the CCC.
+
+Pilots get faster with experience, just under 1% a year in this data, and most pilots who flew both moved up from D to CCC rather
 than down. So that improvement is taken out too; otherwise the wing would get the credit
 for the pilot's progress.
 
-Last, the pilots who did not make it. 30% of pilot-tasks ended in a land-out before the
+Last, the pilots who did not make it. 32% of pilot-tasks ended in a land-out before the
 end of the measured stretch, and a land-out has no speed. Leaving them out would compare
 each class on its good days only. So I also placed every pilot in every task, land-outs
 included, and repeated the comparison.
 
 ## The answer: about 1%
 
-Compared with themselves, pilots were 0.9% faster on a CCC wing than on a two-liner D.
-The 95% interval runs from -0.9% to +2.9%: the data cannot rule out that the wing adds
+Compared with themselves, pilots were 0.8% faster on a CCC wing than on a two-liner D.
+The 95% interval runs from -0.5% to +2.2%: the data cannot rule out that the wing adds
 nothing at all.
 
-In plain numbers: on a day when the median pilot flies 30 km/h on course, a median
-pilot does 28.8 km/h on a two-liner D and 29.0 km/h on a CCC. Over 100 km that is about
-a minute and a half in three and a half hours. A pilot in the top 10% goes from 33.7 to
-34.0 km/h.
+In plain numbers: on a task where the median pilot of the field flies 29.5 km/h on
+course, a pilot of median skill does 27.7 km/h on a two-liner D and 27.9 km/h on a CCC.
+Over 100 km that is about a minute and a half in three and a half hours. A pilot in the
+top 10% goes from 31.5 to 31.8 km/h.
 
 | Way of measuring | CCC compared with two-liner D |
 | --- | --- |
-| Raw, no correction | +2.6% |
-| Same pilot, yearly improvement taken out | +0.9% (-0.9% to +2.9%) |
-| Same pilot, land-outs counted | +0.9% (-0.6% to +2.4%) |
-| Same pilot, simple average, no improvement trend (180 pilots) | +2.3% (-1.1% to +6.2%) |
-| Pilots of the same ranking | +2.6% (+1.2% to +3.9%) |
+| Raw, no correction | +3.8% |
+| Same pilot, yearly improvement taken out | +0.8% (-0.5% to +2.2%) |
+| Same pilot, land-outs counted | +0.9% (-0.2% to +2.1%) |
+| Same pilot, simple average, no improvement trend (176 pilots) | +2.6% (+0.6% to +4.7%) |
+| Pilots of the same ranking | +2.6% (+1.6% to +3.6%) |
 
 The last two come out higher, and I think I know why. The simple average credits the
 wing with the progress pilots made in the seasons before they moved up, and the ranking
 comparison leans on a ranking that is partly earned with the wing. Even so, every method
 lands between 0% and 3%. None finds a large gap.
 
-Getting home tells the same story. The same pilot is no more likely to finish on a CCC:
-+0.8 percentage points, with an interval from -1.7 to +3.3. The higher finish rate of CCC
-pilots is, again, the pilots.
+All of them sit at or below what the polars predicted, 1.4% to 3.6%, and the same-pilot
+figure sits at the bottom of that range. Theory and data roughly agree: the wing is a
+little faster, by a couple of percent at most.
+
+::: figure speed
+**Figure 3. Speed by wing class, against a two-liner D.** Open circles: the raw gap
+between the pilots of each class. Filled dots with lines: the same pilot on each wing,
+with a 95% interval. Diamonds with lines: what the polars predict, over the range of
+days tried (for C, the two-liner Photon).
+:::
+
+Getting home tells the same story. The same pilot is a little more likely to finish on a
+CCC, +2.3 percentage points, but the interval runs from -0.2 to +4.8. Most of the
+higher finish rate of CCC pilots, 80% against 71%, is again the pilots.
 
 ## What this cannot tell an XC pilot
 
@@ -323,7 +419,7 @@ since 2017. That says more about who flies an Enzo than about the Enzo: it is th
 selection as with the rankings earlier, at the very top. This last point is my opinion, not a
 finding.
 
-## The safety side I cannot measure
+## The safety side
 
 The obvious next question is how much more dangerous a CCC wing is. I cannot answer it,
 and as far as I can find, nobody can yet.
@@ -352,29 +448,49 @@ closer to a CCC wing than their letters suggest. Part of the question "are CCC w
 dumb?" is really "are two-liners dumb?", and that reaches the wings XC pilots actually
 buy.
 
-What would answer it is the same track data, used differently. A reserve throw or a
-crash shows in a track, and the tracks also give the hours each class flew. With tens of
-cases at most, it could detect a doubling of risk, but not a 20% difference. That is the next
-post.
+The tracks can say something, though. A reserve throw and an unrecovered collapse end a
+flight the same way: the pilot stops flying forward and comes straight down. Searching
+the competition tracks for that, and counting the hours each class flew, gives a rate
+per hour. These are candidates found by a computer, not confirmed incidents. I am still
+checking each one by eye, and the counts may change.
+
+::: figure incidents
+**Figure 4. Incident candidates per 1,000 hours flown.** Open circles: the raw rate.
+Filled dots with lines: adjusted for world ranking, with a 95% interval. Each class is
+compared with what pilots of its ranking show across all classes.
+:::
+
+CCC wings showed 19 candidates in about 39,000 hours, two-liner D wings 4 in about
+23,000. Per hour that is nearly three times the rate, and about twice with the pilots'
+ranking taken into account. But the intervals overlap. With this few cases
+the data leans towards more incidents on CCC wings; it cannot rule out no difference,
+and it could never see a 20% one. The highest rate is on B wings, flown by the least
+experienced pilots in these fields, and the ranking does not explain it away.
 
 ## What about EN-C?
 
 This is the result I did not expect, and for many readers it may be the most useful one.
 
-The same pilot looked 2.7% faster on a C than on a two-liner D (interval +0.7% to
-+4.7%). Counting land-outs, the same pilot also placed higher on C: 3.6 places better in
-a field of 100 (+1.0 to +6.2). There is no sign of a D advantage at all.
+The same pilot was 4.1% faster on a C than on a two-liner D (interval +2.6% to +5.5%).
+Counting land-outs, the same pilot also placed higher on C: 9 places better in a field of
+100 (+6.7 to +11.5), and the gap holds among timed pilots only.
 
-I do not fully trust it, and I cannot explain it. Placing among timed pilots only, the C
-edge disappears, which suggests the speed figure rests on a few large differences. One
-guess is that pilots are slow in their first season on a new D. Another is that the
-seasons a pilot flies D are the seasons they enter harder events.
+That is the opposite of what the polars predict. A two-liner C should be about 4% slower
+than a two-liner D, a mostly three-line C about 6% slower. The data says 4% faster: about eight
+points between theory and measurement, where for CCC the two agreed.
+
+So I do not trust it. The wing cannot be the reason; something about when pilots fly each
+class must be. One guess is that pilots are slow in their first seasons on a new D, a dip
+the yearly trend in the model does not catch. Another is that the seasons a pilot flies D
+are the seasons they enter harder events. Whatever it is may touch the CCC figure too, in
+either direction. Comparing pilots of the same ranking instead puts C level with D
+(+0.6%, -0.4% to +1.6%): closer to the theory, still above it.
 
 Competition pilots seem to be voting the same way, though. D fell from 27% of entries in
 2023 to 14% in 2026, while C rose from 33% to 52%.
 
-So, carefully: there is no evidence in this data that a D or a CCC wing makes you faster
-than a modern C. That is not the same as saying a C is faster.
+So, carefully: the theory says a D should be a few percent faster than a modern C, and
+the data cannot find it. That is not the same as saying a C is faster.
 
 ## Verdict
 
@@ -555,3 +671,28 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   claude/pilot-quotes-competition-wings-d264fd. The link points to claude.ai, so it only
   works for people the page is shared with; swap it for a public address before the post
   goes out.
+
+- **Charts and the specs section, 2026-12-20.** Four figures added to the middle of the
+  post: speed against ranking (section 2), the same pilots on two-liner D and CCC
+  (section 3), speed by class with the theory (section 4) and incident candidates per hour
+  (section 7). The page draws them from data that `scripts/blog_charts.py` writes into it;
+  `scripts/blog_page.py` copies this draft's prose into the page. Run both after any
+  change (page first, then charts).
+- **Numbers moved to the rebuilt track data** (`~/data/jaap-para/speeds`, written
+  2026-12-20 11:27, after the course-matching fix): 102 events, 40,904 pilot-tasks, 3,140
+  pilots, 548 pilots timed on more than one class, 176 on both D and CCC; CCC +0.8%
+  (-0.5% to +2.2%), raw +3.8% (median ratio 1.025 against 0.987), C +4.1% (+2.6% to
+  +5.5%), +0.8% a year, 32% land-outs, finish 80% against 71%, finish +2.3 points (-0.2 to
+  +4.8). The EN-C section changed with it: the C edge now holds among timed pilots only
+  (placing +7.6), so the old line saying it disappears was dropped.
+- **Incident figures are a snapshot of work in progress** in another session
+  (`~/data/jaap-para/incidents`, read 2026-12-20 12:40): candidates graded likely or
+  possible, tracker artefacts left out, adjusted by indirect standardisation over the CIVL
+  ranking bands. The counts changed three times during the afternoon (7, 17, then 19 on
+  CCC). Rerun `blog_charts.py` and check the section 7 sentence before publishing.
+- **Specs sources.** Ozone product pages for the Photon, Zeno 2, Enzo 3 and Delta 4
+  (read 2026-12-20). Polar points from J. Korner's EarthArXiv preprint
+  (doi 10.31223/X5G23K, version 4, not peer reviewed) as shown on joerxc.org/ausentwickelt.
+  The PDF itself was not downloaded; the full polars there could replace the one-point fit.
+  The fit's split (38% pilot drag at the most flown speed) is from the summary page's "just
+  under 40%" for D gliders; it reproduces the paper's Enzo 3 glide of 11.4 at 40 km/h.
