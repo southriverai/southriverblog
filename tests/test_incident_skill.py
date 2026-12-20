@@ -61,5 +61,35 @@ class Standardise(unittest.TestCase):
         self.assertAlmostEqual(ratio, 2.0, places=6)
 
 
+def row(candidate: str = "", left_out: str = "", cls: str = "CCC", lines: str = "",
+        hours: str = "2.0", civl: str = "1") -> dict:
+    """One invented flights.csv row, as incidents.py writes it."""
+    return {"event_slug": "test-open", "task_date": "2025-01-01", "civl_id": civl,
+            "civl_ranking_at_fetch": "500", "glider_class": cls, "glider_lines": lines,
+            "left_out": left_out, "airborne_h": "" if left_out else hours,
+            "candidate": candidate}
+
+
+class FlightsRows(unittest.TestCase):
+    def test_grades_count_per_tier_and_empty_is_no_candidate(self):
+        rows = [row(), row(), row("likely"), row("possible")]
+        flights, skipped = isk.pilot_tasks(rows, {})
+        self.assertEqual(len(flights), 4)
+        tiers = dict(isk.TIERS)
+        self.assertEqual(sum(f["k"] for f in isk.with_events(flights, tiers["likely"])), 1)
+        self.assertEqual(
+            sum(f["k"] for f in isk.with_events(flights, tiers["likely or possible"])), 2)
+
+    def test_rows_left_out_by_incidents_are_dropped_and_counted(self):
+        rows = [row(), row(left_out="never airborne"), row(cls="D", lines="2")]
+        flights, skipped = isk.pilot_tasks(rows, {})
+        self.assertEqual([f["class"] for f in flights], ["CCC", "D two-liner"])
+        self.assertEqual(sum(skipped.values()), 1)
+
+    def test_a_kept_row_without_hours_raises(self):
+        with self.assertRaises(ValueError):
+            isk.pilot_tasks([row(hours="")], {})
+
+
 if __name__ == "__main__":
     unittest.main()

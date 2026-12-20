@@ -36,4 +36,5 @@ scripts read and write there by default, so they need no path arguments.
 | Parse the kept archives into tracks with altitude | `poetry run python scripts/build_tracks_alt.py` |
 | Hours flown and incident candidates per pilot-task | `poetry run python scripts/incidents.py` |
 | Incident rate report, with a chart per candidate | `poetry run python scripts/incident_model.py` |
+| Incident rates adjusted for skill | `poetry run python scripts/incident_skill.py` |
 | Tests (course matching, track cleaning) | `poetry run python -m unittest discover tests` |

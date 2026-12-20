@@ -1,7 +1,11 @@
 """Skill-adjusted incident rates by glider class, by indirect standardisation.
 
-Reads incidents/flights.csv (one row per pilot-task: class, hours airborne, whether the
-flight is an incident candidate; written by incidents.py) and speeds/track_speeds.csv.
+Reads incidents/flights.csv (one row per pilot-task: class, hours airborne, and the
+candidate grade, likely or possible or empty; written by incidents.py) and
+speeds/track_speeds.csv. Rows incidents.py left out (no altitude, never airborne, under
+10 minutes and so on) are not used; artefacts carry no grade and are not counted. As in
+incident_model.py, every table is given twice: likely incidents alone, then likely and
+possible together.
 
 Too few incidents for a regression or for comparing each pilot with themselves, and some
 classes have none, so the rates are standardised instead:
@@ -41,6 +45,8 @@ CLASSES = ["B", "C", "D two-liner", "D three-liner", "CCC"]
 BASE = "D two-liner"
 RANK_BANDS = [(1, 300, "1 to 300"), (301, 1000, "301 to 1,000"),
               (1001, 3000, "1,001 to 3,000"), (3001, 10**9, "over 3,000 or unranked")]
+# The two counts reported, as in incident_model.py.
+TIERS = (("likely", {"likely"}), ("likely or possible", {"likely", "possible"}))
 EXPERIENCE_BANDS = [(1, 5, "1 to 5 tasks"), (6, 15, "6 to 15"), (16, 40, "16 to 40"),
                     (41, 10**9, "over 40")]
 
@@ -161,6 +167,39 @@ def table(res: dict[str, dict]) -> list[str]:
     return lines
 
 
+def pilot_tasks(rows: list[dict], quartile: dict[str, str]) -> tuple[list[dict], dict]:
+    """flights.csv rows -> pilot-tasks with class, hours, grade and strata, and the count
+    of rows left out by reason. Rows incidents.py left out are dropped and counted."""
+    tasks_per_pilot = defaultdict(int)
+    for r in rows:
+        if r["civl_id"] and not r["left_out"]:
+            tasks_per_pilot[r["civl_id"]] += 1
+    flights, skipped = [], defaultdict(int)
+    for r in rows:
+        if r["left_out"]:
+            skipped[f"left out by incidents.py ({r['left_out']})"] += 1
+            continue
+        cls = group(r)
+        if cls not in CLASSES:
+            skipped[f"of class {cls}"] += 1
+            continue
+        if not r["airborne_h"]:
+            raise ValueError(f"no hours airborne for {r['event_slug']} {r['task_date']} "
+                             f"{r['civl_id']}, which incidents.py did not leave out")
+        flights.append({
+            "class": cls, "h": float(r["airborne_h"]), "grade": r["candidate"],
+            "band": rank_band(r["civl_ranking_at_fetch"]),
+            "speed": quartile.get(r["civl_id"], "never timed"),
+            "exp": experience_band(tasks_per_pilot[r["civl_id"]]) if r["civl_id"] else "no CIVL ID",
+        })
+    return flights, skipped
+
+
+def with_events(flights: list[dict], grades: set[str]) -> list[dict]:
+    """The pilot-tasks with k = 1 where the candidate grade is one of grades."""
+    return [{**f, "k": int(f["grade"] in grades)} for f in flights]
+
+
 def main() -> int:
     flights_path = data_root() / "incidents" / "flights.csv"
     rows = list(csv.DictReader(flights_path.open(encoding="utf-8")))
@@ -168,35 +207,19 @@ def main() -> int:
     skill = fit_pilot_effects(speed_rows)["skill"]
     quartile = speed_quartiles(skill)
 
-    tasks_per_pilot = defaultdict(int)
-    for r in rows:
-        if r["civl_id"]:
-            tasks_per_pilot[r["civl_id"]] += 1
-    flights, skipped = [], defaultdict(int)
-    for r in rows:
-        cls = group(r)
-        if cls not in CLASSES:
-            skipped[f"class {cls}"] += 1
-            continue
-        if not r["airborne_h"]:
-            skipped["no hours airborne"] += 1
-            continue
-        flights.append({
-            "class": cls, "h": float(r["airborne_h"]), "k": int(r["candidate"] != "0"),
-            "band": rank_band(r["civl_ranking_at_fetch"]),
-            "speed": quartile.get(r["civl_id"], "never timed"),
-            "exp": experience_band(tasks_per_pilot[r["civl_id"]]) if r["civl_id"] else "no CIVL ID",
-        })
-
-    hours, cands = sum(f["h"] for f in flights), sum(f["k"] for f in flights)
+    flights, skipped = pilot_tasks(rows, quartile)
+    hours = sum(f["h"] for f in flights)
+    counts = {t: sum(f["grade"] in g for f in flights) for t, g in TIERS}
     out = ["# Skill-adjusted incident rates by glider class", "",
            f"- From `incidents/flights.csv` as read at this run: {len(rows):,} pilot-tasks; "
-           f"{len(flights):,} used, {hours:,.0f} hours airborne, {cands} incident candidates "
-           f"({cands / hours * 1000:.2f} per 1,000 hours).",
-           "- Left out: " + (", ".join(f"{n:,} with {why}" for why, n in sorted(skipped.items()))
+           f"{len(flights):,} used, {hours:,.0f} hours airborne. Candidates: "
+           + "; ".join(f"{t} {k} ({k / hours * 1000:.2f} per 1,000 hours)"
+                       for t, k in counts.items()) + ".",
+           "- Left out: " + (", ".join(f"{n:,} {why}" for why, n in sorted(skipped.items()))
                              or "none") + ".",
-           "- Candidates are flights ending in a long, fast descent to the ground, not "
-           "confirmed incidents (see incident_report.md).",
+           "- Candidates are flights ending in a long, fast descent to the ground, graded "
+           "likely or possible by incidents.py, not confirmed incidents (see "
+           "incident_report.md). Artefacts are not counted.",
            "- Method: indirect standardisation. Each skill stratum's candidate rate is taken "
            "over all classes; a class's expected count is what its own pilots, with their "
            "skill and hours, would show at those rates. SIR is observed over expected: above "
@@ -214,23 +237,30 @@ def main() -> int:
          "Both together, 20 strata; with so few candidates the expected counts get noisy."),
     ]:
         out += [f"## Adjusted for {title.lower()}", "", note, ""]
-        out += table(standardise(flights, key))
-        out.append("")
+        for tier, grades in TIERS:
+            out += [f"### Counting {tier}", ""]
+            out += table(standardise(with_events(flights, grades), key))
+            out.append("")
 
     # Candidates per stratum, to show where the skill signal is.
     out += ["## Candidate rate by stratum, all classes", "",
-            "| Stratum | Hours | Candidates | Per 1,000 h |", "| --- | --- | --- | --- |"]
+            "| Stratum | Hours | " + " | ".join(f"{t.capitalize()} | Per 1,000 h" for t, _ in TIERS)
+            + " |", "| --- | --- |" + " --- | --- |" * len(TIERS)]
     for key in ("band", "speed", "exp"):
-        h, k = defaultdict(float), defaultdict(int)
+        h = defaultdict(float)
+        k = {t: defaultdict(int) for t, _ in TIERS}
         for f in flights:
             h[f[key]] += f["h"]
-            k[f[key]] += f["k"]
-        for s in sorted(h, key=str):
-            out.append(f"| {s} | {h[s]:,.0f} | {k[s]} | {k[s] / h[s] * 1000:.2f} |")
+            for t, grades in TIERS:
+                k[t][f[key]] += f["grade"] in grades
+        for st in sorted(h, key=str):
+            out.append(f"| {st} | {h[st]:,.0f} | " + " | ".join(
+                f"{k[t][st]} | {k[t][st] / h[st] * 1000:.2f}" for t, _ in TIERS) + " |")
 
     path = flights_path.with_name("incident_skill_report.md")
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"{len(flights):,} pilot-tasks, {cands} candidates. Wrote {path}")
+    print(f"{len(flights):,} pilot-tasks, candidates "
+          + ", ".join(f"{t} {k}" for t, k in counts.items()) + f". Wrote {path}")
     return 0
 
 

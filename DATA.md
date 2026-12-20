@@ -23,6 +23,7 @@ and they read and write the folders below.
 | `tracks_alt/` | The tracks parsed from `igc/` with altitude, every 2 s (2.8 GB) | `poetry run python scripts/build_tracks_alt.py` |
 | `incidents/flights.csv`, `incidents/candidates.csv` | One row per pilot-task (class, hours airborne, landing point, candidate grade, or why it was left out) and one per incident candidate | `poetry run python scripts/incidents.py` |
 | `incidents/incident_report.md`, `incidents/candidates/` | Incident rates by class and a chart per candidate | `poetry run python scripts/incident_model.py` |
+| `incidents/incident_skill_report.md` | Incident rates by class adjusted for skill (indirect standardisation by ranking band, speed skill from the speed model, and tasks flown) | `poetry run python scripts/incident_skill.py`, after `speed_model.py`'s inputs and `incidents.py` |
 
 ### Caveats
 
@@ -171,7 +172,8 @@ Part 3, from the competition tracks alone: no incident reports were used. A rese
 throw, a spin or a collapse that is not recovered ends a track the same way, with the
 pilot no longer flying forward and dropping to the ground. `scripts/incidents.py`
 looks for that in every track and measures hours airborne as the exposure;
-`incident_model.py` writes the rates.
+`incident_model.py` writes the rates, and `incident_skill.py` the same rates adjusted for
+skill.
 
 - **Coverage:** 43,668 pilot-tasks in 461 tasks of 106 events, 124,611 hours airborne.
   The two hike-and-fly events are left out. 1,208 tracks (2.7%) could not be used: no
@@ -217,6 +219,13 @@ ranking band (Mantel-Haenszel):
 - **Two CCC pilots came down together** at pao2026 on 2026-07-09: descents starting 2 s
   apart, landing 15 m apart, as after a mid-air collision. Both are counted.
 - **B is as high as CCC** (0.36 per 1,000 hours), on few hours and lower-ranked pilots.
+- **Adjusting for skill does not explain the CCC excess.** Standardised by ranking band,
+  by the pilot's own speed skill from the speed model, or by tasks flown, CCC has 1.5 to
+  1.8 times the likely incidents its pilots' skill predicts, and 2.8 to 3.7 times
+  two-liner D's ratio; with possible ones included, 2.0 to 2.9 times. No interval
+  excludes 1 (by experience, likely or possible: 0.98 to 11.9). Faster pilots do not
+  have fewer candidates: the top half by speed skill has about the same likely rate as
+  the bottom half (0.19 against 0.15 per 1,000 h), and more with possible ones included.
 
 **Caveats.**
 
