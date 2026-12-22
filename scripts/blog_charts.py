@@ -7,9 +7,11 @@ Reads ~/data/jaap-para/speeds/track_speeds.csv and ~/data/jaap-para/incidents/fl
 <script type="application/json" id="chart-data"> and </script>. The page draws the charts
 from it. No pilot names or IDs go into the page: only ranks, speeds, counts and hours.
 
-1. scatter: every timed pilot-task on C, two-liner D and CCC, CIVL ranking against speed
-   relative to the typical pilot's speed on that task (task_par), plus the median
-   per class within log-spaced ranking bins.
+1. scatter: timed pilot-tasks on C, two-liner D and CCC, CIVL ranking against speed
+   relative to the typical pilot's speed on that task (task_par): a fixed random
+   SCATTER_SHARE of each class as dots, plus, from every pilot-task, the median per class
+   within log-spaced ranking bins, the class's count and how many fall outside the
+   plotted range.
 2. both: one point per pilot timed on both two-liner D and CCC: their mean speed on each,
    in m/s, against the typical pilot's speed on that task (task_par, from
    speed_model.fit_pilot_task_effects; not the task's median pilot, who is weaker in some
@@ -34,6 +36,7 @@ Run it again after either data set is rebuilt.
 import csv
 import json
 import math
+import random
 import re
 import statistics
 import sys
@@ -49,6 +52,12 @@ SCATTER_GROUPS = ["C", "D two-liner", "CCC"]
 CLASS_ORDER = ["B", "C", "D two-liner", "CCC"]
 BANDS = [(1, 300), (301, 1000), (1001, 3000)]
 MIN_BIN = 20
+SCATTER_SHARE = 0.2  # share of each class's pilot-tasks drawn as dots in Figure 1
+SCATTER_SEED = 1
+# Figure 1's plotted range, as Y0, Y1 and R0 in the page's scatter(): pilot-tasks outside
+# it are counted in the caption's "not shown".
+SCATTER_Y = (0.75, 1.25)
+SCATTER_MAX_RANK = 20000
 
 
 def band(rank: int) -> int:
@@ -131,8 +140,13 @@ def scatter_data(rows: list[dict], fe: dict) -> dict:
             vals = [p[1] for p in pts if a <= p[0] < b]
             if len(vals) >= MIN_BIN:
                 med.append([round(math.sqrt(a * b)), round(statistics.median(vals), 4), len(vals)])
-        out[g] = {"rank": [p[0] for p in pts], "ratio": [round(p[1] * 1000) for p in pts],
-                  "median": med}
+        off = sum(1 for rk, v in pts
+                  if rk > SCATTER_MAX_RANK or not SCATTER_Y[0] <= v <= SCATTER_Y[1])
+        rng = random.Random(f"{SCATTER_SEED}:{g}")
+        keep = sorted(rng.sample(range(len(pts)), round(len(pts) * SCATTER_SHARE)))
+        out[g] = {"rank": [pts[i][0] for i in keep],
+                  "ratio": [round(pts[i][1] * 1000) for i in keep],
+                  "median": med, "n": len(pts), "off": off}
     return out
 
 

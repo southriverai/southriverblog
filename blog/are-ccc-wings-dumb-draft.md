@@ -288,10 +288,11 @@ faster than D pilots on average, and 80% of them made it to the end of the measu
 stretch, against 71% on D. D pilots in turn flew 11% faster than C pilots.
 
 ::: figure scatter
-**Figure 1. Speed against world ranking.** Every timed pilot-task on C, D and
-CCC, one dot each. Up is the pilot's speed on that task against the task's typical pilot
-(see "How I measured it"); right is a better world ranking. The lines are each class's median within ranking bands,
-drawn where a band holds at least 100 pilot-tasks.
+**Figure 1. Speed against world ranking.** Timed pilot-tasks on C, D and CCC:
+one dot each for a random fifth of every class, so the clouds keep their relative
+density. Up is the pilot's speed on that task against the task's typical pilot
+(see "How I measured it"); right is a better world ranking. The lines are each class's median within ranking bands
+over every pilot-task, drawn where a band holds at least 100 of them.
 :::
 
 The orange CCC cloud sits to the right, among the best-ranked pilots, which is much of
