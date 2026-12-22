@@ -190,6 +190,116 @@ def fit_pilot_effects(rows: list[dict], outcome=log_ratio) -> dict:
             "skill": skill, "n_rows": len(ys), "n_pilots": len(set(cl))}
 
 
+def log_speed(r: dict) -> float | None:
+    return math.log(float(r["speed_kmh"])) if r["ratio"] else None
+
+
+def demean_two_way(v: list[float], a: list[str], b: list[str], tol: float = 1e-9,
+                   max_iter: int = 2000) -> list[float]:
+    """v with both groupings' means taken out (alternating projections). Raises when it
+    does not settle, so a model is never fitted on a half-demeaned column."""
+    na, nb = Counter(a), Counter(b)
+    for _ in range(max_iter):
+        for keys, n in ((a, na), (b, nb)):
+            s = defaultdict(float)
+            for x, k in zip(v, keys):
+                s[k] += x
+            v = [x - s[k] / n[k] for x, k in zip(v, keys)]
+        s = defaultdict(float)
+        for x, k in zip(v, a):
+            s[k] += x
+        if max(abs(t) / na[k] for k, t in s.items()) < tol:
+            return v
+    raise ValueError(f"two-way demeaning did not settle in {max_iter} passes")
+
+
+def fit_pilot_task_effects(rows: list[dict], outcome=log_speed, base: str = BASE,
+                           experience: bool = True) -> dict:
+    """Pilot and task fixed effects together, by default on log on-course speed.
+
+    The task median assumes every task's median pilot is equally good. It is not: C
+    pilots mostly fly fields with few CCC wings and weaker pilots, CCC pilots the strongest
+    fields, so against the median a pilot looks faster on a C and slower on a CCC than
+    they are. Here each task gets its own level, estimated from every pilot in it, and
+    pilots who fly many tasks tie the fields together. Class effects (relative to `base`)
+    still come only from pilots seen on more than one class.
+
+    A yearly trend is not identified next to task effects (the task date absorbs it),
+    and a trend shared by all pilots needs no term: the pilot and task effects take it.
+    The experience term, log(1 + earlier timed tasks in the data), is for pilots who
+    improve faster or slower than that. Pilots and tasks with a single row carry nothing
+    and are dropped, repeatedly. Standard errors are clustered by pilot.
+
+    Also returns each task's and pilot's level, so a speed can be compared with what a
+    given pilot would fly on that task."""
+    use = [r for r in rows if outcome(r) is not None and r["group"] in GROUPS and r["civl_id"]]
+    if experience:
+        by_p = defaultdict(list)
+        for r in use:
+            by_p[r["civl_id"]].append(r)
+        exp = {}
+        for rs in by_p.values():
+            for i, r in enumerate(sorted(rs, key=lambda r: (r["task_date"], r["task"]))):
+                exp[id(r)] = math.log1p(i)
+    while True:
+        cp, ct = Counter(r["civl_id"] for r in use), Counter(r["task"] for r in use)
+        keep = [r for r in use if cp[r["civl_id"]] > 1 and ct[r["task"]] > 1]
+        if len(keep) == len(use):
+            break
+        use = keep
+    if not use:
+        raise ValueError("no pilot and task with more than one row")
+    fe_groups = [g for g in GROUPS if g != base]
+    xs = [[1.0 if r["group"] == g else 0.0 for g in fe_groups] +
+          ([exp[id(r)]] if experience else []) for r in use]
+    ys = [outcome(r) for r in use]
+    pil, tsk = [r["civl_id"] for r in use], [r["task"] for r in use]
+    cols = [demean_two_way(list(c), pil, tsk) for c in zip(*xs)]
+    yd = demean_two_way(ys, pil, tsk)
+    used = [i for i in range(len(cols)) if max(abs(x) for x in cols[i]) > 1e-9]
+    if not any(i < len(fe_groups) for i in used):
+        raise ValueError("no pilot was seen on more than one class")
+    beta, se = ols_clustered([[cols[i][j] for i in used] for j in range(len(ys))], yd, pil)
+    coef = dict(zip(used, zip(beta, se)))
+    effect, effect_se = {base: 0.0}, {base: 0.0}
+    for i, g in enumerate(fe_groups):
+        if i in coef:
+            effect[g], effect_se[g] = coef[i]
+    # Levels: what is left of each outcome once the class and experience terms are off,
+    # split into pilot and task by alternating means (pilots centred on zero).
+    full = [sum(coef[i][0] * x[i] for i in coef) for x in xs]
+    resid = [y - f for y, f in zip(ys, full)]
+    pl, tl = defaultdict(float), defaultdict(float)
+    for _ in range(2000):
+        s, n = defaultdict(float), Counter(tsk)
+        for v, p, t in zip(resid, pil, tsk):
+            s[t] += v - pl[p]
+        new_t = {t: s[t] / n[t] for t in s}
+        s, n = defaultdict(float), Counter(pil)
+        for v, p, t in zip(resid, pil, tsk):
+            s[p] += v - new_t[t]
+        new_p = {p: s[p] / n[p] for p in s}
+        shift = statistics.mean(new_p.values())
+        new_p = {p: v - shift for p, v in new_p.items()}
+        new_t = {t: v + shift for t, v in new_t.items()}
+        done = max(abs(new_t[t] - tl.get(t, 0.0)) for t in new_t) < 1e-10
+        pl, tl = new_p, new_t
+        if done:
+            break
+    else:
+        raise ValueError("pilot and task levels did not settle")
+    k = len(fe_groups)
+    classes = defaultdict(set)
+    for r in use:
+        classes[r["civl_id"]].add(r["group"])
+    return {"effect": effect, "effect_se": effect_se,
+            "experience": coef[k][0] if experience and k in coef else None,
+            "experience_se": coef[k][1] if experience and k in coef else None,
+            "pilot_level": pl, "task_level": tl, "base": base,
+            "n_rows": len(ys), "n_pilots": len(set(pil)), "n_tasks": len(set(tsk)),
+            "n_switchers": sum(1 for gs in classes.values() if len(gs) > 1)}
+
+
 def skill_adjusted_kmh(fe: dict, task_median_kmh: float, quantile: float,
                       glider_group: str) -> tuple[float, float, float]:
     """Speed in km/h of a pilot at the given skill quantile on the given wing, with a 95%

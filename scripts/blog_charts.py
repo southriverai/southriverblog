@@ -8,12 +8,17 @@ Reads ~/data/jaap-para/speeds/track_speeds.csv and ~/data/jaap-para/incidents/fl
 from it. No pilot names or IDs go into the page: only ranks, speeds, counts and hours.
 
 1. scatter: every timed pilot-task on C, two-liner D and CCC, CIVL ranking against speed
-   relative to the task median, plus the median per class within log-spaced ranking bins.
-2. both: one point per pilot timed on both two-liner D and CCC: their mean speed against
-   each task's median pilot on each, in m/s, the number of tasks on each, and 1 if their
-   first timed task was on D (they moved up) or 0 if it was on CCC (they moved down).
-3. speed: per class, the raw gap to two-liner D (median speed ratio over the D median) and
-   the skill-adjusted effect from speed_model.fit_pilot_effects, with its 95% interval.
+   relative to the typical pilot's speed on that task (task_par), plus the median
+   per class within log-spaced ranking bins.
+2. both: one point per pilot timed on both two-liner D and CCC: their mean speed on each,
+   in m/s, against the typical pilot's speed on that task (task_par, from
+   speed_model.fit_pilot_task_effects; not the task's median pilot, who is weaker in some
+   fields than others), the number of tasks on each, and 1 if their first timed task was
+   on D (they moved up) or 0 if it was on CCC (they moved down).
+3. steps: each step up, B to C, C to D and D to CCC: the raw gap between the pilots of
+   the two classes on the same task (joint_effects.same_task_gaps) and the same pilot's
+   gain from speed_model.fit_pilot_task_effects, with its 95% interval. Also the hero's
+   bars: the D to CCC step and the gain from twice the competition tasks behind a pilot.
 4. incidents: per class, incident candidates per 1,000 hours, raw and adjusted for skill
    by indirect standardisation over CIVL ranking bands: a class's expected candidates are
    its hours in each band times the all-class rate of that band; the adjusted rate is
@@ -33,7 +38,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import data_root, speeds_dir  # noqa: E402
-from speed_model import BASE, fit_pilot_effects, load  # noqa: E402
+from joint_effects import same_task_gaps  # noqa: E402
+from speed_model import BASE, fit_pilot_task_effects, load  # noqa: E402
 
 SCATTER_GROUPS = ["C", "D two-liner", "CCC"]
 CLASS_ORDER = ["B", "C", "D two-liner", "CCC"]
@@ -99,11 +105,23 @@ def poisson_interval(k: int, level: float = 0.95) -> tuple[float, float]:
     return low, high
 
 
-def scatter_data(rows: list[dict]) -> dict:
+def task_par(rows: list[dict], fe: dict) -> dict:
+    """Per task, in km/h, the speed of the typical pilot there: the task's level from the
+    joint model plus the median, over every timed pilot-task, of speed above task level.
+    Unlike the task's own median pilot, it does not move with how strong the field is."""
+    lv = fe["task_level"]
+    off = statistics.median(math.log(float(r["speed_kmh"])) - lv[r["task"]]
+                            for r in rows if r["ratio"] and r["task"] in lv)
+    return {t: math.exp(v + off) for t, v in lv.items()}
+
+
+def scatter_data(rows: list[dict], fe: dict) -> dict:
     edges = [10 ** (1 + 0.3 * i) for i in range(11)]  # 10 to 10,000, log-spaced
+    par = task_par(rows, fe)
     out = {}
     for g in SCATTER_GROUPS:
-        pts = [(r["rank"], r["ratio"]) for r in rows if r["group"] == g and r["ratio"] and r["rank"]]
+        pts = [(r["rank"], float(r["speed_kmh"]) / par[r["task"]]) for r in rows
+               if r["group"] == g and r["ratio"] and r["rank"] and r["task"] in par]
         med = []
         for a, b in zip(edges, edges[1:]):
             vals = [p[1] for p in pts if a <= p[0] < b]
@@ -114,13 +132,15 @@ def scatter_data(rows: list[dict]) -> dict:
     return out
 
 
-def both_data(rows: list[dict]) -> list[list]:
+def both_data(rows: list[dict], fe: dict) -> list[list]:
+    pars = task_par(rows, fe)
     by = defaultdict(lambda: defaultdict(list))
     first = defaultdict(dict)
     for r in rows:
-        if r["ratio"] and r["civl_id"] and r["group"] in ("D two-liner", "CCC"):
-            gap = (float(r["speed_kmh"]) - float(r["task_median_kmh"])) / 3.6
-            by[r["civl_id"]][r["group"]].append(gap)
+        if r["ratio"] and r["civl_id"] and r["group"] in ("D two-liner", "CCC") \
+                and r["task"] in fe["task_level"]:
+            par = pars[r["task"]]
+            by[r["civl_id"]][r["group"]].append((float(r["speed_kmh"]) - par) / 3.6)
             f = first[r["civl_id"]]
             f[r["group"]] = min(f.get(r["group"], r["task_date"]), r["task_date"])
     pts = []
@@ -133,20 +153,29 @@ def both_data(rows: list[dict]) -> list[list]:
     return pts
 
 
-def speed_data(rows: list[dict]) -> list[dict]:
-    fe = fit_pilot_effects(rows)
-    med = {g: statistics.median([r["ratio"] for r in rows if r["group"] == g and r["ratio"]])
-           for g in CLASS_ORDER}
+STEPS = [("B", "C"), ("C", "D two-liner"), ("D two-liner", "CCC")]
+
+
+def step_data(rows: list[dict]) -> tuple[list[dict], dict, dict]:
+    """Each step up: raw gap on the same task and the same pilot's gain, in percent."""
+    fits = {base: fit_pilot_task_effects(rows, base=base) for base in ("C", BASE)}
+    gaps = {base: same_task_gaps(rows, base) for base in ("C", BASE)}
     out = []
-    for g in CLASS_ORDER:
-        b, se = fe["effect"][g], fe["effect_se"][g]
-        out.append({"cls": g,
-                    "raw": round(100 * (med[g] / med[BASE] - 1), 2),
+    for lower, upper in STEPS:
+        # The fit based on one of the pair, so the step is a single coefficient.
+        base = lower if lower in fits else upper
+        sign = 1 if base == lower else -1
+        other = upper if base == lower else lower
+        b, se = sign * fits[base]["effect"][other], fits[base]["effect_se"][other]
+        raw = sign * gaps[base][other][0]
+        lo, hi = sorted((b - 1.96 * se, b + 1.96 * se))
+        out.append({"lower": lower, "upper": upper,
+                    "raw": round(100 * (math.exp(raw) - 1), 2),
                     "adj": round(100 * (math.exp(b) - 1), 2),
-                    "lo": round(100 * (math.exp(b - 1.96 * se) - 1), 2),
-                    "hi": round(100 * (math.exp(b + 1.96 * se) - 1), 2),
-                    "timed": sum(1 for r in rows if r["group"] == g and r["ratio"])})
-    return out, fe
+                    "lo": round(100 * (math.exp(lo) - 1), 2),
+                    "hi": round(100 * (math.exp(hi) - 1), 2),
+                    "timed": sum(1 for r in rows if r["ratio"] and r["group"] in (lower, upper))})
+    return out, fits[BASE], fits["C"]
 
 
 def incident_group(r: dict) -> str:
@@ -252,9 +281,11 @@ def main() -> int:
     page = Path(sys.argv[1]) if len(sys.argv) > 1 else \
         Path(__file__).resolve().parent.parent / "blog" / "are-ccc-wings-dumb.html"
     rows = load(speeds_dir() / "track_speeds.csv")
-    speed, fe = speed_data(rows)
-    data = {"scatter": scatter_data(rows), "both": both_data(rows), "speed": speed,
-            "trend": round(100 * (math.exp(fe["trend"]) - 1), 2),
+    steps, fd, fc = step_data(rows)
+    ccc = steps[-1]
+    data = {"scatter": scatter_data(rows, fd), "both": both_data(rows, fd), "steps": steps,
+            "hero": {"raw": ccc["raw"], "adj": ccc["adj"], "lo": ccc["lo"], "hi": ccc["hi"],
+                     "exp": round(100 * (math.exp(fd["experience"] * math.log(2)) - 1), 2)},
             "incidents": incident_data(data_root() / "incidents" / "flights.csv"),
             }
     theory_check = theory_ranges()  # for checking the specs section; not drawn
@@ -265,8 +296,8 @@ def main() -> int:
         raise SystemExit(f"no chart-data block in {page}")
     page.write_text(pattern.sub(lambda m: m.group(1) + blob + m.group(3), html), encoding="utf-8")
     print(f"wrote {len(blob):,} bytes of chart data into {page.name}")
-    print("speed:", json.dumps(speed, indent=1))
-    print("trend %/year:", data["trend"])
+    print("steps:", json.dumps(steps, indent=1))
+    print("hero:", data["hero"])
     print("both: pilots", len(data["both"]),
           "faster on CCC", sum(1 for d, c, *_ in data["both"] if c > d))
     print("scatter points:", {g: len(v["rank"]) for g, v in data["scatter"].items()})

@@ -34,7 +34,7 @@ SECTIONS = [
     ("What the specs say", "specs"),
     ('Why "the fast pilots fly CCC" proves nothing', "s2"),
     ("How I measured it", "s3"),
-    ("The answer: about 1%", "s4"),
+    ("The answer: about 3%", "s4"),
     ("What this cannot tell an XC pilot", "s5"),
     ("Why competition pilots fly them anyway", "s6"),
     ("The safety side", "s7"),

@@ -51,8 +51,8 @@ same day. Put them on a CCC wing instead of a two-liner EN-D. How much faster ar
 
 Why two-liner D, when most readers fly B or C? Because that is what the data can
 compare: hundreds of pilots flew both a two-liner D and a CCC. That makes it the
-cleanest comparison there is. The C numbers come later, and they are the most surprising
-part.
+cleanest comparison there is. The step below it, from C to D, comes later, and for many
+readers it may be the more useful one.
 
 ## A note on "D"
 
@@ -272,7 +272,7 @@ wings apart; strong days bring them together.
 
 So the theory says a CCC wing should be about 2% to 3% faster than a D, a
 two-liner C about 4% slower and a mostly three-line C about 6% slower. Hold on to those
-numbers: the data agrees with one of them and not with another.
+numbers: the data comes back close to them.
 
 ## Why "the fast pilots fly CCC" proves nothing
 
@@ -283,24 +283,24 @@ the median CCC pilot was ranked 354. The median pilot on a D was ranked 1,156, a
 C, 1,708. Of the entries from the world's top 300, 78% were on CCC.
 
 So the pilots on CCC wings are, first of all, better pilots. Put the classes side by side
-without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 3.8%
-faster than D pilots, and 80% of them made it to the end of the measured
-stretch, against 71% on D.
+without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 9.2%
+faster than D pilots on average, and 80% of them made it to the end of the measured
+stretch, against 71% on D. D pilots in turn flew 11% faster than C pilots.
 
 ::: figure scatter
 **Figure 1. Speed against world ranking.** Every timed pilot-task on C, D and
-CCC, one dot each. Up is the pilot's speed on that task against the task's median pilot;
-right is a better world ranking. The lines are each class's median within ranking bands,
+CCC, one dot each. Up is the pilot's speed on that task against the task's typical pilot
+(see "How I measured it"); right is a better world ranking. The lines are each class's median within ranking bands,
 drawn where a band holds at least 100 pilot-tasks.
 :::
 
-The orange CCC cloud sits to the right, among the best-ranked pilots, which is most of
-why its dots sit high. Follow the lines and the gap shrinks. Among pilots of the same
-ranking, CCC pilots fly about 2% to 5% faster in the middle of the field, and no faster
-at the top, where the few top-ranked pilots on a C are the fastest of all.
+The orange CCC cloud sits to the right, among the best-ranked pilots, which is much of
+why its dots sit high. Follow the lines and the gaps shrink. Among pilots of the same
+ranking, D pilots fly about 5% to 13% faster than C pilots, and CCC pilots about 2% to 9%
+faster than D pilots. Both gaps are smallest at the top of the ranking.
 
-It is tempting to read that as the wing. It is mostly the pilots. Better pilots buy CCC
-wings; the wings do not make them better pilots. The fastest cyclists ride the most
+It is tempting to read all of that as the wing. Much of it is the pilots. Better pilots
+buy CCC wings; the wings do not make them better pilots. The fastest cyclists ride the most
 expensive bikes, and nobody concludes that the bike won the race.
 
 Correcting for the ranking is not enough either. The ranking is built from results, and
@@ -323,69 +323,91 @@ followed every pilot along it.
 
 What I measured is speed over the middle of the course, from 30% to 80% of the way to
 goal. That leaves out the start, where everyone waits for the gate, and the final glide,
-which I measured separately and come back to below. Each pilot's speed is divided by the median pilot's speed on that task, so a fast day
-and a slow day count the same.
+which I measured separately and come back to below.
+
+A fast day and a slow day have to count the same. The obvious way is to compare each
+pilot with the median pilot of their task. That works only if every task's median pilot
+is equally good, and they are not, because pilots on different wings fly different
+competitions. 112 of the 410 tasks had no CCC wing in them at all. Those tasks hold 63%
+of all timed C pilot-tasks, and 67 of the 5,008 timed D ones. On a typical C pilot's task
+the field's median pilot was ranked about 1,300; on a typical CCC pilot's task, about
+630. Beating the median of a weak field is easier, so against the median a C looks
+faster than it is, and a CCC slower.
+
+So every task gets its own level, worked out together with every pilot's skill. Pilots
+who fly many competitions tie the fields together: a task full of pilots who are fast
+everywhere else is recognised as a fast task, not as a field of slow pilots. The charts
+show speeds against the task's typical pilot, which is that level.
 
 Then the step that matters. Hundreds of pilots in the data flew more than one class over
-these four seasons: 549 were timed on more than one, 177 on both a D and a CCC.
-Each of them is compared only with themselves.
+these four seasons: 549 were timed on more than one, 221 on both a C and a D, and 177 on
+both a D and a CCC. The wing's effect comes only from them, each compared with
+themselves.
 
 ::: figure both
 **Figure 2. The same pilots on both wings.** One dot per pilot timed on both a D
-and a CCC: on each wing, how many m/s faster or slower they flew than each task's median
+and a CCC: on each wing, how many m/s faster or slower they flew than each task's typical
 pilot, on average. Above the diagonal means faster on the CCC. Orange: pilots who flew D
 first and moved up to CCC. Blue: pilots who flew CCC first and moved to D. Open circles
 are outliers beyond 2 m/s, drawn at the edge. The ellipse is where half the pilots would
 sit if the spread were normal, centred on the average of all of them.
 :::
 
-101 of the 177 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the
-diagonal. And most of the pilots above it moved up from D to CCC, after seasons in which
-they also got better; the 34 who moved the other way were no faster on the CCC.
+123 of the 177 sit above the line: a clear lean towards the CCC, not a jump. The cloud
+stays close to the diagonal. The pilots who moved up from D to CCC gained more, 0.48 m/s
+on average, than the 34 who moved the other way, 0.11 m/s: the movers up also got better
+in the seasons between.
 
-Pilots get faster with experience, just under 1% a year in this data, and most pilots who flew both moved up from D to CCC rather
-than down. So that improvement is taken out too; otherwise the wing would get the credit
-for the pilot's progress.
+Pilots get faster with experience: in this data, a pilot with twice as many competition
+tasks behind them flies 1.4% faster. Most pilots who flew both moved up rather than
+down, so that improvement is taken out too; otherwise the wing would get the credit for
+the pilot's progress.
 
 Last, the pilots who did not make it. 32% of pilot-tasks ended in a land-out before the
 end of the measured stretch, and a land-out has no speed. Leaving them out would compare
-each class on its good days only. So I also placed every pilot in every task, land-outs
-included, and repeated the comparison.
+each class on its good days only. So I also compared the chance of getting to the end of
+the stretch, in the same way.
 
-## The answer: about 1%
+## The answer: about 3%
 
-Compared with themselves, pilots were 0.9% faster on a CCC wing than on a D.
-The 95% interval runs from -0.5% to +2.3%: the data cannot rule out that the wing adds
-nothing at all.
+Compared with themselves, pilots were 3.0% faster on a CCC wing than on a D. The 95%
+interval runs from +1.7% to +4.3%: small, but not nothing.
 
-In plain numbers: on a task where the median pilot of the field flies 29.5 km/h on
-course, a pilot of median skill does 27.6 km/h on a D and 27.9 km/h on a CCC.
-Over 100 km that is about two minutes in three and a half hours. A pilot in the
-top 10% goes from 31.4 to 31.7 km/h.
-
-| Way of measuring | CCC compared with D |
-| --- | --- |
-| Raw, no correction | +3.8% |
-| Same pilot, yearly improvement taken out | +0.9% (-0.5% to +2.3%) |
-| Same pilot, land-outs counted | +1.0% (-0.2% to +2.2%) |
-| Same pilot, simple average, no improvement trend (177 pilots) | +2.7% (+0.7% to +4.8%) |
-| Pilots of the same ranking | +2.6% (+1.6% to +3.6%) |
-
-The last two come out higher, and I think I know why. The simple average credits the
-wing with the progress pilots made in the seasons before they moved up, and the ranking
-comparison leans on a ranking that is partly earned with the wing. Even so, every method
-lands between 0% and 3%. None finds a large gap.
+The steps below it buy more. The same pilot was 5.3% faster on a D than on a C (+3.9% to
++6.8%), and 8.0% faster on a C than on a B (+5.0% to +11.1%). Every step up the classes
+buys speed, and each buys less than the one before.
 
 ::: figure speed
-**Figure 3. Speed by wing class, against a D.** Open circles: the raw gap
-between the pilots of each class. Filled dots with lines: the same pilot on each wing,
-with a 95% interval. The raw gap for B, far off to the left, is drawn at the edge with
-its number.
+**Figure 3. What each step up buys.** Open circles: the raw gap between the pilots of the
+two classes on the same tasks. Filled dots with lines: the same pilot on both wings,
+with a 95% interval.
 :::
 
-Getting home tells the same story. The same pilot is a little more likely to finish on a
-CCC, +2.3 percentage points, but the interval runs from -0.2 to +4.9. Most of the
-higher finish rate of CCC pilots, 80% against 71%, is again the pilots.
+In plain numbers: a pilot who flies 28 km/h on course on a C does about 29.5 km/h on a D
+and 30.4 km/h on a CCC. Over 100 km, the D saves about 11 minutes and the CCC about 6
+more.
+
+| Way of measuring | D compared with C | CCC compared with D |
+| --- | --- | --- |
+| Raw: all pilots of each class on the same tasks | +11.0% | +9.2% |
+| Pilots of the same ranking, same tasks | +8.2% (+6.8% to +9.5%) | +4.1% (+3.1% to +5.1%) |
+| Same pilot | +5.3% (+3.9% to +6.8%) | +3.0% (+1.7% to +4.3%) |
+| Same pilot, only tasks where at least a quarter of the field flew CCC | +3.7% (+1.8% to +5.6%) | +3.7% (+2.2% to +5.1%) |
+| Same pilot, against each task's median pilot | -3.9% (-5.2% to -2.6%) | +0.9% (-0.5% to +2.3%) |
+
+Most of the raw gap is the pilots. The ranking comparison comes out a little higher than
+the same-pilot one, as expected: the ranking is partly earned with the wing. In mixed
+fields only, where competitions are more alike, the same-pilot gains hold.
+
+The last row is the simpler method, against each task's median pilot, and an earlier
+version of this post used it. It said about 1% for a CCC, and had the same pilot faster
+on a C than on a D. That is the field effect described above: it flatters pilots who fly
+in weaker fields and marks down pilots in stronger ones.
+
+Getting home tells the same story. The same pilot is more likely to finish the measured
+stretch on the higher wing: +3.4 percentage points from C to D (+0.9 to +5.9), and +3.2
+from D to CCC (+0.9 to +5.4). Most of the higher finish rate of CCC pilots, 80% against
+71%, is still the pilots.
 
 ## What this cannot tell an XC pilot
 
@@ -402,20 +424,19 @@ the last long run to goal, often on full bar. For every pilot who made goal I to
 glide from the top of their last climb to goal, about 8 km and 10 minutes for the median
 pilot, and again compared each pilot only with themselves.
 
-On the final glide the same pilot was 0.1% faster on a CCC than on a D, with an interval
-from -1.6% to +1.8%. That is one second on a ten-minute glide. Nor did the CCC
-glide further: the glide ratio over the ground was 0.7% better (-1.9% to +3.4%), and no
-better at the same speed. CCC pilots do fly their final glides faster, 52 km/h against
-49 km/h at the median, but as on course, that is the pilots and not the wings.
+On the final glide the same pilot was 1.3% faster on a CCC than on a D, with an interval
+from -0.3% to +2.9%. That is about eight seconds on a ten-minute glide. Nor did the CCC
+clearly glide further: the glide ratio over the ground was 1.2% better (-1.5% to +4.1%).
+CCC pilots do fly their final glides faster, 52 km/h against 49 km/h at the median, but
+most of that is the pilots and not the wings.
 
-The CCC does pull ahead somewhere near the end. Over the last fifth of the course, climbs
-included, the same pilot was 4% faster on a CCC than on a D (+0.7% to +7.5%),
-about a minute and a quarter. Since the final glide itself is level, that gain is in the
-climbs and glides before it. And pilots on a C are just as fast there, so it says more
-about the D than about the CCC.
+Over the last fifth of the course, climbs included, the same pilot was 4.5% faster on a
+CCC than on a D (+1.3% to +7.8%), about a minute and a half. Since the final glide itself
+adds little, that gain is in the climbs and glides before it, much as in the middle of
+the course.
 
-So the 1% is the gain for flying with others in the middle of a task, and the final glide
-adds nothing to it. On a solo line in strong air the gap could still be bigger. The way to
+So the 3% is the gain for flying with others in the middle of a task, and the final
+glide adds little to it. On a solo line in strong air the gap could still be bigger. The way to
 find out is free flights: pilots on different wings, from the same site on the same day.
 That data exists on XContest; I have not had access to it.
 
@@ -424,17 +445,17 @@ neither supports it nor rules it out.
 
 ## Why competition pilots fly them anyway
 
-If the gain is that small, why is the top of every competition full of CCC wings? Three
+If the gain is only 3%, why is the top of every competition full of CCC wings? Three
 reasons, and only one of them is about speed.
 
 They have to. World and continental championships are flown on CCC wings, and pilots
 who aim for them race on what they will fly there.
 
 Small gains matter at the top. Among the best pilots everyone is close: among CCC pilots
-in my data, a pilot ranked twice as high flies only 1.0% faster. So 1% is worth a lot of
-places. Converted roughly, a pilot ranked 1,000 on a D might reach about 740 on a CCC,
-but the uncertainty runs from 460 to 1,180: it could be a lot, or nothing. None of it
-matters to an XC pilot with no ranking to chase.
+in my data, a pilot ranked twice as high flies only 1.7% faster. So 3% is worth a lot of
+places. Converted roughly, a pilot ranked 1,000 on a D might reach about 480 on a CCC,
+somewhere between 350 and 650. None of it matters to an XC pilot with no ranking to
+chase.
 
 And fashion. Pilots copy the people they want to beat, and the people they want to beat
 fly CCC. Ozone says Enzo pilots have won 80% of World Cup and world-level competitions
@@ -502,49 +523,53 @@ and the ranking does not explain it away.
 
 ## What about EN-C?
 
-This is the result I did not expect, and for many readers it may be the most useful one.
+For many readers this is the most useful result, and it is the one the field effect hid.
 
-The same pilot was 4.1% faster on a C than on a D (interval +2.7% to +5.5%).
-Counting land-outs, the same pilot also placed higher on C: 9 places better in a field of
-100 (+6.8 to +11.6), and the gap holds among timed pilots only.
+The same pilot was 5.3% faster on a D than on a C (+3.9% to +6.8%), and 3.4 percentage
+points more likely to finish the measured stretch (+0.9 to +5.9). That is a bigger step
+than from D to CCC. It is what the wings should do: a D has a higher aspect ratio than a
+C, almost every D is now a two-liner, and most Cs still have three lines.
 
-That is the opposite of what the wings should do. A C has a lower aspect ratio than a D,
-and most still have three lines; it should be a few percent slower, not 4% faster.
+An earlier version of this post had it the other way round: the same pilot 4% faster on
+a C. That came from comparing each pilot with the task's median pilot, and C pilots fly
+different competitions. The 221 pilots timed on both a C and a D show it plainly. On
+their C tasks, 12% of the field flew CCC and the field's median pilot was ranked about
+1,200. On their D tasks, 40% flew CCC and the median pilot was ranked about 860. The same
+pilot, against a weaker median, looked faster on the C. Give each task its own level and
+the C drops back behind the D; within mixed fields only, where at least a quarter flew
+CCC, the D is still 3.7% faster (+1.8% to +5.6%).
 
-So I do not trust it. The wing cannot be the reason; something about when pilots fly each
-class must be. One guess is that pilots are slow in their first seasons on a new D, a dip
-the yearly trend in the model does not catch. Another is that the seasons a pilot flies D
-are the seasons they enter harder events. Whatever it is may touch the CCC figure too, in
-either direction. Comparing pilots of the same ranking instead puts C level with D
-(+0.6%, -0.4% to +1.6%), still not slower.
+On the final glide the D is faster again, 4.5% (+2.6% to +6.4%), but over the last fifth
+of the course, climbs included, the two come out level (+0.2%, -3.1% to +3.7%).
 
-Competition pilots seem to be voting the same way, though. D fell from 27% of entries in
-2023 to 14% in 2026, while C rose from 33% to 52%.
-
-So, carefully: a D should be a few percent faster than a modern C, and the data cannot
-find it. That is not the same as saying a C is faster.
+Competition pilots are voting the other way, though. D fell from 27% of entries in 2023
+to 14% in 2026, while C rose from 33% to 52%. For a pilot who can handle a D, that leaves
+about 5% on the table. Whether the D's demands are worth it is a question of risk, and
+the tracks show no clear difference there: 4 incident candidates in about 23,000 hours
+on D, 7 in about 53,000 on C.
 
 ## Verdict
 
 For an XC pilot the answer is short. In the part of a task I could measure, a CCC wing
-makes the same pilot about 1% faster than a D, and the data cannot rule out
-that it adds nothing at all. A season of flying is worth about as much. The price is
-passive safety: by the design of the class's own tests, by the account of the
-pilots who fly them, and in the tracks, where CCC wings show about three times the
-incident candidates per hour of C and D wings flown by pilots of the same ranking.
-As a way to get faster, buying one is mostly dumb.
+makes the same pilot about 3% faster than a D: about six minutes over 100 km. A D makes
+them about 5% faster than a C. Each step up the classes buys less speed than the one
+before, and the last step costs the most. The price is passive safety: by the design of
+the class's own tests, by the account of the pilots who fly them, and in the tracks,
+where CCC wings show about three times the incident candidates per hour of C and D
+wings flown by pilots of the same ranking. As a way to get faster, buying one is mostly
+dumb.
 
 One door stays open: leading alone, which I could not measure. The final glide, where a
-CCC wing's top speed is supposed to pay, I could, and the same pilot is no faster there on
-one. A pilot who flies big solo lines in strong air, with the skill to handle the wing, may get
-more than 1%. Nobody has shown it yet.
+CCC wing's top speed is supposed to pay, I could, and the same pilot gains little more
+there. A pilot who flies big solo lines in strong air, with the skill to handle the wing,
+may get more than 3%. Nobody has shown it yet.
 
 People are free to choose their own risks, and this sport has always had pilots flying
 wings that bite. That is not my complaint. My complaint is with the competition rules.
 
 Championships are flown on CCC wings, and at the top of Category 2 most pilots are on
 one too: 78% of entries from the top 300 in my data. Whatever the wing adds, it adds to
-everyone in those fields, so it cancels out. If everybody is 1% faster, nobody is. The
+everyone in those fields, so it cancels out. If everybody is 3% faster, nobody is. The
 extra risk does not cancel. Every pilot carries it in full. Lower down, in mixed fields,
 whatever the wing adds is an edge over the pilots who do not have one, which is why
 everyone feels they have to buy in to keep up. That is an arms race in the textbook sense: costly for
@@ -627,7 +652,7 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   `blog_charts.py` still computes and prints the theory ranges for checking the specs
   section, but no longer puts them in the chart data.
 - **No spoiler yet.** One option is to give the answer in one line at the end of section
-  1 ("Spoiler: about 1%"). Left out for now so section 2 can do the work.
+  1 ("Spoiler: about 3%"). Left out for now so section 2 can do the work.
 - **The last paragraph's numbers:** "a D wing almost always meant a two-liner" is 94% of
   D entries; "hundreds of pilots flew both" is 260 pilots registered on both D and CCC,
   180 of them timed on both. B wings are a real share of entries (about 8% of
@@ -798,3 +823,40 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   `vercel deploy --prod --yes --scope jaap-oosterbroeks-projects --cwd ~/data/jaap-para/site`.
   `vercel link` writes a `.env.local` with a token into that folder; it was deleted and
   `.vercelignore` keeps `.env*` out of any deploy.
+- **Joint pilot-and-task model, 2026-12-22 (Jaap: "D against C makes more sense, the post
+  is around what you gain not what you lose").** Jaap suspected C pilots fly different
+  competitions, and they do: 112 of 410 tasks had no CCC, holding 7,367 of 11,644 timed
+  C pilot-tasks; field median rank about 1,280 for C pilot-tasks, 875 for D, 631 for CCC.
+  The task-median ratio assumed every task's median pilot was equally good. The speed
+  numbers now come from `speed_model.fit_pilot_task_effects` (pilot and task effects
+  together on log speed, experience as log of 1 + earlier timed tasks, clustered by
+  pilot) via `scripts/joint_effects.py`, which writes
+  `~/data/jaap-para/speeds/joint_effects_report.md`. 27,368 timed pilot-tasks, 2,451
+  pilots, 409 tasks. CCC against D +3.0% (+1.7% to +4.3%); D against C +5.3% (+3.9% to
+  +6.8%); C against B +8.0% (+5.0% to +11.1%); twice the tasks +1.4% (+0.9% to +1.9%);
+  finishing +3.2 points (CCC over D), +3.4 (D over C). Robust to the experience term
+  (none, linear, season dummies: C -5.0% to -5.2%, CCC +3.0% to +3.2% against D) and to
+  mixed fields only. A yearly trend is not identified next to task effects, so the hero's
+  "one more season" bar became "twice the competition tasks behind you".
+  - Raw same-task gaps are task effects only (no pilot effects): CCC over D +9.2%, D over
+    C +11.0%, C over B +14.7%. The old raw +3.8% compared class medians of the
+    task-median ratio across all tasks, so it mixed the fields too.
+  - Same ranking: log speed on class and log ranking with task effects. Ranking
+    conversion uses the average of the D (3.9%) and CCC (1.7%) slopes per halving, 2.8%:
+    1,000 becomes 477 (348 to 653).
+  - Figures 1 and 2 use the task's typical pilot: the task level plus the median of
+    speed above task level over every timed pilot-task (`task_par` in `blog_charts.py`).
+    Figure 2: 123 of 177 above the diagonal; movers up 104 of 143 (mean +0.48 m/s),
+    movers down 19 of 34 (+0.11 m/s); 11 beyond 2 m/s. Figure 1's band medians: D over C
+    +4.5% to +12.8%, CCC over D +1.7% to +9.4%, smallest at the top.
+  - Figure 3 now shows the steps up (B to C, C to D, D to CCC).
+  - Final glide rerun with the same model on `final_glide.csv`: CCC against D speed +1.3%
+    (-0.3% to +2.9%), glide ratio +1.2% (-1.5% to +4.1%), last fifth +4.5% (+1.3% to
+    +7.8%); D against C final glide +4.5% (+2.6% to +6.4%), last fifth +0.2% (-3.1% to
+    +3.7%). The "at equal speed" glide ratio was not redone, so the post drops it.
+  - The post says once, in the answer and in EN-C, that an earlier version used the task
+    median and said about 1% and C faster than D. Take that out if the post is treated
+    as unpublished.
+  - Not redone with the joint model: placing in the field with land-outs counted (the
+    old +1.0% row) and the "land-outs counted" speed row; the finishing comparison
+    replaces them.
