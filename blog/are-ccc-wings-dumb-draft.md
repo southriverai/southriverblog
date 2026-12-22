@@ -387,6 +387,23 @@ In plain numbers: a pilot who flies 28 km/h on course on a C does about 29.5 km/
 and 30.4 km/h on a CCC. Over 100 km, the D saves about 11 minutes and the CCC about 6
 more.
 
+Does the gain depend on how good you are? Split the pilots by world ranking and compare
+each with themselves again, within their band.
+
+::: figure byrank
+**Figure 4. What each step up buys, by world ranking.** The same pilot's gain from a C
+to a D and from a D to a CCC, within bands of world ranking: 1 to 300, 300 to 1,000,
+1,000 to 3,000, and beyond 3,000. Each dot sits at the median ranking of the pilots who
+flew both wings in that band, with a 95% interval. A band is drawn only where at least
+10 pilots flew both.
+:::
+
+The step from C to D pays more the further down the ranking you are: about 4% for
+pilots in the top 300, 5% in the middle, and 8% beyond 3,000. The step from D to CCC is
+about 3% to 3.5% wherever it can be measured, and no larger at the top. Beyond 3,000,
+only two pilots flew both a D and a CCC, so there is nothing to show; at the very top,
+few pilots fly anything but a CCC, which is why the bands there are wide.
+
 | Way of measuring | D compared with C | CCC compared with D |
 | --- | --- | --- |
 | Raw: all pilots of each class on the same tasks | +11.0% | +9.2% |
@@ -499,7 +516,7 @@ per hour. These are candidates found by a computer, not confirmed incidents. I a
 checking each one by eye, and the counts may change.
 
 ::: figure incidents
-**Figure 4. Incident candidates per 1,000 hours flown.** Open circles: the raw rate.
+**Figure 5. Incident candidates per 1,000 hours flown.** Open circles: the raw rate.
 Filled dots with lines: adjusted for world ranking, with a 95% interval. Each class is
 compared with what pilots of its ranking show across all classes. B's interval runs off
 the right edge.
@@ -860,3 +877,14 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   - Not redone with the joint model: placing in the field with land-outs counted (the
     old +1.0% row) and the "land-outs counted" speed row; the finishing comparison
     replaces them.
+- **Figure 4, gain by world ranking, 2026-12-22 (Jaap: "given each ranking 10k to 1 what
+  you would gain from swapping from C to D, from D to CCC").** Class effects per ranking
+  band from `fit_pilot_task_effects(stratum=...)` (pilot and task effects shared across
+  bands), in `blog_charts.byrank_data`. The ranking is the one fetched with each event,
+  so a band's effect comes from pilots timed on both classes within that band. Bands 1
+  to 300, 300 to 1,000, 1,000 to 3,000, beyond 3,000; a band is drawn with at least 10
+  such pilots. C to D: +3.7% (+1.5% to +6.0%, 18 pilots), +5.1% (+3.5% to +6.8%, 72),
+  +5.5% (+3.7% to +7.2%, 83), +8.1% (+5.5% to +10.7%, 12). D to CCC: +2.9% (+1.4% to
+  +4.4%, 27), +3.6% (+2.2% to +5.1%, 73), +3.4% (+1.4% to +5.4%, 26); beyond 3,000 only 2
+  pilots, not drawn. Finer bands at the top (1 to 50, 50 to 150) had 1 to 6 such pilots,
+  too few. The incident figure became Figure 5.

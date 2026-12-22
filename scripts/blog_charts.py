@@ -19,6 +19,10 @@ from it. No pilot names or IDs go into the page: only ranks, speeds, counts and 
    the two classes on the same task (joint_effects.same_task_gaps) and the same pilot's
    gain from speed_model.fit_pilot_task_effects, with its 95% interval. Also the hero's
    bars: the D to CCC step and the gain from twice the competition tasks behind a pilot.
+5. byrank: the same pilot's gain from C to D and from D to CCC within bands of CIVL
+   ranking (class effects per band from speed_model.fit_pilot_task_effects with a
+   stratum), for bands where at least MIN_SWITCHERS pilots were timed on both classes.
+   Each band is placed at the median ranking of those pilots.
 4. incidents: per class, incident candidates per 1,000 hours, raw and adjusted for skill
    by indirect standardisation over CIVL ranking bands: a class's expected candidates are
    its hours in each band times the all-class rate of that band; the adjusted rate is
@@ -151,6 +155,47 @@ def both_data(rows: list[dict], fe: dict) -> list[list]:
             pts.append([round(d, 3), round(c, 3),
                         len(p["D two-liner"]), len(p["CCC"]), up])
     return pts
+
+
+RANK_EDGES = [1, 300, 1000, 3000, 10 ** 9]
+MIN_SWITCHERS = 10
+
+
+def rank_band(r: dict) -> str:
+    if not r["rank"]:
+        return "unranked"
+    for lo, hi in zip(RANK_EDGES, RANK_EDGES[1:]):
+        if lo <= r["rank"] < hi:
+            return f"{lo}-{hi}"
+    raise ValueError(f"rank {r['rank']} outside the bands")
+
+
+def byrank_data(rows: list[dict]) -> list[dict]:
+    """Per ranking band, the same pilot's gain for each step up, against a D."""
+    # A pilot's ranking is the one fetched with each event, so it can change between
+    # tasks; a band's effect comes from pilots timed on both classes within that band.
+    fe = fit_pilot_task_effects(rows, stratum=rank_band)
+    classes, ranks = defaultdict(set), defaultdict(list)
+    for r in rows:
+        if r["ratio"] and r["civl_id"] and r["rank"]:
+            classes[(r["civl_id"], rank_band(r))].add(r["group"])
+            ranks[(r["civl_id"], rank_band(r))].append(r["rank"])
+    out = []
+    for lower, upper, coef, sign in (("C", "D two-liner", "C", -1), ("D two-liner", "CCC", "CCC", 1)):
+        for lo, hi in zip(RANK_EDGES, RANK_EDGES[1:]):
+            band = f"{lo}-{hi}"
+            pilots = [k for k, cs in classes.items() if k[1] == band and {lower, upper} <= cs]
+            key = (coef, band)
+            if len(pilots) < MIN_SWITCHERS or key not in fe["effect"]:
+                print(f"byrank: {lower} to {upper}, ranked {band}: {len(pilots)} pilots on both, not drawn")
+                continue
+            b, se = sign * fe["effect"][key], fe["effect_se"][key]
+            out.append({"lower": lower, "upper": upper, "from": lo, "to": hi if hi < 10 ** 9 else None,
+                        "rank": round(statistics.median(statistics.median(ranks[k]) for k in pilots)),
+                        "adj": round(100 * (math.exp(b) - 1), 2),
+                        "lo": round(100 * (math.exp(b - 1.96 * se) - 1), 2),
+                        "hi": round(100 * (math.exp(b + 1.96 * se) - 1), 2), "pilots": len(pilots)})
+    return out
 
 
 STEPS = [("B", "C"), ("C", "D two-liner"), ("D two-liner", "CCC")]
@@ -286,6 +331,7 @@ def main() -> int:
     data = {"scatter": scatter_data(rows, fd), "both": both_data(rows, fd), "steps": steps,
             "hero": {"raw": ccc["raw"], "adj": ccc["adj"], "lo": ccc["lo"], "hi": ccc["hi"],
                      "exp": round(100 * (math.exp(fd["experience"] * math.log(2)) - 1), 2)},
+            "byrank": byrank_data(rows),
             "incidents": incident_data(data_root() / "incidents" / "flights.csv"),
             }
     theory_check = theory_ranges()  # for checking the specs section; not drawn
@@ -298,6 +344,7 @@ def main() -> int:
     print(f"wrote {len(blob):,} bytes of chart data into {page.name}")
     print("steps:", json.dumps(steps, indent=1))
     print("hero:", data["hero"])
+    print("byrank:", json.dumps(data["byrank"], indent=1))
     print("both: pilots", len(data["both"]),
           "faster on CCC", sum(1 for d, c, *_ in data["both"] if c > d))
     print("scatter points:", {g: len(v["rank"]) for g, v in data["scatter"].items()})

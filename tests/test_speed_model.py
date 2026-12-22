@@ -75,6 +75,16 @@ class JointModelTest(unittest.TestCase):
         self.assertAlmostEqual(fe["effect"]["D two-liner"], -C_EFFECT, delta=0.01)
         self.assertEqual(fe["effect"]["C"], 0.0)
 
+    def test_effects_by_stratum(self):
+        # Same effects in both strata here, so each stratum recovers them.
+        rows = invented_season()
+        fe = sm.fit_pilot_task_effects(rows, experience=False,
+                                       stratum=lambda r: "weak" if r["civl_id"][0] == "w" else "other")
+        self.assertAlmostEqual(fe["effect"][("CCC", "other")], CCC_EFFECT, delta=0.01)
+        self.assertAlmostEqual(fe["effect"][("C", "other")], C_EFFECT, delta=0.01)
+        self.assertNotIn(("CCC", "weak"), fe["effect"])  # weak pilots never fly CCC
+
+
 
 if __name__ == "__main__":
     unittest.main()

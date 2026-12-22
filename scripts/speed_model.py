@@ -214,7 +214,7 @@ def demean_two_way(v: list[float], a: list[str], b: list[str], tol: float = 1e-9
 
 
 def fit_pilot_task_effects(rows: list[dict], outcome=log_speed, base: str = BASE,
-                           experience: bool = True) -> dict:
+                           experience: bool = True, stratum=None) -> dict:
     """Pilot and task fixed effects together, by default on log on-course speed.
 
     The task median assumes every task's median pilot is equally good. It is not: C
@@ -231,7 +231,12 @@ def fit_pilot_task_effects(rows: list[dict], outcome=log_speed, base: str = BASE
     and are dropped, repeatedly. Standard errors are clustered by pilot.
 
     Also returns each task's and pilot's level, so a speed can be compared with what a
-    given pilot would fly on that task."""
+    given pilot would fly on that task.
+
+    With `stratum` (a function of a row returning a label, such as the pilot's ranking
+    band), each class gets one effect per stratum instead of one overall: effects are
+    keyed (class, stratum), still against `base`, and the pilot and task levels are
+    shared by all strata."""
     use = [r for r in rows if outcome(r) is not None and r["group"] in GROUPS and r["civl_id"]]
     if experience:
         by_p = defaultdict(list)
@@ -249,8 +254,14 @@ def fit_pilot_task_effects(rows: list[dict], outcome=log_speed, base: str = BASE
         use = keep
     if not use:
         raise ValueError("no pilot and task with more than one row")
-    fe_groups = [g for g in GROUPS if g != base]
-    xs = [[1.0 if r["group"] == g else 0.0 for g in fe_groups] +
+    if stratum is None:
+        fe_groups = [g for g in GROUPS if g != base]
+        key = lambda r: r["group"]  # noqa: E731
+    else:
+        strata = sorted({stratum(r) for r in use}, key=str)
+        fe_groups = [(g, st) for g in GROUPS if g != base for st in strata]
+        key = lambda r: (r["group"], stratum(r))  # noqa: E731
+    xs = [[1.0 if key(r) == g else 0.0 for g in fe_groups] +
           ([exp[id(r)]] if experience else []) for r in use]
     ys = [outcome(r) for r in use]
     pil, tsk = [r["civl_id"] for r in use], [r["task"] for r in use]
@@ -261,7 +272,7 @@ def fit_pilot_task_effects(rows: list[dict], outcome=log_speed, base: str = BASE
         raise ValueError("no pilot was seen on more than one class")
     beta, se = ols_clustered([[cols[i][j] for i in used] for j in range(len(ys))], yd, pil)
     coef = dict(zip(used, zip(beta, se)))
-    effect, effect_se = {base: 0.0}, {base: 0.0}
+    effect, effect_se = ({base: 0.0}, {base: 0.0}) if stratum is None else ({}, {})
     for i, g in enumerate(fe_groups):
         if i in coef:
             effect[g], effect_se[g] = coef[i]
