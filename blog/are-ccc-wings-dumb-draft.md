@@ -376,16 +376,11 @@ wing with the progress pilots made in the seasons before they moved up, and the 
 comparison leans on a ranking that is partly earned with the wing. Even so, every method
 lands between 0% and 3%. None finds a large gap.
 
-All of them sit at or below what the polars predicted, 1.4% to 3.6%, and the same-pilot
-figure sits at the bottom of that range. Theory and data roughly agree: the wing is a
-little faster, by a couple of percent at most.
-
 ::: figure speed
 **Figure 3. Speed by wing class, against a D.** Open circles: the raw gap
 between the pilots of each class. Filled dots with lines: the same pilot on each wing,
-with a 95% interval. Diamonds with lines: what the polars predict, over the range of
-days tried (for C, the two-liner Photon). The raw gap for B, far off to the left, is
-drawn at the edge with its number.
+with a 95% interval. The raw gap for B, far off to the left, is drawn at the edge with
+its number.
 :::
 
 Getting home tells the same story. The same pilot is a little more likely to finish on a
@@ -513,22 +508,21 @@ The same pilot was 4.1% faster on a C than on a D (interval +2.7% to +5.5%).
 Counting land-outs, the same pilot also placed higher on C: 9 places better in a field of
 100 (+6.8 to +11.6), and the gap holds among timed pilots only.
 
-That is the opposite of what the polars predict. A two-liner C should be about 4% slower
-than a D, a mostly three-line C about 6% slower. The data says 4% faster: about eight
-points between theory and measurement, where for CCC the two agreed.
+That is the opposite of what the wings should do. A C has a lower aspect ratio than a D,
+and most still have three lines; it should be a few percent slower, not 4% faster.
 
 So I do not trust it. The wing cannot be the reason; something about when pilots fly each
 class must be. One guess is that pilots are slow in their first seasons on a new D, a dip
 the yearly trend in the model does not catch. Another is that the seasons a pilot flies D
 are the seasons they enter harder events. Whatever it is may touch the CCC figure too, in
 either direction. Comparing pilots of the same ranking instead puts C level with D
-(+0.6%, -0.4% to +1.6%): closer to the theory, still above it.
+(+0.6%, -0.4% to +1.6%), still not slower.
 
 Competition pilots seem to be voting the same way, though. D fell from 27% of entries in
 2023 to 14% in 2026, while C rose from 33% to 52%.
 
-So, carefully: the theory says a D should be a few percent faster than a modern C, and
-the data cannot find it. That is not the same as saying a C is faster.
+So, carefully: a D should be a few percent faster than a modern C, and the data cannot
+find it. That is not the same as saying a C is faster.
 
 ## Verdict
 
@@ -625,6 +619,13 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   its centre. In m/s, 101 of 177 sit above the diagonal (99 in ratio terms), so the
   prose says 101. Of the 34 who moved down, 14 are above it; their mean gap is
   -0.002 m/s, so "no faster on the CCC" holds.
+- **Polars only in the specs section, 2026-12-22 (Jaap).** Removed every mention of polars
+  and the polar theory outside "What the specs say": the paragraph after the
+  speed table comparing the methods with the polar range, Figure 3's theory diamonds
+  (legend, tooltip, table column and caption), and the polar comparison in "What about
+  EN-C?", which now argues from aspect ratio and line count instead.
+  `blog_charts.py` still computes and prints the theory ranges for checking the specs
+  section, but no longer puts them in the chart data.
 - **No spoiler yet.** One option is to give the answer in one line at the end of section
   1 ("Spoiler: about 1%"). Left out for now so section 2 can do the work.
 - **The last paragraph's numbers:** "a D wing almost always meant a two-liner" is 94% of

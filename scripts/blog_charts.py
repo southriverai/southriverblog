@@ -256,7 +256,8 @@ def main() -> int:
     data = {"scatter": scatter_data(rows), "both": both_data(rows), "speed": speed,
             "trend": round(100 * (math.exp(fe["trend"]) - 1), 2),
             "incidents": incident_data(data_root() / "incidents" / "flights.csv"),
-            "theory": theory_ranges()}
+            }
+    theory_check = theory_ranges()  # for checking the specs section; not drawn
     blob = json.dumps(data, separators=(",", ":"))
     html = page.read_text(encoding="utf-8")
     pattern = re.compile(r'(<script type="application/json" id="chart-data">)(.*?)(</script>)', re.S)
@@ -270,7 +271,7 @@ def main() -> int:
           "faster on CCC", sum(1 for d, c, *_ in data["both"] if c > d))
     print("scatter points:", {g: len(v["rank"]) for g, v in data["scatter"].items()})
     print("incidents:", json.dumps(data["incidents"], indent=1))
-    print("theory:", json.dumps(data["theory"]))
+    print("theory (specs section):", json.dumps(theory_check))
     return 0
 
 
