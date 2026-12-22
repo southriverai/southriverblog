@@ -287,7 +287,7 @@ details.tv table{font-size:14px;margin-top:6px}
     <p>Turning a polar into cross-country speed is old glider-pilot arithmetic: climb in a thermal, glide to the next, and the average speed follows from the climb rate and the sink on the glide. I fitted each wing's polar through its measured point, with the paper's split of the sink into wing drag and pilot drag, and put every wing on the same day: 3 m/s thermals, circling sink 1.3 times the wing's minimum sink, and everyone gliding at 45 km/h, as a gaggle does.</p>
     <table class="stack"><thead><tr><th>Wing</th><th>Average speed</th><th>Compared with the Zeno 2</th></tr></thead><tbody><tr><td>Delta 4 (EN-C, mostly three-liner)</td><td>25.0 km/h</td><td>-6.4%</td></tr><tr><td>Photon (EN-C, two-liner)</td><td>25.7 km/h</td><td>-3.6%</td></tr><tr><td>Zeno 2 (EN-D, two-liner)</td><td>26.7 km/h</td><td></td></tr><tr><td>Enzo 3 (CCC), flights to 2023</td><td>27.3 km/h</td><td>+2.4%</td></tr><tr><td>Enzo 3 (CCC), flights from 2024</td><td>28.2 km/h</td><td>+5.8%</td></tr></tbody></table>
     <p>Change the day and the numbers move, but not the order. With thermals from 2.5 to 4 m/s and glides from 40 to 50 km/h, the Enzo 3 beats the Zeno 2 by 1.4% to 3.6% on the same kind of harness, and the Photon trails the Zeno 2 by 1.6% to 6.1%. Weak days spread the wings apart; strong days bring them together.</p>
-    <p>So the theory says a CCC wing should be about 2% to 3% faster than a two-liner D, a two-liner C about 4% slower and a mostly three-line C about 6% slower. Hold on to those numbers: the data agrees with one of them and not with another.</p>
+    <p>So the theory says a CCC wing should be about 2% to 3% faster than a D, a two-liner C about 4% slower and a mostly three-line C about 6% slower. Hold on to those numbers: the data agrees with one of them and not with another.</p>
     <details>
       <summary>Sources and assumptions</summary>
       <ul>
@@ -305,8 +305,8 @@ details.tv table{font-size:14px;margin-top:6px}
   <div class="body">
     <p class="drafted">Drafted 20 December 2026</p>
     <p>Start with who flies what. Competition pilots have a world ranking, kept by CIVL and built from their results: number 1 is the best competition pilot in the world, number 3,000 is a long way down. In the Category 2 competitions I looked at, from 2023 to 2026, the median CCC pilot was ranked 354. The median pilot on a D was ranked 1,156, and on a C, 1,708. Of the entries from the world's top 300, 78% were on CCC.</p>
-    <p>So the pilots on CCC wings are, first of all, better pilots. Put the classes side by side without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 3.8% faster than two-liner D pilots, and 80% of them made it to the end of the measured stretch, against 71% on two-liner D.</p>
-    <figure class="fig" id="fig-scatter"><figcaption>Figure 1. Speed against world ranking.</figcaption><div class="plot" data-chart="scatter" role="img" aria-label="Figure 1. Speed against world ranking."></div><p class="note">Every timed pilot-task on C, two-liner D and CCC, one dot each. Up is the pilot's speed on that task against the task's median pilot; right is a better world ranking. The lines are each class's median within ranking bands.</p></figure>
+    <p>So the pilots on CCC wings are, first of all, better pilots. Put the classes side by side without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 3.8% faster than D pilots, and 80% of them made it to the end of the measured stretch, against 71% on D.</p>
+    <figure class="fig" id="fig-scatter"><figcaption>Figure 1. Speed against world ranking.</figcaption><div class="plot" data-chart="scatter" role="img" aria-label="Figure 1. Speed against world ranking."></div><p class="note">Every timed pilot-task on C, D and CCC, one dot each. Up is the pilot's speed on that task against the task's median pilot; right is a better world ranking. The lines are each class's median within ranking bands.</p></figure>
     <p>The orange CCC cloud sits to the right, among the best-ranked pilots, which is most of why its dots sit high. Follow the lines and the gap shrinks. Among pilots of the same ranking, CCC pilots fly about 2% to 5% faster in the middle of the field, and no faster at the top, where the few top-ranked pilots on a C are the fastest of all.</p>
     <p>It is tempting to read that as the wing. It is mostly the pilots. Better pilots buy CCC wings; the wings do not make them better pilots. The fastest cyclists ride the most expensive bikes, and nobody concludes that the bike won the race.</p>
     <p>Correcting for the ranking is not enough either. The ranking is built from results, and results are earned partly with the wing, so a ranking correction quietly hands some of the credit back to the wing. And the rankings I have are today's, not the ones at each event. I needed a way to take the pilot out that does not lean on the ranking at all.</p>
@@ -335,8 +335,8 @@ details.tv table{font-size:14px;margin-top:6px}
     <p>Why competitions, when this post is for XC pilots? Because a competition is the only place where many pilots fly the same course on the same day. The weather, the route and the difficulty of the day are the same for everyone, so they drop out. Free flights cannot be lined up that cleanly.</p>
     <p>The results of these competitions are not open to automated reading, but the GPS tracks are: each task publishes a zip of everyone's IGC files. I downloaded them for the Category 2 events on Airtribune from 2023 to 2026. 103 events gave usable tasks: about 40,900 pilot-tasks from 3,150 pilots. From the tracks I rebuilt each task's course and followed every pilot along it.</p>
     <p>What I measured is speed over the middle of the course, from 30% to 80% of the way to goal. That leaves out the start, where everyone waits for the gate, and the final glide. Each pilot's speed is divided by the median pilot's speed on that task, so a fast day and a slow day count the same.</p>
-    <p>Then the step that matters. Hundreds of pilots in the data flew more than one class over these four seasons: 549 were timed on more than one, 177 on both a two-liner D and a CCC. Each of them is compared only with themselves.</p>
-    <figure class="fig" id="fig-both"><figcaption>Figure 2. The same pilots on both wings.</figcaption><div class="plot" data-chart="both" role="img" aria-label="Figure 2. The same pilots on both wings."></div><p class="note">One dot per pilot timed on both a two-liner D and a CCC: their average speed on each, against each task's median pilot. Above the diagonal means faster on the CCC.</p></figure>
+    <p>Then the step that matters. Hundreds of pilots in the data flew more than one class over these four seasons: 549 were timed on more than one, 177 on both a D and a CCC. Each of them is compared only with themselves.</p>
+    <figure class="fig" id="fig-both"><figcaption>Figure 2. The same pilots on both wings.</figcaption><div class="plot" data-chart="both" role="img" aria-label="Figure 2. The same pilots on both wings."></div><p class="note">One dot per pilot timed on both a D and a CCC: their average speed on each, against each task's median pilot. Above the diagonal means faster on the CCC.</p></figure>
     <p>99 of the 177 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the diagonal. And most of the pilots above it moved up from D to CCC, after seasons in which they also got better; the 34 who moved the other way were no faster on the CCC.</p>
     <p>Pilots get faster with experience, just under 1% a year in this data, and most pilots who flew both moved up from D to CCC rather than down. So that improvement is taken out too; otherwise the wing would get the credit for the pilot's progress.</p>
     <p>Last, the pilots who did not make it. 32% of pilot-tasks ended in a land-out before the end of the measured stretch, and a land-out has no speed. Leaving them out would compare each class on its good days only. So I also placed every pilot in every task, land-outs included, and repeated the comparison.</p>
@@ -357,12 +357,12 @@ details.tv table{font-size:14px;margin-top:6px}
   <div class="side"><div class="kicker">Section 4</div><h2>The answer: about 1%</h2></div>
   <div class="body">
     <p class="drafted">Drafted 20 December 2026</p>
-    <p>Compared with themselves, pilots were 0.9% faster on a CCC wing than on a two-liner D. The 95% interval runs from -0.5% to +2.3%: the data cannot rule out that the wing adds nothing at all.</p>
-    <p>In plain numbers: on a task where the median pilot of the field flies 29.5 km/h on course, a pilot of median skill does 27.6 km/h on a two-liner D and 27.9 km/h on a CCC. Over 100 km that is about two minutes in three and a half hours. A pilot in the top 10% goes from 31.4 to 31.7 km/h.</p>
-    <table class="stack"><thead><tr><th>Way of measuring</th><th>CCC compared with two-liner D</th></tr></thead><tbody><tr><td>Raw, no correction</td><td>+3.8%</td></tr><tr><td>Same pilot, yearly improvement taken out</td><td>+0.9% (-0.5% to +2.3%)</td></tr><tr><td>Same pilot, land-outs counted</td><td>+1.0% (-0.2% to +2.2%)</td></tr><tr><td>Same pilot, simple average, no improvement trend (177 pilots)</td><td>+2.7% (+0.7% to +4.8%)</td></tr><tr><td>Pilots of the same ranking</td><td>+2.6% (+1.6% to +3.6%)</td></tr></tbody></table>
+    <p>Compared with themselves, pilots were 0.9% faster on a CCC wing than on a D. The 95% interval runs from -0.5% to +2.3%: the data cannot rule out that the wing adds nothing at all.</p>
+    <p>In plain numbers: on a task where the median pilot of the field flies 29.5 km/h on course, a pilot of median skill does 27.6 km/h on a D and 27.9 km/h on a CCC. Over 100 km that is about two minutes in three and a half hours. A pilot in the top 10% goes from 31.4 to 31.7 km/h.</p>
+    <table class="stack"><thead><tr><th>Way of measuring</th><th>CCC compared with D</th></tr></thead><tbody><tr><td>Raw, no correction</td><td>+3.8%</td></tr><tr><td>Same pilot, yearly improvement taken out</td><td>+0.9% (-0.5% to +2.3%)</td></tr><tr><td>Same pilot, land-outs counted</td><td>+1.0% (-0.2% to +2.2%)</td></tr><tr><td>Same pilot, simple average, no improvement trend (177 pilots)</td><td>+2.7% (+0.7% to +4.8%)</td></tr><tr><td>Pilots of the same ranking</td><td>+2.6% (+1.6% to +3.6%)</td></tr></tbody></table>
     <p>The last two come out higher, and I think I know why. The simple average credits the wing with the progress pilots made in the seasons before they moved up, and the ranking comparison leans on a ranking that is partly earned with the wing. Even so, every method lands between 0% and 3%. None finds a large gap.</p>
     <p>All of them sit at or below what the polars predicted, 1.4% to 3.6%, and the same-pilot figure sits at the bottom of that range. Theory and data roughly agree: the wing is a little faster, by a couple of percent at most.</p>
-    <figure class="fig" id="fig-speed"><figcaption>Figure 3. Speed by wing class, against a two-liner D.</figcaption><div class="plot" data-chart="speed" role="img" aria-label="Figure 3. Speed by wing class, against a two-liner D."></div><p class="note">Open circles: the raw gap between the pilots of each class. Filled dots with lines: the same pilot on each wing, with a 95% interval. Diamonds with lines: what the polars predict, over the range of days tried (for C, the two-liner Photon).</p></figure>
+    <figure class="fig" id="fig-speed"><figcaption>Figure 3. Speed by wing class, against a D.</figcaption><div class="plot" data-chart="speed" role="img" aria-label="Figure 3. Speed by wing class, against a D."></div><p class="note">Open circles: the raw gap between the pilots of each class. Filled dots with lines: the same pilot on each wing, with a 95% interval. Diamonds with lines: what the polars predict, over the range of days tried (for C, the two-liner Photon).</p></figure>
     <p>Getting home tells the same story. The same pilot is a little more likely to finish on a CCC, +2.3 percentage points, but the interval runs from -0.2 to +4.9. Most of the higher finish rate of CCC pilots, 80% against 71%, is again the pilots.</p>
     <details>
       <summary>Outline notes for this section</summary>
@@ -436,8 +436,8 @@ details.tv table{font-size:14px;margin-top:6px}
     <p>That second point matters for this audience. A two-liner D, and now a two-liner C, are closer to a CCC wing than their letters suggest. Part of the question "are CCC wings dumb?" is really "are two-liners dumb?", and that reaches the wings XC pilots actually buy.</p>
     <p>The tracks can say something, though. A reserve throw and an unrecovered collapse end a flight the same way: the pilot stops flying forward and comes straight down. Searching the competition tracks for that, and counting the hours each class flew, gives a rate per hour. These are candidates found by a computer, not confirmed incidents. I am still checking each one by eye, and the counts may change.</p>
     <figure class="fig" id="fig-incidents"><figcaption>Figure 4. Incident candidates per 1,000 hours flown.</figcaption><div class="plot" data-chart="incidents" role="img" aria-label="Figure 4. Incident candidates per 1,000 hours flown."></div><p class="note">Open circles: the raw rate. Filled dots with lines: adjusted for world ranking, with a 95% interval. Each class is compared with what pilots of its ranking show across all classes.</p></figure>
-    <p>CCC wings showed 19 candidates in about 39,000 hours, two-liner D wings 4 in about 23,000. Per hour that is nearly three times the rate. Compared with two-liner D pilots of the same ranking, it is about two and a half times (95% interval 0.65 to 9.5). Counting only the clearest cases, the ones that start with a sudden plunge, it is 12 against 2: about three times, with an even wider interval. Four candidates on the D side is too few to rule out no difference, and far too few to see a 20% one.</p>
-    <p>Two-liner D wings are not the only fair comparison, though. Put C and two-liner D wings together, 11 candidates in about 76,000 hours, and CCC wings show about three times their rate at the same ranking (95% interval 1.2 to 8.6). That interval stays above one: it is the one result here that chance struggles to explain. It is still a count of candidates, not of checked incidents, and it rests on a few dozen flights.</p>
+    <p>CCC wings showed 19 candidates in about 39,000 hours, D wings 4 in about 23,000. Per hour that is nearly three times the rate. Compared with D pilots of the same ranking, it is about two and a half times (95% interval 0.65 to 9.5). Counting only the clearest cases, the ones that start with a sudden plunge, it is 12 against 2: about three times, with an even wider interval. Four candidates on the D side is too few to rule out no difference, and far too few to see a 20% one.</p>
+    <p>D wings are not the only fair comparison, though. Put C and D wings together, 11 candidates in about 76,000 hours, and CCC wings show about three times their rate at the same ranking (95% interval 1.2 to 8.6). That interval stays above one: it is the one result here that chance struggles to explain. It is still a count of candidates, not of checked incidents, and it rests on a few dozen flights.</p>
     <p>The highest rate is on B wings, flown by the least experienced pilots in these fields, and the ranking does not explain it away.</p>
     <details>
       <summary>Outline notes for this section</summary>
@@ -456,8 +456,8 @@ details.tv table{font-size:14px;margin-top:6px}
   <div class="body">
     <p class="drafted">Drafted 20 December 2026</p>
     <p>This is the result I did not expect, and for many readers it may be the most useful one.</p>
-    <p>The same pilot was 4.1% faster on a C than on a two-liner D (interval +2.7% to +5.5%). Counting land-outs, the same pilot also placed higher on C: 9 places better in a field of 100 (+6.8 to +11.6), and the gap holds among timed pilots only.</p>
-    <p>That is the opposite of what the polars predict. A two-liner C should be about 4% slower than a two-liner D, a mostly three-line C about 6% slower. The data says 4% faster: about eight points between theory and measurement, where for CCC the two agreed.</p>
+    <p>The same pilot was 4.1% faster on a C than on a D (interval +2.7% to +5.5%). Counting land-outs, the same pilot also placed higher on C: 9 places better in a field of 100 (+6.8 to +11.6), and the gap holds among timed pilots only.</p>
+    <p>That is the opposite of what the polars predict. A two-liner C should be about 4% slower than a D, a mostly three-line C about 6% slower. The data says 4% faster: about eight points between theory and measurement, where for CCC the two agreed.</p>
     <p>So I do not trust it. The wing cannot be the reason; something about when pilots fly each class must be. One guess is that pilots are slow in their first seasons on a new D, a dip the yearly trend in the model does not catch. Another is that the seasons a pilot flies D are the seasons they enter harder events. Whatever it is may touch the CCC figure too, in either direction. Comparing pilots of the same ranking instead puts C level with D (+0.6%, -0.4% to +1.6%): closer to the theory, still above it.</p>
     <p>Competition pilots seem to be voting the same way, though. D fell from 27% of entries in 2023 to 14% in 2026, while C rose from 33% to 52%.</p>
     <p>So, carefully: the theory says a D should be a few percent faster than a modern C, and the data cannot find it. That is not the same as saying a C is faster.</p>
@@ -481,7 +481,7 @@ details.tv table{font-size:14px;margin-top:6px}
   <div class="side"><div class="kicker">Section 9</div><h2>Verdict</h2></div>
   <div class="body">
     <p class="drafted">Drafted 20 December 2026, built on the arms-race point</p>
-    <p>For an XC pilot the answer is short. In the part of a task I could measure, a CCC wing makes the same pilot about 1% faster than a two-liner D, and the data cannot rule out that it adds nothing at all. A season of flying is worth about as much. The price is passive safety: by the design of the class's own tests, by the account of the pilots who fly them, and in the tracks, where CCC wings show about three times the incident candidates per hour of C and two-liner D wings flown by pilots of the same ranking. As a way to get faster, buying one is mostly dumb.</p>
+    <p>For an XC pilot the answer is short. In the part of a task I could measure, a CCC wing makes the same pilot about 1% faster than a D, and the data cannot rule out that it adds nothing at all. A season of flying is worth about as much. The price is passive safety: by the design of the class's own tests, by the account of the pilots who fly them, and in the tracks, where CCC wings show about three times the incident candidates per hour of C and D wings flown by pilots of the same ranking. As a way to get faster, buying one is mostly dumb.</p>
     <p>One door stays open: leading alone and the final glide, which I could not measure. A pilot who flies big solo lines in strong air, with the skill to handle the wing, may get more than 1%. Nobody has shown it yet.</p>
     <p>People are free to choose their own risks, and this sport has always had pilots flying wings that bite. That is not my complaint. My complaint is with the competition rules.</p>
     <p>Championships are flown on CCC wings, and at the top of Category 2 most pilots are on one too: 78% of entries from the top 300 in my data. Whatever the wing adds, it adds to everyone in those fields, so it cancels out. If everybody is 1% faster, nobody is. The extra risk does not cancel. Every pilot carries it in full. Lower down, in mixed fields, whatever the wing adds is an edge over the pilots who do not have one, which is why everyone feels they have to buy in to keep up. That is an arms race in the textbook sense: costly for each pilot, pointless for the field.</p>
@@ -569,7 +569,7 @@ details.tv table{font-size:14px;margin-top:6px}
   if (!D.speed) return;
   const NS = "http://www.w3.org/2000/svg";
   const COL = {"C": "var(--c-c)", "D two-liner": "var(--c-d)", "CCC": "var(--c-ccc)"};
-  const NAME = {"B": "B", "C": "C", "D two-liner": "Two-liner D", "CCC": "CCC"};
+  const NAME = {"B": "B", "C": "C", "D two-liner": "D", "CCC": "CCC"};
   const pct = (x, d = 1) => (x > 0 ? "+" : "") + x.toFixed(d) + "%";
   const n = x => Math.round(x).toLocaleString("en");
   const vs = r => r === 1 ? "the median" : pct((r - 1) * 100) ;
@@ -667,14 +667,14 @@ details.tv table{font-size:14px;margin-top:6px}
     for (const e of ends) el("text", {x: e.x, y: e.y, class: "lab"}, s, NAME[e.g]);
     legend(host, ["C", "D two-liner", "CCC"].map(g => [swatch(COL[g]), `${NAME[g]} (${n(D.scatter[g].rank.length)})`]));
     const bins = [...new Set(["C", "D two-liner", "CCC"].flatMap(g => D.scatter[g].median.map(b => b[0])))].sort((a, b) => b - a);
-    tableView(host, ["Ranked around", "C", "Two-liner D", "CCC"], bins.map(r => [n(r), ...["C", "D two-liner", "CCC"].map(g => {
+    tableView(host, ["Ranked around", "C", "D", "CCC"], bins.map(r => [n(r), ...["C", "D two-liner", "CCC"].map(g => {
       const b = D.scatter[g].median.find(x => x[0] === r); return b ? `${vs(b[1])} (${n(b[2])})` : "";
     })]));
     const note = host.closest("figure").querySelector(".note");
     if (off && !note.dataset.off) { note.dataset.off = off; note.append(` Not shown: ${n(off)} pilot-tasks outside the plotted range (below -40%, above +30%, or ranked below 20,000).`); }
   }
 
-  // Figure 2: pilots timed on both two-liner D and CCC.
+  // Figure 2: pilots timed on both D (two-liner) and CCC.
   function both(host) {
     const pts = D.both, W = Math.min(720, Math.max(320, host.clientWidth));
     const side = Math.min(W - 90, 430), m = {l: 66, t: 10, b: 46}, H = side + m.t + m.b, ox = m.l + Math.max(0, (W - m.l - side - 10) / 2);
@@ -692,16 +692,16 @@ details.tv table{font-size:14px;margin-top:6px}
     }
     el("line", {x1: X(a), y1: Y(a), x2: X(b), y2: Y(b), class: "diag"}, s);
     el("text", {x: ox + 10, y: m.t + 18, class: "lab"}, s, "Faster on CCC");
-    el("text", {x: ox + side - 10, y: m.t + side - 10, class: "lab", "text-anchor": "end"}, s, "Faster on two-liner D");
-    el("text", {x: ox + side / 2, y: H - 6, "text-anchor": "middle"}, s, "On a two-liner D: speed against the task median");
+    el("text", {x: ox + side - 10, y: m.t + side - 10, class: "lab", "text-anchor": "end"}, s, "Faster on D");
+    el("text", {x: ox + side / 2, y: H - 6, "text-anchor": "middle"}, s, "On a D: speed against the task median");
     el("text", {x: ox - 50, y: m.t + side / 2, "text-anchor": "middle", transform: `rotate(-90 ${ox - 50} ${m.t + side / 2})`}, s, "On a CCC: speed against the task median");
     for (const p of pts) {
       el("circle", {cx: X(p[0]), cy: Y(p[1]), r: 4.5, class: "dot"}, s);
       hover(el("circle", {cx: X(p[0]), cy: Y(p[1]), r: 10, class: "hit"}, s),
-        `Two-liner D: ${vs(p[0])} over ${p[2]} task${p[2] > 1 ? "s" : ""}<br>CCC: ${vs(p[1])} over ${p[3]} task${p[3] > 1 ? "s" : ""}`);
+        `D: ${vs(p[0])} over ${p[2]} task${p[2] > 1 ? "s" : ""}<br>CCC: ${vs(p[1])} over ${p[3]} task${p[3] > 1 ? "s" : ""}`);
     }
     const up = pts.filter(p => p[1] > p[0]).length;
-    tableView(host, ["Pilot", "Two-liner D", "Tasks", "CCC", "Tasks"],
+    tableView(host, ["Pilot", "D", "Tasks", "CCC", "Tasks"],
       [...pts].sort((x, y) => (y[1] - y[0]) - (x[1] - x[0])).map((p, i) => [i + 1, vs(p[0]), p[2], vs(p[1]), p[3]])
         .concat([[`Faster on CCC: ${up} of ${pts.length}`, "", "", "", ""]]));
   }
@@ -752,7 +752,7 @@ details.tv table{font-size:14px;margin-top:6px}
     const lo = Math.min(...D.speed.map(r => Math.min(r.raw, r.lo)), T.C.lo), hi = Math.max(...D.speed.map(r => Math.max(r.raw, r.hi)), T.CCC.hi);
     const min = Math.floor(lo / 4) * 4, max = Math.ceil(hi / 4) * 4, ticks = [];
     for (let t = min; t <= max; t += 4) ticks.push(t);
-    dots(host, rows, {min, max, ticks, ref: 0, fmt: t => t === 0 ? "0" : pct(t, 0), axis: "Speed against a two-liner D"});
+    dots(host, rows, {min, max, ticks, ref: 0, fmt: t => t === 0 ? "0" : pct(t, 0), axis: "Speed against a D"});
     legend(host, [[glyph.raw, "Raw gap between pilots"], [glyph.adj, "Same pilot, 95% interval"], [glyph.th, "Theory from polars"]]);
     tableView(host, ["Class", "Raw gap", "Same pilot (95% interval)", "Theory (range)", "Timed pilot-tasks"],
       D.speed.map(r => [NAME[r.cls], r.cls === "D two-liner" ? "reference" : pct(r.raw), r.cls === "D two-liner" ? "reference" : `${pct(r.adj)} (${pct(r.lo)} to ${pct(r.hi)})`,

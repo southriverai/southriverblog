@@ -270,7 +270,7 @@ and glides from 40 to 50 km/h, the Enzo 3 beats the Zeno 2 by 1.4% to 3.6% on th
 kind of harness, and the Photon trails the Zeno 2 by 1.6% to 6.1%. Weak days spread the
 wings apart; strong days bring them together.
 
-So the theory says a CCC wing should be about 2% to 3% faster than a two-liner D, a
+So the theory says a CCC wing should be about 2% to 3% faster than a D, a
 two-liner C about 4% slower and a mostly three-line C about 6% slower. Hold on to those
 numbers: the data agrees with one of them and not with another.
 
@@ -284,11 +284,11 @@ C, 1,708. Of the entries from the world's top 300, 78% were on CCC.
 
 So the pilots on CCC wings are, first of all, better pilots. Put the classes side by side
 without correcting for that and CCC looks good. On the same tasks, CCC pilots flew 3.8%
-faster than two-liner D pilots, and 80% of them made it to the end of the measured
-stretch, against 71% on two-liner D.
+faster than D pilots, and 80% of them made it to the end of the measured
+stretch, against 71% on D.
 
 ::: figure scatter
-**Figure 1. Speed against world ranking.** Every timed pilot-task on C, two-liner D and
+**Figure 1. Speed against world ranking.** Every timed pilot-task on C, D and
 CCC, one dot each. Up is the pilot's speed on that task against the task's median pilot;
 right is a better world ranking. The lines are each class's median within ranking bands.
 :::
@@ -326,11 +326,11 @@ Each pilot's speed is divided by the median pilot's speed on that task, so a fas
 and a slow day count the same.
 
 Then the step that matters. Hundreds of pilots in the data flew more than one class over
-these four seasons: 549 were timed on more than one, 177 on both a two-liner D and a CCC.
+these four seasons: 549 were timed on more than one, 177 on both a D and a CCC.
 Each of them is compared only with themselves.
 
 ::: figure both
-**Figure 2. The same pilots on both wings.** One dot per pilot timed on both a two-liner D
+**Figure 2. The same pilots on both wings.** One dot per pilot timed on both a D
 and a CCC: their average speed on each, against each task's median pilot. Above the
 diagonal means faster on the CCC.
 :::
@@ -350,16 +350,16 @@ included, and repeated the comparison.
 
 ## The answer: about 1%
 
-Compared with themselves, pilots were 0.9% faster on a CCC wing than on a two-liner D.
+Compared with themselves, pilots were 0.9% faster on a CCC wing than on a D.
 The 95% interval runs from -0.5% to +2.3%: the data cannot rule out that the wing adds
 nothing at all.
 
 In plain numbers: on a task where the median pilot of the field flies 29.5 km/h on
-course, a pilot of median skill does 27.6 km/h on a two-liner D and 27.9 km/h on a CCC.
+course, a pilot of median skill does 27.6 km/h on a D and 27.9 km/h on a CCC.
 Over 100 km that is about two minutes in three and a half hours. A pilot in the
 top 10% goes from 31.4 to 31.7 km/h.
 
-| Way of measuring | CCC compared with two-liner D |
+| Way of measuring | CCC compared with D |
 | --- | --- |
 | Raw, no correction | +3.8% |
 | Same pilot, yearly improvement taken out | +0.9% (-0.5% to +2.3%) |
@@ -377,7 +377,7 @@ figure sits at the bottom of that range. Theory and data roughly agree: the wing
 little faster, by a couple of percent at most.
 
 ::: figure speed
-**Figure 3. Speed by wing class, against a two-liner D.** Open circles: the raw gap
+**Figure 3. Speed by wing class, against a D.** Open circles: the raw gap
 between the pilots of each class. Filled dots with lines: the same pilot on each wing,
 with a 95% interval. Diamonds with lines: what the polars predict, over the range of
 days tried (for C, the two-liner Photon).
@@ -468,14 +468,14 @@ Filled dots with lines: adjusted for world ranking, with a 95% interval. Each cl
 compared with what pilots of its ranking show across all classes.
 :::
 
-CCC wings showed 19 candidates in about 39,000 hours, two-liner D wings 4 in about
-23,000. Per hour that is nearly three times the rate. Compared with two-liner D pilots of
+CCC wings showed 19 candidates in about 39,000 hours, D wings 4 in about
+23,000. Per hour that is nearly three times the rate. Compared with D pilots of
 the same ranking, it is about two and a half times (95% interval 0.65 to 9.5). Counting
 only the clearest cases, the ones that start with a sudden plunge, it is 12 against 2:
 about three times, with an even wider interval. Four candidates on the D side is too few
 to rule out no difference, and far too few to see a 20% one.
 
-Two-liner D wings are not the only fair comparison, though. Put C and two-liner D wings
+D wings are not the only fair comparison, though. Put C and D wings
 together, 11 candidates in about 76,000 hours, and CCC wings show about three times
 their rate at the same ranking (95% interval 1.2 to 8.6). That interval stays above one:
 it is the one result here that chance struggles to explain. It is still a count of
@@ -488,12 +488,12 @@ and the ranking does not explain it away.
 
 This is the result I did not expect, and for many readers it may be the most useful one.
 
-The same pilot was 4.1% faster on a C than on a two-liner D (interval +2.7% to +5.5%).
+The same pilot was 4.1% faster on a C than on a D (interval +2.7% to +5.5%).
 Counting land-outs, the same pilot also placed higher on C: 9 places better in a field of
 100 (+6.8 to +11.6), and the gap holds among timed pilots only.
 
 That is the opposite of what the polars predict. A two-liner C should be about 4% slower
-than a two-liner D, a mostly three-line C about 6% slower. The data says 4% faster: about eight
+than a D, a mostly three-line C about 6% slower. The data says 4% faster: about eight
 points between theory and measurement, where for CCC the two agreed.
 
 So I do not trust it. The wing cannot be the reason; something about when pilots fly each
@@ -512,11 +512,11 @@ the data cannot find it. That is not the same as saying a C is faster.
 ## Verdict
 
 For an XC pilot the answer is short. In the part of a task I could measure, a CCC wing
-makes the same pilot about 1% faster than a two-liner D, and the data cannot rule out
+makes the same pilot about 1% faster than a D, and the data cannot rule out
 that it adds nothing at all. A season of flying is worth about as much. The price is
 passive safety: by the design of the class's own tests, by the account of the
 pilots who fly them, and in the tracks, where CCC wings show about three times the
-incident candidates per hour of C and two-liner D wings flown by pilots of the same ranking.
+incident candidates per hour of C and D wings flown by pilots of the same ranking.
 As a way to get faster, buying one is mostly dumb.
 
 One door stays open: leading alone and the final glide, which I could not measure. A
@@ -583,6 +583,11 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   2026-12-20 14:50): D two-liner 7,044 pilot-tasks, D three-liner 113, D lines unknown
   261; 113 of 7,418 is 1.5%. The speed model still fits three-liner D as its own group
   (+0.1%, -8.1% to +9.1%); the post just does not show it.
+- **Plain "D" after the note (2026-12-22):** every class mention of "two-liner D" after
+  "A note on D" now reads "D", in the prose, the tables, the figure captions and the chart
+  labels. "Two-liner" stays where it describes construction: the history, the pilots'
+  quotes, the specs tables, two-liner C, and the DHV passage. The opening section and
+  the hero bars above the note keep "two-liner D".
 - **No spoiler yet.** One option is to give the answer in one line at the end of section
   1 ("Spoiler: about 1%"). Left out for now so section 2 can do the work.
 - **The last paragraph's numbers:** "a D wing almost always meant a two-liner" is 94% of
