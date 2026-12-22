@@ -50,9 +50,17 @@ So the question of this post is narrow. Take the same pilot, on the same course,
 same day. Put them on a CCC wing instead of a two-liner EN-D. How much faster are they?
 
 Why two-liner D, when most readers fly B or C? Because that is what the data can
-compare. In the competitions I measured, a D wing almost always meant a two-liner, and
-hundreds of pilots flew both a two-liner D and a CCC. That makes it the cleanest
-comparison there is. The C numbers come later, and they are the most surprising part.
+compare: hundreds of pilots flew both a two-liner D and a CCC. That makes it the
+cleanest comparison there is. The C numbers come later, and they are the most surprising
+part.
+
+## A note on "D"
+
+In this post, D means a two-liner EN-D. That is not a shortcut: in the competitions I
+measured, almost nobody flew a three-line D any more. Of about 7,400 pilot-tasks on a D
+wing, 113 were on a three-liner, 1.5%, and for 261 more I could not tell which. That is
+too few to say anything about, so three-liner Ds get no line of their own in the charts
+or tables. Wherever you read D below, picture a two-liner.
 
 ## What CCC wings are for
 
@@ -571,6 +579,10 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   fly them say" between the disclaimer and section 1. This draft's opening scene works
   better straight after the disclaimer, as the hook, with those two sections after it.
   The jargon box already points forward ("more on what it is for in the next section").
+- **"A note on D" (added 2026-12-22):** from `speeds/track_speeds_report.md` (written
+  2026-12-20 14:50): D two-liner 7,044 pilot-tasks, D three-liner 113, D lines unknown
+  261; 113 of 7,418 is 1.5%. The speed model still fits three-liner D as its own group
+  (+0.1%, -8.1% to +9.1%); the post just does not show it.
 - **No spoiler yet.** One option is to give the answer in one line at the end of section
   1 ("Spoiler: about 1%"). Left out for now so section 2 can do the work.
 - **The last paragraph's numbers:** "a D wing almost always meant a two-liner" is 94% of

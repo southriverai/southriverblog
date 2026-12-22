@@ -28,6 +28,7 @@ from pathlib import Path
 # Draft heading (start of it) -> section id in the page, in page order.
 SECTIONS = [
     ("The question", "s1"),
+    ('A note on "D"', "dnote"),
     ("What CCC wings are for", "purpose"),
     ("What the pilots who fly them say", "pilots"),
     ("What the specs say", "specs"),

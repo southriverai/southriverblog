@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import data_root  # noqa: E402
 
 KEEP_DETAILS = "Sources and assumptions"
-NAV = {"1 Question": "The question", "What CCC is for": "What CCC is for",
+NAV = {"1 Question": "The question", "Note on D": "A note on D", "What CCC is for": "What CCC is for",
        "2 The lie": "Fast pilots", "3 Method": "Method", "4 About 1%": "About 1%",
        "5 Limits": "Limits", "6 Why anyway": "Why anyway", "7 Safety": "Safety",
        "8 EN-C": "EN-C", "9 Verdict": "Verdict"}
