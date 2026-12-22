@@ -16,6 +16,7 @@ and they read and write the folders below.
 | `speeds/track_speeds.csv` | One row per pilot per task, from the tracks: CIVL ID, pilot name (as registered), glider class and model, rebuilt course length, `outcome` (`timed`, or `landed_out` before 80% of the course), how far the pilot got (`reached_frac`, `reached_km`), and for timed pilots the on-course speed and speed relative to the task median | `poetry run python scripts/track_speeds.py --all` |
 | `speeds/track_speeds.log.tsv` | What happened to each task archive: analysed (with tracks dropped and cleaned), or why it was skipped | Same command |
 | `speeds/track_speeds_report.md` | Speed by class: raw, per pilot, skill-adjusted km/h, land-outs counted, ranking places from switching, by CIVL ranking, within pilot, and the code that computes it | `poetry run python scripts/speed_model.py` |
+| `speeds/final_glide.csv`, `speeds/final_glide.log.tsv`, `speeds/final_glide_report.md` | One row per pilot-task that reached 80% of the course: whether it has a final glide or why not, and the glide's length, height lost, time, speed and glide ratio and the time from 80% to goal; the log of tasks and pilots left out; the final glide report by class | `poetry run python scripts/final_glide.py`, after `track_speeds.py` and `build_tracks_alt.py` |
 | `reference/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not. Not in git, so Time Machine is its only history; versions up to 2026-12-20 are in the repo's git history | By hand |
 | `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC | `poetry run python scripts/speed_plots.py` |
 | `igc/` | Every task's track archive exactly as Airtribune serves it (538 archives, 8.6 GB), never changed: one IGC file per pilot with 1 Hz fixes, both altitudes and all headers. Everything else built from tracks is rebuilt from here offline | `poetry run python scripts/fetch_igc.py --all` |
@@ -165,6 +166,66 @@ The same pilot put on each wing, on a task whose median pilot flies 29.5 km/h:
   matching); a misread of a few kilometres is not caught.
 - **Cleaning without altitude.** A vehicle ride that never reaches 80 km/h is not
   caught, and a landing is found by the pilot standing still, not by height.
+
+## Final glide from tracks (2023 to 2026, Category 2)
+
+The speed analysis times the middle of the course and leaves the final glide out, where a
+CCC wing's speed at full bar should count most. `scripts/final_glide.py` measures the end
+of the course for every pilot who reached goal, on the same rebuilt courses and pilots as
+`track_speeds.csv`.
+
+**Method.** Arrival is the first fix, after the pilot passed 80% of the course, within
+1.5 km of the rebuilt goal, read on the 2 s tracks with altitude. The final glide starts
+at the top of the last climb of 150 m or more before arrival; a smaller bump taken on the
+way is part of the glide. Per glide: length along the track, height lost, time, speed and
+glide ratio over the ground. Each is divided by the task's median, so the day's wind and
+air drop out, and classes are compared with the per-pilot model of the speed report. The
+final stretch, 80% of the course to arrival with its thermals, is timed too.
+
+**Coverage.** 27,936 pilot-tasks reached 80% of the course in 410 tasks. 15,494 of them
+have a measured final glide, from 2,439 pilots. The others did not reach goal (11% of CCC,
+17% of C and two-liner D), thermalled to within 3 km of goal (20% to 23% in every class), or
+had altitude that jumps during the glide or an implausible glide (5% of C, 7% of CCC and 11%
+of two-liner D).
+
+**Results.** The full numbers are in `speeds/final_glide_report.md` in the data folder.
+
+| Same pilot, CCC compared with | Two-liner D | C |
+| --- | --- | --- |
+| On-course speed, 30% to 80% (speed report) | +0.9% (-0.5% to +2.3%) | -3.1% (-4.5% to -1.6%) |
+| Final glide speed | **+0.1% (-1.6% to +1.8%)** | -1.9% (-3.6% to -0.2%) |
+| Final glide ratio over the ground | +0.7% (-1.9% to +3.4%) | -0.9% (-3.5% to +1.7%) |
+| Final glide ratio at the same glide speed | +0.7% (-1.8% to +3.3%) | -1.6% (-4.1% to +0.9%) |
+| Final glide length (how far out it starts) | +1.2% (-2.9% to +5.4%) | +0.8% (-3.3% to +5.0%) |
+| Final stretch, 80% to goal, thermals included | +4.0% (+0.7% to +7.5%) | -2.4% (-6.0% to +1.3%) |
+
+Raw, before taking the pilots out, the median CCC final glide is 51.8 km/h at a glide
+ratio of 11.9, against 49.2 km/h and 11.6 on two-liner D and 46.2 km/h and 11.2 on C.
+
+- **On the final glide itself a CCC wing makes the same pilot no faster than a two-liner
+  D: +0.1%, between -1.6% and +1.8%.** On the median final glide of 10.3 minutes that is
+  1 second (-10 to +11). The raw 5% gap is the pilots, as on course.
+- **Nor does it glide further.** Glide ratio over the ground is +0.7% (-1.9% to +3.4%),
+  and the same at equal glide speed, so pilots are not trading a better polar for speed.
+  CCC pilots start the final glide no further out and use no less height.
+- **The last fifth of the course is where CCC pulls ahead of two-liner D**: +4.0% (+0.7%
+  to +7.5%), about 75 seconds on a median 32-minute stretch, and +6.9% among pilots with a
+  measured glide. Since the glide itself is level, that gain is in the climbs and glides
+  before it. It is against two-liner D only: C is as fast there (+6.6% against two-liner
+  D) and CCC against C is -2.4% (-6.0% to +1.3%), the same unexplained C edge as on course.
+
+**Caveats.**
+
+- **Goal pilots only.** CCC pilots reach goal more often; the per-pilot model takes out
+  the pilot, not which days each pilot made goal.
+- **Glide ratio over the ground, not through the air.** Wind and lift or sink along the
+  line are in it; dividing by the task median removes the day, not each pilot's luck on
+  their line.
+- **Rebuilt goal.** Arrival is at a 1.5 km circle around the densest landing cluster, not
+  the real goal line, the same for every pilot of a task.
+- **A last climb of 150 m.** A pilot who tops up with a smaller climb on the way keeps it
+  in the glide; one who takes a bigger one late starts a short glide, and glides under
+  3 km are left out.
 
 ## Incidents from tracks (2023 to 2026, Category 2)
 

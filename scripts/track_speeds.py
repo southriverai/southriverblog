@@ -214,6 +214,7 @@ def analyse_task(tracks: dict[str, list]) -> tuple[dict | None, str]:
             best = res
     if best is None:
         return None, reasons[0]
+    best["lat0"] = lat0
     return best, ""
 
 
@@ -252,7 +253,7 @@ def course_from_goal(pts, plen, longest, ends, goal) -> tuple[dict | None, str]:
         t1, t2 = time_at(prog, m_from), time_at(prog, m_to)
         speed = ((m_to - m_from) / (t2 - t1) * 3.6
                  if t1 is not None and t2 is not None and t2 > t1 else None)
-        pilots[n] = {"reached_frac": reached / cum[-1], "speed_kmh": speed}
+        pilots[n] = {"reached_frac": reached / cum[-1], "speed_kmh": speed, "t_to": t2}
     # A speed no paraglider flies means this pilot's progress was misread. Drop the pilot
     # from the task (not counted as a land-out either); the task log reports how many.
     dropped = [n for n, v in pilots.items() if v["speed_kmh"] and v["speed_kmh"] > MAX_ON_COURSE_KMH]
@@ -266,8 +267,10 @@ def course_from_goal(pts, plen, longest, ends, goal) -> tuple[dict | None, str]:
         return None, f"median speed {med:.1f} km/h is implausible"
     for v in pilots.values():
         v["speed_ratio"] = v["speed_kmh"] / med if v["speed_kmh"] else None
+    # goal (local metres) and each pilot's t_to (time at PROGRESS_TO) are for
+    # final_glide.py, which measures the stretch from there to goal.
     return {"route_km": cum[-1] / 1000, "goal_count": len(in_goal), "median_kmh": med,
-            "pilots": pilots, "dropped": len(dropped)}, ""
+            "pilots": pilots, "dropped": len(dropped), "goal": goal}, ""
 
 
 # ---------- collection ----------

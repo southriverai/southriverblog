@@ -32,6 +32,7 @@ scripts read and write there by default, so they need no path arguments.
 | Download every task's raw track archive (kept unchanged in `igc/`) | `poetry run python scripts/fetch_igc.py --all` |
 | Clean the kept tracks and measure on-course speed (one process per CPU) | `poetry run python scripts/track_speeds.py --all` |
 | Speed comparison report | `poetry run python scripts/speed_model.py` |
+| Final glide by class (needs the speeds and the altitude tracks) | `poetry run python scripts/final_glide.py` |
 | Point clouds | `poetry run python scripts/speed_plots.py` |
 | Parse the kept archives into tracks with altitude | `poetry run python scripts/build_tracks_alt.py` |
 | Hours flown and incident candidates per pilot-task | `poetry run python scripts/incidents.py` |
