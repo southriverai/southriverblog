@@ -290,7 +290,8 @@ stretch, against 71% on D.
 ::: figure scatter
 **Figure 1. Speed against world ranking.** Every timed pilot-task on C, D and
 CCC, one dot each. Up is the pilot's speed on that task against the task's median pilot;
-right is a better world ranking. The lines are each class's median within ranking bands.
+right is a better world ranking. The lines are each class's median within ranking bands,
+drawn where a band holds at least 100 pilot-tasks.
 :::
 
 The orange CCC cloud sits to the right, among the best-ranked pilots, which is most of
@@ -332,7 +333,8 @@ Each of them is compared only with themselves.
 ::: figure both
 **Figure 2. The same pilots on both wings.** One dot per pilot timed on both a D
 and a CCC: their average speed on each, against each task's median pilot. Above the
-diagonal means faster on the CCC.
+diagonal means faster on the CCC. Orange: pilots who flew D first and moved up to CCC.
+Blue: pilots who flew CCC first and moved to D.
 :::
 
 99 of the 177 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the
@@ -380,7 +382,8 @@ little faster, by a couple of percent at most.
 **Figure 3. Speed by wing class, against a D.** Open circles: the raw gap
 between the pilots of each class. Filled dots with lines: the same pilot on each wing,
 with a 95% interval. Diamonds with lines: what the polars predict, over the range of
-days tried (for C, the two-liner Photon).
+days tried (for C, the two-liner Photon). The raw gap for B, far off to the left, is
+drawn at the edge with its number.
 :::
 
 Getting home tells the same story. The same pilot is a little more likely to finish on a
@@ -480,7 +483,9 @@ checking each one by eye, and the counts may change.
 ::: figure incidents
 **Figure 4. Incident candidates per 1,000 hours flown.** Open circles: the raw rate.
 Filled dots with lines: adjusted for world ranking, with a 95% interval. Each class is
-compared with what pilots of its ranking show across all classes.
+compared with what pilots of its ranking show across all classes. B's interval runs off
+the right edge. Below: CCC's rate as a multiple of D's, and of C and D together, comparing
+pilots of the same ranking (Mantel-Haenszel), on a log scale.
 :::
 
 CCC wings showed 19 candidates in about 39,000 hours, D wings 4 in about
@@ -604,6 +609,13 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   labels. "Two-liner" stays where it describes construction: the history, the pilots'
   quotes, the specs tables, two-liner C, and the DHV passage. The opening section and
   the hero bars above the note keep "two-liner D".
+- **Charts reworked 2026-12-22.** Figure 1: lighter dots, a tighter axis (±25%), medians
+  only for bands with at least 100 pilot-tasks, labels at the left end. Figure 2: dots
+  coloured by which wing the pilot flew first (by first timed task; same-day counts as
+  CCC first, matching the report's 143 and 34), axis at ±25% with outliers at the edge.
+  Figure 3: the axis fits the intervals and the theory; B's raw -12.6% is drawn at the edge.
+  Figure 4: axis fits C, D and CCC; a second panel shows the Mantel-Haenszel rate ratios
+  (2.48 and 3.17), computed in `blog_charts.py` with the same formula as `incident_model.py`.
 - **No spoiler yet.** One option is to give the answer in one line at the end of section
   1 ("Spoiler: about 1%"). Left out for now so section 2 can do the work.
 - **The last paragraph's numbers:** "a D wing almost always meant a two-liner" is 94% of

@@ -10,13 +10,17 @@ from it. No pilot names or IDs go into the page: only ranks, speeds, counts and 
 1. scatter: every timed pilot-task on C, two-liner D and CCC, CIVL ranking against speed
    relative to the task median, plus the median per class within log-spaced ranking bins.
 2. both: one point per pilot timed on both two-liner D and CCC: their geometric-mean
-   speed ratio on each.
+   speed ratio on each, the number of tasks on each, and 1 if their first timed task was
+   on D (they moved up) or 0 if it was on CCC (they moved down).
 3. speed: per class, the raw gap to two-liner D (median speed ratio over the D median) and
    the skill-adjusted effect from speed_model.fit_pilot_effects, with its 95% interval.
 4. incidents: per class, incident candidates per 1,000 hours, raw and adjusted for skill
    by indirect standardisation over CIVL ranking bands: a class's expected candidates are
    its hours in each band times the all-class rate of that band; the adjusted rate is
-   observed over expected times the overall rate. Exact Poisson intervals.
+   observed over expected times the overall rate. Exact Poisson intervals. Also the
+   Mantel-Haenszel rate ratio, CCC against two-liner D and against C and two-liner D
+   together, across the same bands (the same method as incident_model.py, which needs
+   matplotlib and so is not imported here).
 
 Run it again after either data set is rebuilt.
 """
@@ -115,15 +119,19 @@ def scatter_data(rows: list[dict]) -> dict:
 
 def both_data(rows: list[dict]) -> list[list]:
     by = defaultdict(lambda: defaultdict(list))
+    first = defaultdict(dict)
     for r in rows:
         if r["ratio"] and r["civl_id"] and r["group"] in ("D two-liner", "CCC"):
             by[r["civl_id"]][r["group"]].append(math.log(r["ratio"]))
+            f = first[r["civl_id"]]
+            f[r["group"]] = min(f.get(r["group"], r["task_date"]), r["task_date"])
     pts = []
-    for p in by.values():
+    for pid, p in by.items():
         if p["D two-liner"] and p["CCC"]:
             d, c = statistics.mean(p["D two-liner"]), statistics.mean(p["CCC"])
+            up = 1 if first[pid]["D two-liner"] < first[pid]["CCC"] else 0
             pts.append([round(math.exp(d), 4), round(math.exp(c), 4),
-                        len(p["D two-liner"]), len(p["CCC"])])
+                        len(p["D two-liner"]), len(p["CCC"]), up])
     return pts
 
 
@@ -141,6 +149,20 @@ def speed_data(rows: list[dict]) -> list[dict]:
                     "hi": round(100 * (math.exp(b + 1.96 * se) - 1), 2),
                     "timed": sum(1 for r in rows if r["group"] == g and r["ratio"])})
     return out, fe
+
+
+def mantel_haenszel(strata: list[tuple[int, float, int, float]]) -> tuple:
+    """Mantel-Haenszel rate ratio across strata of (k1, h1, k0, h0), with the
+    Greenland-Robins variance of its log, as in incident_model.py. Nones when undefined."""
+    num = sum(k1 * h0 / (h1 + h0) for k1, h1, k0, h0 in strata if h1 and h0)
+    den = sum(k0 * h1 / (h1 + h0) for k1, h1, k0, h0 in strata if h1 and h0)
+    if num == 0 or den == 0:
+        return None, None, None
+    rr = num / den
+    var = sum((k1 + k0) * h1 * h0 / (h1 + h0) ** 2
+              for k1, h1, k0, h0 in strata if h1 and h0) / (num * den)
+    se = math.sqrt(var)
+    return rr, rr * math.exp(-1.96 * se), rr * math.exp(1.96 * se)
 
 
 def incident_group(r: dict) -> str:
@@ -189,7 +211,19 @@ def incident_data(path: Path) -> dict:
                     "lo": round(1000 * overall * lo / expected, 3),
                     "hi": round(1000 * overall * hi / expected, 3),
                     "expected": round(expected, 2)})
-    return {"classes": out, "overall": round(1000 * overall, 3),
+    ratios = []
+    for label, against in (("CCC against D", ["D two-liner"]),
+                           ("CCC against C and D together", ["C", "D two-liner"])):
+        strata = [(events[("CCC", i)], hours[("CCC", i)],
+                   sum(events[(g, i)] for g in against), sum(hours[(g, i)] for g in against))
+                  for i in range(nb)]
+        rr, lo, hi = mantel_haenszel(strata)
+        if rr is None:
+            raise ValueError(f"rate ratio {label} is undefined: no candidates on one side")
+        ratios.append({"label": label, "rr": round(rr, 3), "lo": round(lo, 3), "hi": round(hi, 3),
+                       "k1": sum(s[0] for s in strata), "h1": round(sum(s[1] for s in strata)),
+                       "k0": sum(s[2] for s in strata), "h0": round(sum(s[3] for s in strata))})
+    return {"classes": out, "ratios": ratios, "overall": round(1000 * overall, 3),
             "hours": round(sum(band_h)), "events": sum(band_e), "flights": len(rows)}
 
 
