@@ -484,8 +484,7 @@ checking each one by eye, and the counts may change.
 **Figure 4. Incident candidates per 1,000 hours flown.** Open circles: the raw rate.
 Filled dots with lines: adjusted for world ranking, with a 95% interval. Each class is
 compared with what pilots of its ranking show across all classes. B's interval runs off
-the right edge. Below: CCC's rate as a multiple of D's, and of C and D together, comparing
-pilots of the same ranking (Mantel-Haenszel), on a log scale.
+the right edge.
 :::
 
 CCC wings showed 19 candidates in about 39,000 hours, D wings 4 in about
@@ -614,8 +613,9 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   coloured by which wing the pilot flew first (by first timed task; same-day counts as
   CCC first, matching the report's 143 and 34), axis at ±25% with outliers at the edge.
   Figure 3: the axis fits the intervals and the theory; B's raw -12.6% is drawn at the edge.
-  Figure 4: axis fits C, D and CCC; a second panel shows the Mantel-Haenszel rate ratios
-  (2.48 and 3.17), computed in `blog_charts.py` with the same formula as `incident_model.py`.
+  Figure 4: axis fits C, D and CCC, B's interval clipped. A second panel with the
+  Mantel-Haenszel rate ratios was tried and removed at Jaap's call the same day; the
+  ratios stay in the prose only.
 - **No spoiler yet.** One option is to give the answer in one line at the end of section
   1 ("Spoiler: about 1%"). Left out for now so section 2 can do the work.
 - **The last paragraph's numbers:** "a D wing almost always meant a two-liner" is 94% of
