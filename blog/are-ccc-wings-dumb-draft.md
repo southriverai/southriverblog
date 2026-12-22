@@ -332,12 +332,14 @@ Each of them is compared only with themselves.
 
 ::: figure both
 **Figure 2. The same pilots on both wings.** One dot per pilot timed on both a D
-and a CCC: their average speed on each, against each task's median pilot. Above the
-diagonal means faster on the CCC. Orange: pilots who flew D first and moved up to CCC.
-Blue: pilots who flew CCC first and moved to D.
+and a CCC: on each wing, how many m/s faster or slower they flew than each task's median
+pilot, on average. Above the diagonal means faster on the CCC. Orange: pilots who flew D
+first and moved up to CCC. Blue: pilots who flew CCC first and moved to D. Open circles
+are outliers beyond 2 m/s, drawn at the edge. The ellipse is where half the pilots would
+sit if the spread were normal, centred on the average of all of them.
 :::
 
-99 of the 177 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the
+101 of the 177 sit above the line: a lean towards the CCC, not a jump. The cloud hugs the
 diagonal. And most of the pilots above it moved up from D to CCC, after seasons in which
 they also got better; the 34 who moved the other way were no faster on the CCC.
 
@@ -616,6 +618,13 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   Figure 4: axis fits C, D and CCC, B's interval clipped. A second panel with the
   Mantel-Haenszel rate ratios was tried and removed at Jaap's call the same day; the
   ratios stay in the prose only.
+- **Figure 2 in m/s, 2026-12-22 (Jaap).** Each pilot's mean speed minus the task
+  median, in m/s (speed_kmh minus task_median_kmh, over 3.6), instead of the geometric
+  mean ratio. Axis ±2 m/s (about ±24% at the typical 30 km/h task median); 14 pilots
+  beyond it, named as outliers in the legend. A 50% covariance ellipse of all 177 with
+  its centre. In m/s, 101 of 177 sit above the diagonal (99 in ratio terms), so the
+  prose says 101. Of the 34 who moved down, 14 are above it; their mean gap is
+  -0.002 m/s, so "no faster on the CCC" holds.
 - **No spoiler yet.** One option is to give the answer in one line at the end of section
   1 ("Spoiler: about 1%"). Left out for now so section 2 can do the work.
 - **The last paragraph's numbers:** "a D wing almost always meant a two-liner" is 94% of

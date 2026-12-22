@@ -9,9 +9,9 @@ from it. No pilot names or IDs go into the page: only ranks, speeds, counts and 
 
 1. scatter: every timed pilot-task on C, two-liner D and CCC, CIVL ranking against speed
    relative to the task median, plus the median per class within log-spaced ranking bins.
-2. both: one point per pilot timed on both two-liner D and CCC: their geometric-mean
-   speed ratio on each, the number of tasks on each, and 1 if their first timed task was
-   on D (they moved up) or 0 if it was on CCC (they moved down).
+2. both: one point per pilot timed on both two-liner D and CCC: their mean speed against
+   each task's median pilot on each, in m/s, the number of tasks on each, and 1 if their
+   first timed task was on D (they moved up) or 0 if it was on CCC (they moved down).
 3. speed: per class, the raw gap to two-liner D (median speed ratio over the D median) and
    the skill-adjusted effect from speed_model.fit_pilot_effects, with its 95% interval.
 4. incidents: per class, incident candidates per 1,000 hours, raw and adjusted for skill
@@ -119,7 +119,8 @@ def both_data(rows: list[dict]) -> list[list]:
     first = defaultdict(dict)
     for r in rows:
         if r["ratio"] and r["civl_id"] and r["group"] in ("D two-liner", "CCC"):
-            by[r["civl_id"]][r["group"]].append(math.log(r["ratio"]))
+            gap = (float(r["speed_kmh"]) - float(r["task_median_kmh"])) / 3.6
+            by[r["civl_id"]][r["group"]].append(gap)
             f = first[r["civl_id"]]
             f[r["group"]] = min(f.get(r["group"], r["task_date"]), r["task_date"])
     pts = []
@@ -127,7 +128,7 @@ def both_data(rows: list[dict]) -> list[list]:
         if p["D two-liner"] and p["CCC"]:
             d, c = statistics.mean(p["D two-liner"]), statistics.mean(p["CCC"])
             up = 1 if first[pid]["D two-liner"] < first[pid]["CCC"] else 0
-            pts.append([round(math.exp(d), 4), round(math.exp(c), 4),
+            pts.append([round(d, 3), round(c, 3),
                         len(p["D two-liner"]), len(p["CCC"]), up])
     return pts
 
