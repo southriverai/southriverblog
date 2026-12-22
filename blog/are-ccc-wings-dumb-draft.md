@@ -321,8 +321,8 @@ Category 2 events on Airtribune from 2023 to 2026. 103 events gave usable tasks:
 followed every pilot along it.
 
 What I measured is speed over the middle of the course, from 30% to 80% of the way to
-goal. That leaves out the start, where everyone waits for the gate, and the final glide.
-Each pilot's speed is divided by the median pilot's speed on that task, so a fast day
+goal. That leaves out the start, where everyone waits for the gate, and the final glide,
+which I measured separately and come back to below. Each pilot's speed is divided by the median pilot's speed on that task, so a fast day
 and a slow day count the same.
 
 Then the step that matters. Hundreds of pilots in the data flew more than one class over
@@ -394,17 +394,32 @@ about it.
 
 Competition pilots fly in groups. They share thermals, follow each other's lines and
 glide together, and the middle of a task, the part I measured, is mostly that. Leading
-out front alone, which is what most XC flying is, was not measured. Neither were the
-final glide and long transitions on full bar. Those are exactly where a CCC wing is
-designed to win. Ozone's own Zeno 2 page says the wing's top speed is only needed in a
-competitive final glide.
+out front alone, which is what most XC flying is, was not measured.
 
-So the 1% is the gain for flying with others in the middle of a task. On a solo line in
-strong air the gap could be bigger. The way to find out is free flights: pilots on
-different wings, from the same site on the same day. That data exists on XContest; I
-have not had access to it.
+The final glide I could measure, and it is where a CCC wing is designed to win. Ozone's
+own Zeno 2 page says the wing's top speed is only needed in a competitive final glide:
+the last long run to goal, often on full bar. For every pilot who made goal I took the
+glide from the top of their last climb to goal, about 8 km and 10 minutes for the median
+pilot, and again compared each pilot only with themselves.
 
-This is the strongest argument for a CCC wing, and the honest position is that my data
+On the final glide the same pilot was 0.1% faster on a CCC than on a D, with an interval
+from -1.6% to +1.8%. That is one second on a ten-minute glide. Nor did the CCC
+glide further: the glide ratio over the ground was 0.7% better (-1.9% to +3.4%), and no
+better at the same speed. CCC pilots do fly their final glides faster, 52 km/h against
+49 km/h at the median, but as on course, that is the pilots and not the wings.
+
+The CCC does pull ahead somewhere near the end. Over the last fifth of the course, climbs
+included, the same pilot was 4% faster on a CCC than on a D (+0.7% to +7.5%),
+about a minute and a quarter. Since the final glide itself is level, that gain is in the
+climbs and glides before it. And pilots on a C are just as fast there, so it says more
+about the D than about the CCC.
+
+So the 1% is the gain for flying with others in the middle of a task, and the final glide
+adds nothing to it. On a solo line in strong air the gap could still be bigger. The way to
+find out is free flights: pilots on different wings, from the same site on the same day.
+That data exists on XContest; I have not had access to it.
+
+This is the strongest argument left for a CCC wing, and the honest position is that my data
 neither supports it nor rules it out.
 
 ## Why competition pilots fly them anyway
@@ -519,8 +534,9 @@ pilots who fly them, and in the tracks, where CCC wings show about three times t
 incident candidates per hour of C and D wings flown by pilots of the same ranking.
 As a way to get faster, buying one is mostly dumb.
 
-One door stays open: leading alone and the final glide, which I could not measure. A
-pilot who flies big solo lines in strong air, with the skill to handle the wing, may get
+One door stays open: leading alone, which I could not measure. The final glide, where a
+CCC wing's top speed is supposed to pay, I could, and the same pilot is no faster there on
+one. A pilot who flies big solo lines in strong air, with the skill to handle the wing, may get
 more than 1%. Nobody has shown it yet.
 
 People are free to choose their own risks, and this sport has always had pilots flying
@@ -739,6 +755,18 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   The PDF itself was not downloaded; the full polars there could replace the one-point fit.
   The fit's split (38% pilot drag at the most flown speed) is from the summary page's "just
   under 40%" for D gliders; it reproduces the paper's Enzo 3 glide of 11.4 at 40 km/h.
+- **Final glide, added 2026-12-22 at Jaap's request.** From `scripts/final_glide.py` and
+  `~/data/jaap-para/speeds/final_glide_report.md` (DATA.md, "Final glide from tracks";
+  commit 97f436e). Goal pilots only; the glide runs from the top of the last climb of
+  150 m or more to within 1.5 km of the rebuilt goal. 15,494 glides from 2,439 pilots;
+  the per-pilot model uses 5,544 glides from 460 pilots on more than one class. Same pilot,
+  CCC against two-liner D: speed +0.1% (-1.6% to +1.8%), 1 s (-10 to +11) on the median
+  10.3-minute glide; glide ratio +0.7% (-1.9% to +3.4%), at equal speed +0.7% (-1.8% to
+  +3.3%). Raw medians 51.8 km/h against 49.2. Last fifth of the course, 80% to goal:
+  +4.0% (+0.7% to +7.5%), 75 s (13 to 136) on the median 32.5 minutes; C +6.6% against
+  two-liner D there, CCC against C -2.4% (-6.0% to +1.3%). Median glide 8.0 km on CCC,
+  8.3 on two-liner D. Glide ratio is over the ground, so wind and each pilot's air along
+  the line are in it.
 - **Live at https://are-ccc-wings-dumb.vercel.app** since 2026-12-20, on Jaap's personal
   Vercel team (`jaap-oosterbroeks-projects`, project `are-ccc-wings-dumb`), not the Kyra
   Law team. It serves the reader version: `scripts/blog_reader.py` strips the drafted
