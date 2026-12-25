@@ -16,6 +16,8 @@ draft's section, converted from markdown:
   the chart data (scripts/blog_charts.py). The caption's bold lead is the title above the
   plot; the rest is the note below it.
 
+The outline on the left is rebuilt from the page's section headers, so the two always match.
+
 It fails, writing nothing, if a heading or a section is missing, or if the page would hold
 an em dash. Run blog_charts.py after it if the chart data changed.
 """
@@ -140,6 +142,19 @@ def sections(md: str) -> dict[str, str]:
     return out
 
 
+def outline(page_html: str) -> str:
+    """Rebuild the outline on the left from the section headers, word for word."""
+    heads = re.findall(r'<section id="([^"]+)" class="band">(?:(?!</section>).)*?<h2>(.*?)</h2>', page_html, re.S)
+    if len(heads) != page_html.count("<section "):
+        raise SystemExit("a page section has no header")
+    links = "".join(f'<a href="#{sid}">{head}</a>' for sid, head in heads)
+    page_html, n = re.subn(r'(<nav aria-label="Outline"><div class="scroll">\n)[^\n]*(\n</div></nav>)',
+                           lambda m: f"{m.group(1)}  {links}{m.group(2)}", page_html)
+    if n != 1:
+        raise SystemExit("page has no outline to rebuild")
+    return page_html
+
+
 def main() -> int:
     root = Path(__file__).resolve().parent.parent / "blog"
     draft = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "are-ccc-wings-dumb-draft.md"
@@ -151,6 +166,7 @@ def main() -> int:
         if not pat.search(page_html):
             raise SystemExit(f"page has no drafted prose slot for section {sid}")
         page_html = pat.sub(lambda m: m.group(1) + body + m.group(3), page_html, count=1)
+    page_html = outline(page_html)
     if EM_DASH in page_html:
         raise SystemExit("the page would hold an em dash")
     page.write_text(page_html, encoding="utf-8")

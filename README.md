@@ -3,12 +3,12 @@
 - [Plan: CCC vs EN-D, measured](PLAN.md)
 - [Data collected and sources](DATA.md)
 - [What does a CCC wing give you over an EN-D wing?](ccc-vs-en-d.md)
-- [Blog outline: Are CCC wings dumb?](blog/are-ccc-wings-dumb.md)
+- [Blog outline: CCC wings are dumb](blog/are-ccc-wings-dumb.md)
 - [What pilots and designers have said about competition wings](pilot-views.md)
 
 ## Backup to the blog post
 
-Not part of the article "Are CCC wings dumb?"; a separate page it can link to.
+Not part of the article "CCC wings are dumb"; a separate page it can link to.
 
 - [Pilot comments: every comment as one table](pilot-views-table.md), with who said it and a link to each. Its web page, [blog/pilot-comments.html](blog/pilot-comments.html), is built from the table with `poetry run python scripts/build_comments_page.py`.
 

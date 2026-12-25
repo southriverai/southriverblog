@@ -1,4 +1,4 @@
-# Outline: Are CCC wings dumb?
+# Outline: CCC wings are dumb
 
 Working title. Draft outline, 2026-12-20. Numbers are from 2023 to 2026 FAI Category 2
 events on Airtribune; sources and method are in [DATA.md](../DATA.md).
@@ -149,7 +149,7 @@ quote per source at most. All read in full on 2026-12-20 unless marked otherwise
   fully control such wings in all situations was shrinking.
 
 Every comment collected for this post is on a separate page, linked in one line at the
-end of this section: [Are CCC wings dumb? Pilot comments](https://claude.ai/artifact/UDscsKqGQzNtgTzmcdvesF)
+end of this section: [CCC wings are dumb: pilot comments](https://claude.ai/artifact/UDscsKqGQzNtgTzmcdvesF)
 (84 comments, 2011 to 2026, with sources).
 
 Set aside on purpose (decided 2026-12-20):

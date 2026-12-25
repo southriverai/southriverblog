@@ -1,7 +1,7 @@
 """Build blog/pilot-comments.html from pilot-views-table.md.
 
 The Markdown table is the source; this page is its backup companion to the blog post
-"Are CCC wings dumb?". Run: poetry run python scripts/build_comments_page.py
+"CCC wings are dumb". Run: poetry run python scripts/build_comments_page.py
 """
 
 import html
@@ -85,7 +85,7 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Are CCC wings dumb? Pilot comments</title>
+<title>CCC wings are dumb: pilot comments</title>
 <meta name="claude:search" content="Backup page to a paragliding blog post on CCC competition wings: a table of what pilots, wing designers and officials have said about competition wings and competition design, each comment described with who said it, their role, the date, where the exact wording is and a link to the source. Plain black-on-white article style with a filter box and section links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -141,7 +141,7 @@ footer{{color:var(--mute);font-size:15px}}
 </head>
 <body>
 <header class="band hero"><div class="wrap">
-<a class="back" href="{main}">Backup page to the article "Are CCC wings dumb?"</a>
+<a class="back" href="{main}">Backup page to the article "CCC wings are dumb"</a>
 <h1>What pilots, designers and officials have said</h1>
 <p class="lede">{total} comments on competition wings and competition design, from 2011 to 2026, each with who said it, when, and a link to the source.</p>
 <p class="note">Each comment is described, not quoted. The column "Where the exact words are" gives the podcast timestamp, section or post, and the link opens it. Podcast timestamps come from auto-generated transcripts, so check the audio before quoting. Forum posters are named by their handle unless the thread itself gives a real name.</p>
@@ -153,7 +153,7 @@ footer{{color:var(--mute);font-size:15px}}
 <span id="count" aria-live="polite"></span>
 </div></div>
 <main>{body}</main>
-<footer class="band"><div class="wrap"><p>Collected 20 December 2026 for the article "Are CCC wings dumb?". Background and context for each comment are in the project's research notes (pilot-views.md).</p></div></footer>
+<footer class="band"><div class="wrap"><p>Collected 20 December 2026 for the article "CCC wings are dumb". Background and context for each comment are in the project's research notes (pilot-views.md).</p></div></footer>
 <script>
 {{
 const q=document.getElementById('q'),count=document.getElementById('count'),rows=[...document.querySelectorAll('tbody tr')];

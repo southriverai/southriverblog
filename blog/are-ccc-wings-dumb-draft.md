@@ -1,4 +1,4 @@
-# Are CCC wings dumb?
+# CCC wings are dumb
 
 Draft, started 2026-12-20. Follows the outline in
 [are-ccc-wings-dumb.md](are-ccc-wings-dumb.md). Drafted so far: the whole post. Edited
@@ -612,6 +612,12 @@ that has every championship pilot buy one, for a gain that cancels out.
 ---
 
 ## Notes for the author (not part of the post)
+
+- **Title and address, 2026-12-25 (Jaap).** The title is now "CCC wings are dumb", was
+  "Are CCC wings dumb?". The address is https://ccc-wings-are-dumb.vercel.app; the old
+  one, are-ccc-wings-dumb.vercel.app, is to redirect to it. File names and the Vercel
+  project name are unchanged. Jaap will make the text more opinionated himself. Section
+  headers sit above their sections, and `blog_page.py` rebuilds the outline from them.
 
 - **Language pass (2026-12-25).** The prose was rewritten with the
   rules of STE80 Humanizer (github.com/Dodaios/ste80-humanizer, 4.2.0, read but not

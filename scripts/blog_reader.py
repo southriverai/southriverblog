@@ -20,11 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import data_root  # noqa: E402
 
 KEEP_DETAILS = "Sources and assumptions"
-NAV = {"1 Question": "The question", "Note on D": "A note on D", "What CCC is for": "What CCC is for",
-       "2 The lie": "Fast pilots", "3 Method": "Method", "4 About 3%": "About 3%",
-       "5 Limits": "Limits", "6 Why anyway": "Why anyway", "7 Safety": "Safety",
-       "8 EN-C": "EN-C", "9 Verdict": "Verdict"}
-
 
 def reader(page: str) -> str:
     s = page
@@ -32,8 +27,6 @@ def reader(page: str) -> str:
     s = s.replace('<p class="meta">Audience: XC pilots in general. ', '<p class="meta">')
     s = re.sub(r'<section id="(open|todo)" class="band">.*?</section>\n*', "", s, flags=re.S)
     s = re.sub(r'<a href="#(open|todo)">[^<]*</a>', "", s)
-    for old, new in NAV.items():
-        s = s.replace(f">{old}</a>", f">{new}</a>")
     s = re.sub(r'\n\s*<p class="drafted">[^\n]*</p>', "", s)
     s = re.sub(r'<div class="kicker">[^<]*</div>', "", s)
     s = re.sub(r'(<div class="side">(?:(?!</div>).)*?</h2>)<p>.*?</p>(</div>)', r"\1\2", s, flags=re.S)
