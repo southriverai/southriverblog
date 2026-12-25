@@ -645,8 +645,8 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
 - **Plain "D" after the note (2026-12-22):** every class mention of "two-liner D" after
   "A note on D" now reads "D", in the prose, the tables, the figure captions and the chart
   labels. "Two-liner" stays where it describes construction: the history, the pilots'
-  quotes, the specs tables, two-liner C, and the DHV passage. The opening section and
-  the hero bars above the note keep "two-liner D".
+  quotes, the specs tables, two-liner C, and the DHV passage. The opening section
+  above the note keeps "two-liner D".
 - **Charts reworked 2026-12-22.** Figure 1: lighter dots, a tighter axis (±25%), medians
   only for bands with at least 100 pilot-tasks, labels at the left end. Figure 2: dots
   coloured by which wing the pilot flew first (by first timed task; same-day counts as
@@ -854,8 +854,9 @@ championship pilot buy one, for a gain that cancels out, is the dumbest part.
   +6.8%); C against B +8.0% (+5.0% to +11.1%); twice the tasks +1.4% (+0.9% to +1.9%);
   finishing +3.2 points (CCC over D), +3.4 (D over C). Robust to the experience term
   (none, linear, season dummies: C -5.0% to -5.2%, CCC +3.0% to +3.2% against D) and to
-  mixed fields only. A yearly trend is not identified next to task effects, so the hero's
-  "one more season" bar became "twice the competition tasks behind you".
+  mixed fields only. A yearly trend is not identified next to task effects, so the
+  post gives the gain from twice the competition tasks, not from one more season.
+  The header's speed bars were removed on 2026-12-25: Jaap found them confusing.
   - Raw same-task gaps are task effects only (no pilot effects): CCC over D +9.2%, D over
     C +11.0%, C over B +14.7%. The old raw +3.8% compared class medians of the
     task-median ratio across all tasks, so it mixed the fields too.

@@ -19,8 +19,7 @@ from it. No pilot names or IDs go into the page: only ranks, speeds, counts and 
    on D (they moved up) or 0 if it was on CCC (they moved down).
 3. steps: each step up, B to C, C to D and D to CCC: the raw gap between the pilots of
    the two classes on the same task (joint_effects.same_task_gaps) and the same pilot's
-   gain from speed_model.fit_pilot_task_effects, with its 95% interval. Also the hero's
-   bars: the D to CCC step and the gain from twice the competition tasks behind a pilot.
+   gain from speed_model.fit_pilot_task_effects, with its 95% interval.
 5. byrank: the same pilot's gain from C to D and from D to CCC within bands of CIVL
    ranking (class effects per band from speed_model.fit_pilot_task_effects with a
    stratum), for bands where at least MIN_SWITCHERS pilots were timed on both classes.
@@ -341,10 +340,7 @@ def main() -> int:
         Path(__file__).resolve().parent.parent / "blog" / "are-ccc-wings-dumb.html"
     rows = load(speeds_dir() / "track_speeds.csv")
     steps, fd, fc = step_data(rows)
-    ccc = steps[-1]
     data = {"scatter": scatter_data(rows, fd), "both": both_data(rows, fd), "steps": steps,
-            "hero": {"raw": ccc["raw"], "adj": ccc["adj"], "lo": ccc["lo"], "hi": ccc["hi"],
-                     "exp": round(100 * (math.exp(fd["experience"] * math.log(2)) - 1), 2)},
             "byrank": byrank_data(rows),
             "incidents": incident_data(data_root() / "incidents" / "flights.csv"),
             }
@@ -357,7 +353,8 @@ def main() -> int:
     page.write_text(pattern.sub(lambda m: m.group(1) + blob + m.group(3), html), encoding="utf-8")
     print(f"wrote {len(blob):,} bytes of chart data into {page.name}")
     print("steps:", json.dumps(steps, indent=1))
-    print("hero:", data["hero"])
+    print("twice the tasks (method section), %:",
+          round(100 * (math.exp(fd["experience"] * math.log(2)) - 1), 2))
     print("byrank:", json.dumps(data["byrank"], indent=1))
     print("both: pilots", len(data["both"]),
           "faster on CCC", sum(1 for d, c, *_ in data["both"] if c > d))
