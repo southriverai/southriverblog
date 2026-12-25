@@ -606,7 +606,7 @@ is the price of entry and no longer a choice. A competition can reward skill, ju
 nerve. It should be wary of rewarding pilots for their willingness to fly a wing that fewer
 and fewer of them can control.
 
-So the wing is not dumb, but buying one to get faster mostly is. The dumbest part is a rule
+So the wing is dumb, and buying one to get faster mostly is too. The dumbest part is a rule
 that has every championship pilot buy one, for a gain that cancels out.
 
 ---
