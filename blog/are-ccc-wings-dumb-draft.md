@@ -615,7 +615,7 @@ that has every championship pilot buy one, for a gain that cancels out.
 
 - **Title and address, 2026-12-25 (Jaap).** The title is now "CCC wings are dumb", was
   "Are CCC wings dumb?". The address is https://ccc-wings-are-dumb.vercel.app. The old
-  one, are-ccc-wings-dumb.vercel.app, shows the same page; Jaap wanted no redirect. File names and the Vercel
+  one, are-ccc-wings-dumb.vercel.app, was removed the same day, with no redirect. File names and the Vercel
   project name are unchanged. Jaap will make the text more opinionated himself. Section
   headers sit above their sections, and `blog_page.py` rebuilds the outline from them.
 
@@ -836,7 +836,7 @@ that has every championship pilot buy one, for a gain that cancels out.
   two-liner D there, CCC against C -2.4% (-6.0% to +1.3%). Median glide 8.0 km on CCC,
   8.3 on two-liner D. Glide ratio is over the ground, so wind and each pilot's air along
   the line are in it.
-- **Live at https://are-ccc-wings-dumb.vercel.app** since 2026-12-20, on Jaap's personal
+- **Live at https://ccc-wings-are-dumb.vercel.app** (first put online 2026-12-20), on Jaap's personal
   Vercel team (`jaap-oosterbroeks-projects`, project `are-ccc-wings-dumb`), not the Kyra
   Law team. It serves the reader version: `scripts/blog_reader.py` strips the drafted
   labels, side notes, outline notes, Open decisions, Before publishing and the private
