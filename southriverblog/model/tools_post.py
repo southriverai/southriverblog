@@ -95,8 +95,10 @@ def _rewrite_markdown_image_refs(markdown: str, document_id: str, ref_to_file: d
     return re.sub(r"\[(image\d+)\]:\s*<[^>]+>", repl, markdown)
 
 
-def download_post(document_id: str) -> tuple[Path, bool, bool]:
+def download_post(document_id: str, overwrite: bool = False) -> tuple[Path, bool, bool]:
     """
+    An existing post is only replaced when overwrite is True, because posts are also edited in this repository.
+
     Download a Google Doc as markdown and save to post_markdown.
     Also downloads zip export and extracts images to images/{document_id}/.
 
@@ -106,20 +108,15 @@ def download_post(document_id: str) -> tuple[Path, bool, bool]:
         - content_changed: True if file was new or existing content differed from downloaded content
     """
     url = f"https://docs.google.com/document/d/{document_id}/export?format=md"
-    response = requests.get(url)
+    response = requests.get(url, timeout=60)
+    response.raise_for_status()
 
     # Ensure UTF-8 encoding to preserve special characters
     response.encoding = "utf-8"
     markdown_content = response.text
 
-    # Download zip and extract images to images/{document_id}/
-    images_dir = Path("images")
-    try:
-        ref_to_file = _download_zip_images(document_id, images_dir)
-        if ref_to_file:
-            markdown_content = _rewrite_markdown_image_refs(markdown_content, document_id, ref_to_file)
-    except requests.RequestException:
-        pass  # Keep original markdown (with base64) if zip download fails
+    # Google Docs escapes the dollar signs around formulas
+    markdown_content = markdown_content.replace("\\$", "$")
 
     # Extract title from first H1 heading
     title_match = re.search(r"^#\s+(.+)$", markdown_content, re.MULTILINE)
@@ -135,6 +132,19 @@ def download_post(document_id: str) -> tuple[Path, bool, bool]:
     if not Path("post_markdown").exists():
         Path("post_markdown").mkdir(parents=True, exist_ok=True)
     path_file = Path("post_markdown") / f"{slug}.md"
+
+    if path_file.exists() and not overwrite:
+        print(f"Kept {path_file}: it already exists. Pass --overwrite to replace it with the Google Doc.")
+        return (path_file, False, False)
+
+    # Download zip and extract images to images/{document_id}/
+    images_dir = Path("images")
+    try:
+        ref_to_file = _download_zip_images(document_id, images_dir)
+        if ref_to_file:
+            markdown_content = _rewrite_markdown_image_refs(markdown_content, document_id, ref_to_file)
+    except requests.RequestException:
+        pass  # Keep original markdown (with base64) if zip download fails
 
     is_new = not path_file.exists()
     existing_content = path_file.read_text(encoding="utf-8") if path_file.exists() else ""
