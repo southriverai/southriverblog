@@ -16,15 +16,16 @@ npx serve dist
 
 ## Add or change a post
 
-Posts are written in Google Docs and downloaded as markdown:
+Posts are markdown files in `post_markdown/`, and this repository is the only place to edit them.
 
-1. For a new post, add its Google Doc id to `scripts/download_post.py`.
-2. Run `python scripts/download_post.py`. It adds new posts and leaves existing ones alone, because
-   posts are also edited here. `--overwrite` replaces every existing post with its Google Doc.
+1. Edit the post, or add a new `<name>.md` that starts with a `# Title` line. Its address will be
+   `/posts/<name>`. Put its images in a folder under `images/`.
+2. For a new post, add its name and dates to `post_markdown/manifest.json`. After a real change to
+   an existing post, change its `updated_at`.
 3. Run `npm run build` and check the result.
 
-The dates come from `post_markdown/manifest.json`. A formula that cannot be rendered, or a missing
-image, stops the build.
+A formula that cannot be rendered, a missing image, or a post that is not in `manifest.json` stops
+the build.
 
 ## Publish
 

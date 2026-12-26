@@ -1,11 +1,11 @@
-// Turns a post exported from Google Docs (markdown) into HTML.
+// Turns a markdown post into HTML.
 import katex from "katex";
 import { Marked } from "marked";
 
 export const escapeHtml = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Google Docs escapes markdown characters inside formulas too: \_ \= \[ and \\ for a single backslash.
+// The posts escape markdown characters inside formulas too: \_ \= \[ and \\ for a single backslash.
 export const unescapeLatex = (s) => s.replace(/\\([\\_=+\-*[\]|<>!.#~&$^])/g, "$1");
 
 export function renderPost(source) {

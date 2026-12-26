@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderPost, unescapeLatex } from "./render.mjs";
 
-test("undoes the escaping Google Docs adds to formulas", () => {
+test("undoes the markdown escaping in formulas", () => {
   assert.equal(unescapeLatex("X\\_{c} \\= \\\\frac{1}{2} \\[0,1\\]"), "X_{c} = \\frac{1}{2} [0,1]");
   assert.equal(unescapeLatex("a \\\\\\\\ b"), "a \\\\ b");
 });

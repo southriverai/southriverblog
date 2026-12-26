@@ -1,5 +1,5 @@
 // Builds the blog into dist/: a home page, one page per post, and the images the posts use.
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,6 +37,9 @@ async function main() {
   await mkdir(path.join(dist, "posts"), { recursive: true });
 
   const { files } = JSON.parse(await readFile(path.join(root, "post_markdown/manifest.json"), "utf8"));
+  const listed = new Set(files.map((f) => f.filename));
+  const unlisted = (await readdir(path.join(root, "post_markdown"))).filter((f) => f.endsWith(".md") && !listed.has(f));
+  if (unlisted.length) throw new Error(`Not in post_markdown/manifest.json: ${unlisted.join(", ")}`);
   const posts = [];
   for (const { filename, created_at, updated_at } of files) {
     const source = await readFile(path.join(root, "post_markdown", filename), "utf8");

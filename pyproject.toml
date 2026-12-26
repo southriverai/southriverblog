@@ -4,12 +4,11 @@ version = "0.1.0"
 description = ""
 authors = ["Jaap Oosterbroek <jaap.oosterbroek@gmail.com>"]
 readme = "README.md"
-packages = [{include = "southriverblog"}]
+package-mode = false
 
 [tool.poetry.dependencies]
 python = ">=3.11,<3.15"
 openai = "^1.0.0"
-requests = "^2.32.5"
 
 [tool.poetry.group.dev.dependencies]
 ruff = "^0.1.0"
@@ -72,6 +71,3 @@ skip-magic-trailing-comma = false
 # Set max-line-length for pycodestyle (E501) rule
 max-line-length = 140
 
-[tool.ruff.isort]
-# Use known-first-party for your package
-known-first-party = ["southriverblog"]
