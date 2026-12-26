@@ -1,0 +1,16 @@
+{
+  "name": "southriverblog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs",
+    "test": "node --test site/*.test.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "katex": "0.19.2",
+    "marked": "18.4.4"
+  }
+}

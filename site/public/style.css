@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fcfcfa;
+  --text: #24292d;
+  --muted: #69727a;
+  --line: #e2e3df;
+  --link: #1f6f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15191c; --text: #dfe3e6; --muted: #949da5; --line: #2d3439; --link: #73bdd6; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: 740px;
+  background: var(--bg);
+  color: var(--text);
+  font: 18px/1.7 Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  overflow-wrap: break-word;
+}
+header, footer, h1, h2, h3, h4, .date, .back, table {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header { padding: 28px 0; border-bottom: 1px solid var(--line); margin-bottom: 44px; }
+header a { color: var(--text); font-weight: 700; text-decoration: none; }
+footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+a { color: var(--link); text-underline-offset: 3px; }
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 36px; margin: 0 0 8px; letter-spacing: -0.02em; }
+h2 { font-size: 25px; margin: 48px 0 12px; }
+h3 { font-size: 20px; margin: 36px 0 10px; }
+h2 strong, h3 strong { font-weight: inherit; }
+p, ul, ol { margin: 0 0 20px; }
+.date { color: var(--muted); font-size: 14px; }
+h1 + .date { margin-bottom: 36px; }
+.back { margin-top: 48px; font-size: 16px; }
+.posts { list-style: none; padding: 0; }
+.posts li { border-bottom: 1px solid var(--line); }
+.posts li:last-child { border-bottom: 0; }
+.posts a { display: block; padding: 24px 0; color: inherit; text-decoration: none; }
+.posts li:first-child a { padding-top: 0; }
+.posts h2 { margin: 0 0 4px; font-size: 23px; }
+.posts a:hover h2 { color: var(--link); }
+.posts p { margin: 0; }
+.posts .date { margin-bottom: 8px; }
+img { display: block; max-width: 100%; height: auto; margin: 28px auto; border-radius: 4px; background: #fff; }
+.table { overflow-x: auto; margin: 0 0 24px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 24px 0; }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .katex-display { font-size: 0.8em; }
+  h1 { font-size: 29px; }
+  header { margin-bottom: 32px; padding: 20px 0; }
+}

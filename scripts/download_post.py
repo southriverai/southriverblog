@@ -113,6 +113,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Only refresh manifest.json from post_markdown/*.md (no downloads).",
     )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Replace posts that already exist here with the text in their Google Doc.",
+    )
     args = parser.parse_args()
 
     if args.manifest_only:
@@ -129,8 +134,9 @@ if __name__ == "__main__":
 
     downloaded_updates = []
     for document_id in document_ids:
-        path, is_new, content_changed = download_post(document_id)
-        print(f"Downloaded: {path}" + (" (new)" if is_new else " (updated)" if content_changed else ""))
+        path, is_new, content_changed = download_post(document_id, overwrite=args.overwrite)
+        if content_changed:
+            print(f"Downloaded: {path}" + (" (new)" if is_new else " (updated)"))
         downloaded_updates.append(
             {
                 "filename": path.name,

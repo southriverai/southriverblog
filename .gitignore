@@ -2,3 +2,7 @@
 data/*
 .env
 result*
+node_modules/
+dist/
+.vercel
+.env*
