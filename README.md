@@ -28,11 +28,7 @@ image, stops the build.
 
 ## Publish
 
-```bash
-vercel deploy --prod --scope jaap-oosterbroeks-projects
-```
-
-Pushing to `main` does not publish yet: the Vercel project is not connected to this repository.
+Pushing to `main` publishes the blog. Vercel builds other branches as previews.
 
 ## The old GitHub Pages address
 
