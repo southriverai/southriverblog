@@ -42,7 +42,7 @@ Carefully Roy gave the stone construction his weight. It felt real at least.
 
 The woman held out her hand. Was he supposed to shake it? After keeping it hanging there for a moment she withdrew it again and went to stand behind the chair in front of him. From some drawer on her side of the desk she retrieved a piece of paper and put it on the black surface in front of him.
 
-“Dear Dr. Richards,” She had changed her tone to something formal. “I am here to invite you and the rest of your planet to join the galactic community of civilizations.” Her tone implied capitals at the end of that sentence. For some reason Roy expected her to go on but she was now waiting for his reaction.
+“Dear Dr. Patrick,” She had changed her tone to something formal. “I am here to invite you and the rest of your planet to join the galactic community of civilizations.” Her tone implied capitals at the end of that sentence. For some reason Roy expected her to go on but she was now waiting for his reaction.
 
 Roy did not have any. “I… I am going to need a moment.” He managed.
 
