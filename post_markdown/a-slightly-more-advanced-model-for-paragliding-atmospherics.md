@@ -15,7 +15,7 @@ Now this is where things get very complicated very quickly. The outer atmosphere
 
 In the area where I fly often, around Plovdiv, located in central Bulgaria at 42 degrees latitude, the summer sun heats the ground with [about 200 W of solar](https://courses.ems.psu.edu/meteo469/book/export/html/202) over a 24h cycle. Most of that heat is radiated back into space and only 30W is converted into rising air. Most of this, but not all, happens during the day so as a ballpark figure we can take 60W per square meter. In a previous article I calculated that a paraglider needs about 1300 Watt to stay up. So every wing only needs about 22 square meters dedicated to them to keep them flying. Strangely this is about the surface area of a typical wing.
 
-We can also approach the energy question from the other direction. How much power does a good thermal use?  Let's imagine a nice, well developed thermal on a good day. It has a radius of about 100m and goes up at 3m/s, given that a paraglider sinks at a bit over 1m/s, this would show up as a 2m/s climb. Let's say this one takes us up 500m. How much power does this actually use? The volume of the moving air can be computed as:
+We can also approach the energy question from the other direction. How much power does a good thermal use? Let's imagine a nice, well developed thermal on a good day. It has a radius of about 100m and goes up at 3m/s, given that a paraglider sinks at a bit over 1m/s, this would show up as a 2m/s climb. Let's say this one takes us up 500m. How much power does this actually use? The volume of the moving air can be computed as:
 
 $$  
 \\pi \\cdot (100\\,\\mathrm{m})^2 \\cdot 500\\,\\mathrm{m}  
@@ -37,7 +37,7 @@ $$
 \\approx 0.83\\,\\mathrm{km^2}  
 $$
 
-Even if we build in the width of thermals, this means that at the height of our Bulgarian summer day I would have to travel at about 800m to get from one thermal to the next.
+Even if we build in the width of thermals, this means that at the height of our Bulgarian summer day I would have to travel about 800m to get from one thermal to the next.
 
 ## Building an atmospheric model
 
@@ -113,7 +113,7 @@ From 2000 to 2024 mean climbs have been more or less constant though. Before 200
 ### How does climb speed differ throughout the year?
 
 ![Number of climbs and mean climb speed per day of the year][image3]  
-I knew climbs are stronger in summer but I always figured the difference would be bigger. Far fewer people fly in winter and many of those who do fly with skis and mittens fly straight to landing. I am only looking at climbs right now and perhaps a more comprehensive flight analysis is in order to get a more realistic picture.  The fit here is the two-sine curve $F\_{c}$ from my new model.
+I knew climbs are stronger in summer but I always figured the difference would be bigger. Far fewer people fly in winter and many of those who do fly with skis and mittens fly straight to landing. I am only looking at climbs right now and perhaps a more comprehensive flight analysis is in order to get a more realistic picture. The fit here is the two-sine curve $F\_{c}$ from my new model.
 
 ![Average monthly precipitation in the Central Alps and Plovdiv][image4]  
 Another interesting note is how the speed of climbs actually goes down a bit during the summer months. This is due to alpine weather being shit in summer: the Alps get most of their rain between May and August, while Plovdiv dries out after June. I chose a two-sine model to adjust for this but not every place in Europe has this problem. At some future point I will need to think better on how to model regional and seasonal weather conditions.
@@ -128,13 +128,13 @@ My expectation had been that lower mean climb means fewer usable thermals and lo
 
 Conventional wisdom states that thermals form when little bubbles of hot wet air happen to find each other in a certain point in the terrain referred to as the trigger point. Together they start rising, finding more friends along the way and accelerating their climb. Eventually they either cool enough to start condensation and form a cloud, or hit a layer of air that is no longer heavier than they are, and the thermal then slows down and stops.
 
-Strategically as a pilot you want to be using the strongest section of the climb every time you top up your height but at what altitude that section can be found, is not always clear. In the flight shown above, climbs kept getting faster the higher up I went, until I had neither the balls nor the mittens to go higher. There was also an *inversion* around 3000 meters where, due to a layer of warmer air, it was harder to climb. Although this happens regularly I am going to ignore these in my models on this pass.
+Strategically as a pilot you want to be using the strongest section of the climb every time you top up your height but at what altitude that section can be found is not always clear. In the flight shown above, climbs kept getting faster the higher up I went, until I had neither the balls nor the mittens to go higher. There was also an *inversion* around 3000 meters where, due to a layer of warmer air, it was harder to climb. Although this happens regularly I am going to ignore these in my models on this pass.
 
 ![Relative climb velocity and time spent by altitude, per climb and per flight][image6]
 
 There are at least two ways to look at the variation of climb speed within a thermal. On the one hand every thermal has its own dynamic. Close to the bottom it is not fully formed, the rising air might be spread over a larger area and might not have gathered much momentum. Near the top the energy might have run out, the thermal has run into a warmer layer or stronger wind might disperse the energy. All of these dynamics also play out over the whole of the usable atmosphere as well as within every thermal. I therefore analyzed climbs individually and on a per flight basis. I then normalized the altitude to a 0 to 1 domain and rescaled the velocity in relation to the mean and aggregated the outcomes.
 
-The results are relatively similar if you look at climb strength. The strongest climbs can be found in the centre section of a thermal and in the centre section of the usable atmosphere. In theory we could construct a climb efficiency metric from this. Avoid the bottom section and do not linger too long and a pilot can climb almost twice as fast as if they had ridden the thermal from bottom to top. If we know the place and strength of all thermals in a flight and meter spent climbing in one thermal could have been traded for a meter climbing faster in another. How far from optimal has a pilot made their choices?
+The results are relatively similar if you look at climb strength. The strongest climbs can be found in the centre section of a thermal and in the centre section of the usable atmosphere. In theory we could construct a climb efficiency metric from this. Avoid the bottom section and do not linger too long and a pilot can climb almost twice as fast as if they had ridden the thermal from bottom to top. If we know the place and strength of all thermals in a flight, any meter spent climbing in one thermal could have been traded for a meter climbing faster in another. How far from optimal has a pilot made their choices?
 
 If we look at time-spent-at-altitude the picture is a bit different. While within a single climb pilots spend most of their time starting at the bottom and lingering too long at the top, over the whole atmosphere time is spent more uniformly. Some of that is the central limit theorem acting over the sum of several times the per-climb distribution. Yet some of it is certainly the pilot avoiding the ground and failing to achieve their maximum height as well.
 
@@ -145,7 +145,7 @@ The highest a pilot can climb depends first and foremost on where they are flyin
 ![Ceiling per month and ceiling by climb strength][image7]  
 Weather conditions also matter. To quantify how much I looked at the relation between the highest point in a flight, what time of year that flight was flown and how fast the climbs in that flight were. Upon inspection the relation between time of year and highest achieved altitude seems rather weak. Of course flights generally go higher in summer but that increase can be almost completely explained by the increase in climb strength in summer.
 
-The relation between climb strength and the highest point achieved in a flight is stronger but less straight forward. Climbs above 1.5 m/s are often found in a context where the climbs are capped by a warmer layer of air limiting further progress. This layer is often exceedingly difficult to penetrate and above it lift is perhaps even harder to find. Therefore the maximum height reached in flights with the strongest climbs is often much lower.
+The relation between climb strength and the highest point achieved in a flight is stronger but less straightforward. Climbs above 1.5 m/s are often found in a context where the climbs are capped by a warmer layer of air limiting further progress. This layer is often exceedingly difficult to penetrate and above it lift is perhaps even harder to find. Therefore the maximum height reached in flights with the strongest climbs is often much lower.
 
 ### When does a flying day start and end?
 
