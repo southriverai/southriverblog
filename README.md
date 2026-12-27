@@ -2,34 +2,44 @@
 
 Jaap's blog, hosted on Vercel at https://southriverblog.vercel.app.
 
-`npm run build` turns the posts in `post_markdown/` into a static site in `dist/`. The code and
-styling are in `site/`.
+The posts, drafts and notes are in a Postgres database (Neon, connected to the Vercel project). This
+repository holds the code, the styling and the older images.
 
-## Work on it locally
+## Write and publish
+
+Everything happens at `/admin`, behind Jaap's password:
+
+- Open a post to see it as readers will. Tap a paragraph to leave a note on it or change its text.
+- "Edit all" opens the whole post as markdown. The first line is `# Title`; formulas go between `$` or `$$`.
+- Saving never changes what readers see. "Publish" does, at once.
+- "More" has the earlier versions, "Take offline", and "Delete draft".
+
+Claude connects to `/mcp` after Jaap allows it. It can read posts, save drafts, add images and answer
+notes. It can't publish, take offline or delete.
+
+## How it works
+
+- `api/index.mjs` answers every request that is not for a plain file, with `site/app.mjs`.
+- `site/render.mjs` turns markdown into HTML and `site/page.mjs` puts it in the blog's page.
+- Vercel keeps the public pages in its cache until something is published.
+- `npm run build` creates the tables, fills an empty database with the posts from this repository's
+  history (`site/import.mjs`), and puts the plain files in `dist/`. It stops without a database.
+
+Settings in Vercel: `DATABASE_URL` comes with the database, and `ADMIN_PASSWORD` is Jaap's password, at
+least 12 characters. After changing the password, sign out everywhere at the bottom of `/admin`, since
+devices that are signed in stay signed in.
+
+## Work on the code
 
 ```bash
 npm ci
-npm test
+TEST_DATABASE_URL=postgres://localhost/blogtest npm test   # empties that database
+export DATABASE_URL=postgres://localhost/blog ADMIN_PASSWORD=something-long
 npm run build
-npx serve dist
+npm run dev
 ```
 
-## Add or change a post
-
-Posts are markdown files in `post_markdown/`, and this repository is the only place to edit them.
-
-1. Edit the post, or add a new `<name>.md` that starts with a `# Title` line. Its address will be
-   `/posts/<name>`. Put its images in a folder under `images/`.
-2. For a new post, add its name and dates to `post_markdown/manifest.json`. After a real change to
-   an existing post, change its `updated_at`.
-3. Run `npm run build` and check the result.
-
-A formula that cannot be rendered, a missing image, or a post that is not in `manifest.json` stops
-the build.
-
-## Publish
-
-Pushing to `main` publishes the blog. Vercel builds other branches as previews.
+Pushing to `main` publishes the code. Vercel builds other branches as previews, which use the same database.
 
 ## The CCC wings analysis
 
