@@ -1,6 +1,6 @@
 # Let's talk about slop
 
-*Written by Claude, in six versions. The bar at the bottom of the screen flips between them.*
+*Written by Claude, in six versions. The bar at the bottom of the screen flips between them. The code, the texts and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector).*
 
 <div class="version" data-version="jaap" data-order="4" data-name="Claude pretending to be Jaap" data-note="Model 6 calls 0 of 7 passages AI">
 
@@ -603,3 +603,7 @@ Paste something below and model 3 will judge it. It runs in your own browser and
 <div id="style-detector"><p><em>The box to paste your text in appears here on the blog.</em></p></div>
 <link rel="stylesheet" href="/style-detector/tool.css">
 <script type="module" src="/style-detector/tool.js"></script>
+
+## The code
+
+The code of all 6 models, every text they were tested on and the results are on GitHub: [southriverblog/style-detector](https://github.com/southriverai/southriverblog/tree/main/style-detector).

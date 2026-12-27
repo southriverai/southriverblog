@@ -58,6 +58,8 @@ test("readers without scripts see one version, and who wrote it", () => {
   assert.equal(tags.length, versions.length);
   assert.equal(tags.filter((t) => !t.endsWith(" hidden>")).length, 1);
   if (defaultVersion.id !== "human") assert.match(teaser, /^Written by Claude/);
+  const shared = html.replace(/<div class="version"[\s\S]*<\/div>(?=\s*<link)/, "|").split("|");
+  for (const part of shared) assert.ok(part.includes("southriverblog/tree/main/style-detector"));
 });
 test("comma counting separates the two writers on a topic it has not seen", () => {
   const all = samples();
