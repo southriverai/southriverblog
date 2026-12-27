@@ -1,0 +1,37 @@
+/* The charts of the post "CCC wings are dumb". */
+.fig, .tip{--ink:var(--text);--mute:var(--muted);--c-c:light-dark(#00b894,#00a888);--c-d:light-dark(#257de0,#338ced);--c-ccc:light-dark(#f47230,#e76624);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.fig{margin:32px 0}
+.fig img{margin:0}
+.fig .note{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
+.fig .note strong{color:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+.legend svg{width:22px;height:14px;overflow:visible}
+.plot svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+.plot text{fill:var(--mute);font-size:12px}
+.plot text.lab,.plot text.rowlab{fill:var(--ink);font-size:13px}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot .base,.plot .diag{stroke:var(--mute);stroke-width:1}
+.plot .pts{fill:none;stroke-width:3.5;stroke-linecap:round}
+.plot .med{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.plot .mk{stroke:var(--bg);stroke-width:2}
+.plot .dot{fill:var(--ink);fill-opacity:.55;stroke:var(--bg);stroke-width:1.5}
+.plot .dot2{stroke:var(--bg);stroke-width:1.2}
+.plot .dot2.out{fill:var(--bg);stroke-width:1.8}
+.ell{fill:var(--ink);fill-opacity:.07;stroke:var(--ink);stroke-opacity:.55;stroke-width:1.5}
+.ctr{stroke:var(--ink);stroke-width:2;fill:none}
+.plot .halo{fill:none;stroke:var(--bg);stroke-width:6;stroke-linejoin:round;opacity:.9}
+.plot text.halotext{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.plot .clip{fill:var(--ink)}
+.plot text.cliplab{font-size:11px}
+.plot .hit{fill:transparent;outline:none}
+.plot .hit:focus-visible{stroke:var(--ink);stroke-width:1}
+.civ{stroke:var(--ink);stroke-width:2}
+.reftick{stroke:var(--ink);stroke-width:2}
+.adj{fill:var(--ink)}
+.raw{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.tip{position:fixed;z-index:30;display:none;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.4;max-width:280px}
+.fig .scroll{overflow:auto;max-height:420px}
+details{margin:12px 0 24px;font-size:15px}
+summary{cursor:pointer}

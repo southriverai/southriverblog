@@ -31,6 +31,11 @@ the build.
 
 Pushing to `main` publishes the blog. Vercel builds other branches as previews.
 
+## The CCC wings analysis
+
+`ccc-wings/` holds the code and reports behind the post "CCC wings are dumb". Its charts are in
+`site/public/ccc-wings/`. See [its README](ccc-wings/README.md).
+
 ## The old GitHub Pages address
 
 `index.html` and `post.html` in the root only send visitors of

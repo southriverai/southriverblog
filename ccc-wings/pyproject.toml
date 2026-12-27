@@ -1,0 +1,11 @@
+[project]
+name = "jaap-para"
+version = "0.1.0"
+description = "CCC versus EN-D paragliders: competition data, track-based speeds and incident rates"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "matplotlib (>=3.9,<4.0)",
+]
+
+[tool.poetry]
+package-mode = false
