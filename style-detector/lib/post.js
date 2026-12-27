@@ -1,5 +1,5 @@
 // Fills the shared tables, the chart and the paste-your-own box into a version of the post.
-import { versions } from "./corpus.js";
+import { defaultVersion, read, versions } from "./corpus.js";
 
 const percent = (x) => `${Math.round(100 * x)}%`;
 
@@ -42,5 +42,30 @@ Paste something below and model 3 will judge it. It runs in your own browser and
 <link rel="stylesheet" href="/style-detector/tool.css">
 <script type="module" src="/style-detector/tool.js"></script>`;
 
-export const fillPost = (source, results) =>
-  source.replace(/^\{\{(\w+)\}\}$/gm, (_, part) => ({ models: () => modelTable(results), versions: () => versionTable(results), chart: () => chart(results), box: () => box })[part]());
+const at = (key) => `<div data-at="${key}"></div>`;
+
+/** One version as a post of its own. */
+export function fillPost(source, results) {
+  const parts = { models: modelTable, versions: versionTable, chart, box: () => box };
+  return source.replace(/^\{\{(at:)?([\w-]+)\}\}$/gm, (_, place, name) => {
+    if (place) return at(name);
+    const part = parts[name](results);
+    // A table or chart is the same in every version, so it is a fixed place too.
+    return name === "box" ? part : `${at(`${name}-start`)}\n\n${part}\n\n${at(`${name}-end`)}`;
+  });
+}
+
+/** The whole post: every version in one text, the default one first and the others hidden.
+ * page/versions.js adds the bar that flips between them. Without it readers see the default. */
+export function fillAllVersions(results) {
+  const best = results.comparison.reduce((a, b) => (b.balanced > a.balanced ? b : a));
+  const title = read(defaultVersion.path).match(/^# .+$/m)[0];
+  const texts = [defaultVersion, ...versions.filter((v) => v !== defaultVersion)].map((v) => {
+    const { calledAI, passages } = best.versions[v.id];
+    let text = fillPost(read(v.path).replace(/^# .+$/m, "").replace(/^\{\{box\}\}$/m, ""), results).trim();
+    if (v !== defaultVersion) text = text.replace(/<style>.*?<\/style>\n?/g, "");
+    const order = versions.indexOf(v);
+    return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="Model ${best.number} calls ${calledAI} of ${passages} passages AI"${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
+  });
+  return `${title}\n\n${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box}\n`;
+}

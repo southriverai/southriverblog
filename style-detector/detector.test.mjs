@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { featureNames, features, paragraphsOf, passagesOf, wordsOf } from "./lib/features.js";
-import { read, samples, topics, versions, versionText } from "./lib/corpus.js";
+import { defaultVersion, read, samples, topics, versions, versionText } from "./lib/corpus.js";
 import { models } from "./lib/models.js";
-import { fillPost } from "./lib/post.js";
+import { fillAllVersions } from "./lib/post.js";
+import { renderPost } from "../site/render.mjs";
 import { score, train } from "./lib/model.js";
 
 test("every feature has a name and a number", () => {
@@ -38,14 +39,25 @@ test("a topic the model has not seen is still told apart", () => {
 test("the saved model matches the features", () => {
   assert.deepEqual(JSON.parse(readFileSync(new URL("model.json", import.meta.url))).features, featureNames);
 });
-test("every version of the post states the same numbers", () => {
+test("every version Claude wrote states the same numbers", () => {
   const numbers = (v) => new Set(versionText(v.path).replace(/2,000/g, "2000").match(/\d+/g));
-  const [first, ...rest] = versions.map(numbers);
+  const [first, ...rest] = versions.filter((v) => v.id !== "human").map(numbers);
   for (const n of rest) assert.deepEqual([...n].sort(), [...first].sort());
 });
 test("the post is built from the results as they are now", () => {
   const results = JSON.parse(readFileSync(new URL("results.json", import.meta.url)));
-  assert.equal(readFileSync(new URL("../post_markdown/the-slob-and-the-slop.md", import.meta.url), "utf8"), fillPost(read("../versions/jaap.md"), results));
+  assert.equal(readFileSync(new URL("../post_markdown/lets-talk-about-slop.md", import.meta.url), "utf8"), fillAllVersions(results));
+});
+test("every version has the same places to flip between, in the same order", () => {
+  const places = (v) => read(v.path).match(/^\{\{.+\}\}$/gm);
+  for (const v of versions) assert.deepEqual(places(v), places(versions[0]), v.id);
+});
+test("readers without scripts see one version, with its own teaser", () => {
+  const { html, teaser } = renderPost(fillAllVersions(JSON.parse(readFileSync(new URL("results.json", import.meta.url)))));
+  const tags = html.match(/<div class="version"[^>]*>/g);
+  assert.equal(tags.length, versions.length);
+  assert.equal(tags.filter((t) => !t.endsWith(" hidden>")).length, 1);
+  assert.ok(read(defaultVersion.path).includes(teaser.slice(0, 60)));
 });
 test("comma counting separates the two writers on a topic it has not seen", () => {
   const all = samples();

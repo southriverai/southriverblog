@@ -1,8 +1,10 @@
-# The slob and the slop
+# Let's talk about slop
 
 I wrote some of the posts on this blog, and an AI wrote the others. My posts had typos and very long sentences. In one of them, a plastic bag became a "plastic back". The AI posts had no such mistakes. So this blog has a slob and it has slop. I wanted to know if a machine can tell the two apart.
 
 I asked Claude, the AI that wrote those posts, to build a detector for its own writing. That is like asking the fox to design the lock on the henhouse. The detector works.
+
+{{at:setup}}
 
 ## How the test works
 
@@ -17,6 +19,8 @@ We compared six models. The simplest is first:
 5. Meaning embeddings. A neural network turns each passage into 384 numbers that describe its meaning.
 6. Style embeddings. This network is called StyleDistance. Its makers trained it to ignore the topic and to look only at the style.
 
+{{at:results}}
+
 ## Which model won
 
 {{models}}
@@ -29,6 +33,8 @@ I use about two commas per hundred words. Claude uses almost six. Claude also pu
 
 Only the style network beats the comma counter. It gets 133 of 136 passages right. Six topics is a small test, but the style network stays ahead when we draw the topics again at random.
 
+{{at:outside}}
+
 ## Posts from outside the test
 
 Claude wrote [CCC wings are dumb](/posts/ccc-wings-are-dumb), and no model trained on it. The style network catches 33 of its 43 passages. The comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), and there it tried to sound like me. The style network catches 5 of those 13 passages. The grammar model catches 11.
@@ -37,6 +43,8 @@ So the model that wins the test is also the easiest to fool with a disguise.
 
 A humanizer did not help. The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules that makes text read less like AI. Claude once rewrote the CCC post with those rules. The style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 
+{{at:versions}}
+
 ## Six versions of this post
 
 Claude also wrote this post. It wrote the post six times, with the same facts and a different setting each time. This is how many passages of each version the models call AI:
@@ -44,6 +52,8 @@ Claude also wrote this post. It wrote the post six times, with the same facts an
 {{versions}}
 
 The humanizer fools the comma counter, but the style network still catches every passage. The version without commas does a little better. The versions that imitate me get away. Claude had an advantage there, because it already knew what the models look for.
+
+{{at:caution}}
 
 ## What a detector cannot do
 

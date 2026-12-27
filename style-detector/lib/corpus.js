@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { passagesOf } from "./features.js";
 
 const DATA = new URL("../data/", import.meta.url);
@@ -6,16 +6,21 @@ export const MIN_WORDS = 100;
 
 export const read = (path) => readFileSync(new URL(path, DATA), "utf8");
 
-// The versions of the post, in the order of the table. {{...}} marks a table or chart that all share.
+// The versions of the post, in the order of the table. {{...}} marks a table or chart that all share,
+// and {{at:...}} a place that readers keep when they flip to another version.
+// Jaap's own rewrite joins as soon as versions/human.md exists.
 export const versions = [
+  ["human", "Jaap, by hand"],
   ["full-slop", "Slop turned up to the maximum"],
   ["plain", "Claude without instructions"],
   ["humanizer", "Claude after the STE80 Humanizer"],
   ["no-commas", "Claude with the commas taken out"],
   ["jaap", "Claude pretending to be Jaap"],
   ["full-slob", "The same with typos"],
-].map(([id, name]) => ({ id, name, path: `../versions/${id}.md` }));
-export const versionText = (path) => read(path).replace(/^\{\{\w+\}\}$/gm, "");
+].map(([id, name]) => ({ id, name, path: `../versions/${id}.md` }))
+  .filter((v) => existsSync(new URL(v.path, DATA)));
+export const defaultVersion = versions.find((v) => v.id === "human") ?? versions.find((v) => v.id === "jaap");
+export const versionText = (path) => read(path).replace(/^\{\{[\w:-]+\}\}$/gm, "");
 
 // Every topic has one text by each writer, so topic alone can't give the writer away.
 export const topics = [

@@ -38,7 +38,7 @@ Pushing to `main` publishes the blog. Vercel builds other branches as previews.
 
 ## The style detector
 
-`style-detector/` holds the code, texts and results behind the post "The slob and the slop". The build
+`style-detector/` holds the code, texts and results behind the post "Let's talk about slop". The build
 copies its paste-your-own-text box to `/style-detector/`. See [its README](style-detector/README.md).
 
 ## The old GitHub Pages address

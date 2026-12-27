@@ -1,7 +1,7 @@
 # Style detector: Jaap or AI
 
 Tells Jaap's writing from Claude's, passage by passage. This is the work behind the post
-[The slob and the slop](https://southriverblog.vercel.app/posts/the-slob-and-the-slop).
+[Let's talk about slop](https://southriverblog.vercel.app/posts/lets-talk-about-slop).
 
 Six models do the same job, simplest first (`lib/models.js`). They know two writers only, so for text
 by anyone else the answer means nothing: the comma counter calls all of *Alice in Wonderland* AI.
@@ -31,10 +31,18 @@ browser and can say why.
 ## The versions of the post
 
 `versions/` has the post in six settings with the same facts, from full slop to Jaap with typos.
-`{{...}}` marks the tables and chart they share. `node build-post.mjs <version>` writes the post from
-one of them. The humanizer version follows the rules of the
+`{{...}}` marks the tables and chart they share. The humanizer version follows the rules of the
 [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) (MIT), applied to the plain version.
 Claude knew what the models look for when it wrote all six.
+
+`node build-post.mjs` puts all of them in one markdown post, each in its own `<div class="version">`.
+The default one comes first and the others are hidden. `page/versions.js` adds the bar at the bottom of
+the screen that flips between them and keeps the reader's place. It does that with the `{{at:...}}`
+lines, which every version has in the same order. Between two of those lines a version can split, join
+or add paragraphs freely.
+
+Jaap's own rewrite goes in `versions/human.md`. It then becomes the default by itself, and joins the
+scores and the table at the next `evaluate.mjs` (after `embed.py`).
 
 ## The texts
 

@@ -1,8 +1,10 @@
-# The slob and the slop
+# Let's talk about slop
 
 Some of the posts on this blog were written by me and some by an AI. My own posts came with typos, sentences that run on for half a paragraph and at least one plastic back that should have been a bag. The AI posts had none of that. So there is a slob on this blog and there is slop on this blog and I wanted a machine that can tell the two apart.
 
 I asked Claude, the AI in question, to build a detector for its own writing. That is a bit like asking the fox to design the lock on the henhouse but it did come back with something that works.
+
+{{at:setup}}
 
 ## How to catch a robot
 
@@ -17,6 +19,8 @@ There is more than one way to do this so we lined up six of them from very stupi
 5. **Meaning embeddings.** A neural network that turns every passage into 384 numbers that describe what it is about.
 6. **Style embeddings.** A similar network called StyleDistance that was trained to ignore what you say and only look at how you say it.
 
+{{at:results}}
+
 ## Who won?
 
 {{models}}
@@ -29,11 +33,15 @@ I use about two of them per hundred words and Claude uses almost six. It especia
 
 Only the style network does better. It gets 133 out of 136 passages right. Now let's be honest, six topics is not a lot of data but if I redraw the topics at random the style network keeps its lead.
 
+{{at:outside}}
+
 ## Out of the lab
 
 [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude and none of the models trained on it. The style network catches 33 of its 43 passages and the comma counter 38. Then there is [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) which Claude wrote while trying to sound like me. There the style network catches only 5 out of 13 while the grammar model still gets 11. So the best model in the lab is also the easiest one to fool with a fake mustache.
 
 You can also download a disguise. At some point the CCC post was rewritten with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) that should make a text read less like AI. The style network caught 35 out of 43 passages before the rewrite and 36 out of 45 after it. Great success!
+
+{{at:versions}}
 
 ## Six versions of this post
 
@@ -42,6 +50,8 @@ A small confession. This post was also written by Claude. Six times actually, wi
 {{versions}}
 
 The humanizer fools the comma counter but the style network still catches all of it. Taking out the commas helps a little more. What really works is pretending to be me. To be fair Claude was cheating a bit because by then it knew exactly what the models were looking for.
+
+{{at:caution}}
 
 ## Alice in Wonderland was written by a robot
 
