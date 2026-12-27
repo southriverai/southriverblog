@@ -1,6 +1,6 @@
-# The speed to fly in 2027
+# The speed to fly at Christmas
 
-Last year I [trained a small neural network to fly a paraglider](/posts/the-speed-to-fly-in-2026). It beat every strategy I could think of, in what I described at the time as a very shit atmospheric model. Then I spent a good while [torturing 19 million climbs](/posts/a-slightly-more-advanced-model-for-paragliding-atmospherics) until they gave me a better one. Time to put the two together and ask the question again: *in 2027 can we choose a better speed to fly?*
+Last year I [trained a small neural network to fly a paraglider](/posts/the-speed-to-fly-in-2026). It beat every strategy I could think of, in what I described at the time as a very shit atmospheric model. Then I spent a good while [torturing 19 million climbs](/posts/a-slightly-more-advanced-model-for-paragliding-atmospherics) until they gave me a better one. It is Christmas and most of the thermals are on holiday, so this is a good time to put the two together and ask the question again: *can we choose a better speed to fly?*
 
 The short answer is yes, about 10% further than the best three zones strategy I could find. The more interesting answer is that this time I could read what the network had learned, and it fits on a sticker on your cockpit.
 
@@ -111,15 +111,15 @@ So I would not trust the kilometers. Nobody should plan a retrieve based on my s
 
 There is still plenty missing. There is no wind and no terrain, and you find every working thermal on your line without searching for it. In real life you see clouds, birds and other pilots, and you know that the sunny ridge ahead usually works. All of that should make it easier to leave a weak climb. On the other hand my simulated pilot cores every thermal instantly and never gets tired, cold or scared. Also, my idea of when the day ends comes from when people stopped logging climbs, and some of them simply went for a beer.
 
-So is this the speed to fly in 2027? For my simulated pilots, yes. For the rest of us: be greedy at the top, humble at the bottom, and stop being picky after lunch.
+So is this the speed to fly at Christmas? For my simulated pilots, yes, and for the rest of the year as well. For the rest of us: be greedy at the top, humble at the bottom, and stop being picky after lunch.
 
 *Do you think you can do better?*  
 *All the code used for this experiment, including the trained network, is published at:*  
-[*https://github.com/southriverai/paraai/tree/b3c388134af08d4430c290edff1689d2d117bf7a*](https://github.com/southriverai/paraai/tree/b3c388134af08d4430c290edff1689d2d117bf7a)  
+[*https://github.com/southriverai/paraai/tree/746e77dafeb267260911a69523465e2b7f374d31*](https://github.com/southriverai/paraai/tree/746e77dafeb267260911a69523465e2b7f374d31)  
 *Write your own strategies and compete!*
 
-[image1]: images/the-speed-to-fly-in-2027/hist.png
+[image1]: images/the-speed-to-fly-at-christmas/hist.png
 
-[image2]: images/the-speed-to-fly-in-2027/day.png
+[image2]: images/the-speed-to-fly-at-christmas/day.png
 
-[image3]: images/the-speed-to-fly-in-2027/threshold.png
+[image3]: images/the-speed-to-fly-at-christmas/threshold.png
