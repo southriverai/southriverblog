@@ -1,35 +1,32 @@
-// Fills a new database once with the posts that used to be in post_markdown/, and with the draft
-// that was waiting in a pull request, all read from this repository's history.
+// Fills a new database once with the posts that used to be in post_markdown/, read
+// from this repository's history.
 import { transaction } from "./db.mjs";
 
-const REPO = "https://raw.githubusercontent.com/southriverai/southriverblog";
-const PUBLISHED = "fee47ef6101b81d44be8d11299c23f586b726dd0";
-const DRAFT = { slug: "lets-talk-about-slop", commit: "60f0e59b4d9531d5fc0e8ea5734d9ce8d9e35a35" };
+const POSTS = "https://raw.githubusercontent.com/southriverai/southriverblog/0c4ef73c103ee6de8e2a24cde3e22960c22fffd5/post_markdown";
 
-async function read(commit, file) {
-  const answer = await fetch(`${REPO}/${commit}/${file}`);
-  if (!answer.ok) throw new Error(`${file} at ${commit}: ${answer.status}`);
+async function read(file) {
+  const answer = await fetch(`${POSTS}/${file}`);
+  if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
   return answer.text();
 }
 
 export async function importPosts(db) {
   if ((await db.query("select 1 from settings where key = 'imported'")).rows.length) return;
-  const { files } = JSON.parse(await read(PUBLISHED, "post_markdown/manifest.json"));
+  const { files } = JSON.parse(await read("manifest.json"));
   const posts = await Promise.all(
     files.map(async ({ filename, created_at, updated_at }) => ({
       slug: filename.replace(/\.md$/, ""),
-      body: await read(PUBLISHED, `post_markdown/${filename}`),
+      body: await read(filename),
       created_at,
       updated_at,
     })),
   );
-  posts.push({ slug: DRAFT.slug, body: await read(DRAFT.commit, `post_markdown/${DRAFT.slug}.md`) });
   await transaction(db, async (c) => {
     const first = await c.query("insert into settings values ('imported', now()::text) on conflict do nothing returning key");
     if (!first.rows.length) return;
     for (const { slug, body, created_at, updated_at } of posts) {
       await c.query("insert into posts (slug, body, live_body, published_at, updated_at) values ($1, $2, $3, $4, $5)", [
-        slug, body, created_at ? body : null, created_at ?? null, updated_at ?? null,
+        slug, body, body, created_at, updated_at,
       ]);
       await c.query("insert into revisions (slug, body, author) values ($1, $2, 'jaap')", [slug, body]);
     }

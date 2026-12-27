@@ -1,0 +1,72 @@
+# Style detector: Jaap or AI
+
+Tells Jaap's writing from Claude's, passage by passage. This is the work behind the post
+[Let's talk about slop](https://southriverblog.vercel.app/posts/lets-talk-about-slop).
+
+Six models do the same job, simplest first (`lib/models.js`). They know two writers only, so for text
+by anyone else the answer means nothing: the comma counter calls all of *Alice in Wonderland* AI.
+
+## Results
+
+Tested on topics hidden during training, in passages of about 100 words. "Average" counts both writers
+equally. The range redraws the six topics at random 2,000 times.
+
+| Model | Jaap right (106) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. Counting commas | 95 | 26 | 88% | 84 to 93% | 38 | 8 |
+| 2. Burrows's Delta | 80 | 24 | 78% | 71 to 86% | 38 | 11 |
+| 3. Grammar and rhythm | 87 | 27 | 86% | 79 to 96% | 41 | 11 |
+| 4. Runs of three characters | 99 | 21 | 82% | 69 to 93% | 23 | 7 |
+| 5. Meaning embeddings (all-MiniLM-L6-v2) | 66 | 19 | 63% | 53 to 77% | 24 | 8 |
+| 6. Style embeddings (StyleDistance) | 103 | 30 | 99% | 98 to 100% | 33 | 5 |
+
+"CCC wings are dumb" and "The speed to fly at Christmas" were written by Claude, the second one in
+Jaap's voice. No model trained on them. Against the comma counter, only model 6 is clearly better and
+only model 5 clearly worse. Everything is in `results.json`.
+
+Models 3 to 6 are logistic regressions on different numbers. How strongly each one is held back is
+chosen inside the training topics. Model 3 is the one in the box in the post, because it runs in a
+browser and can say why.
+
+## The versions of the post
+
+`versions/` has the post in six settings with the same facts, from full slop to Jaap with typos.
+`{{...}}` marks the tables and chart they share. The humanizer version follows the rules of the
+[STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) (MIT), applied to the plain version.
+Claude knew what the models look for when it wrote all six.
+
+`node build-post.mjs` puts all of them in one markdown post, `post.md`, each in its own `<div class="version">`.
+The default one comes first and the others are hidden. `page/versions.js` adds the bar at the bottom of
+the screen that flips between them and keeps the reader's place. It does that with the `{{at:...}}`
+lines, which every version has in the same order. Between two of those lines a version can split, join
+or add paragraphs freely.
+
+Jaap's own rewrite goes in `versions/human.md`. It then becomes the default by itself, and joins the
+scores and the table at the next `evaluate.mjs` (after `embed.py`).
+
+## The texts
+
+- `data/jaap/`: his six posts as of 16 March 2026, before Claude corrected anything.
+- `data/edited/`: the same posts after Claude's corrections. The scores barely change.
+- `data/claude/`: written by Claude for this experiment, one per topic. Claude had read Jaap's posts
+  and knew the texts were for a detector, so these are not blind samples.
+- `data/test/`: AI posts written before the detector existed, and never trained on.
+  "The speed to fly at Christmas" is the first draft, when it was still called "in 2027".
+- `data/rewrite/`: the CCC post before and after Claude rewrote it to read less like AI.
+- `data/others/`: public domain openings of three novels, from Project Gutenberg through NLTK.
+
+Whether Jaap had AI help with the six posts isn't recorded. The detector assumes he didn't.
+
+## Run it
+
+Needs only Node. The embeddings are saved in `data/embeddings/`; after a change to any text, run
+`embed.py` again (it says how).
+
+```bash
+node evaluate.mjs     # tests, trains, writes results.json and model.json
+node build-post.mjs   # writes post.md with the new numbers; save it as the post in the admin
+node --test
+```
+
+`page/` is the box in the post where readers paste their own text. It runs in the browser and sends
+nothing anywhere.
