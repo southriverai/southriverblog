@@ -4,8 +4,8 @@
 
 Everything the scripts download or generate lives outside the repo, in
 `~/data/jaap-para/` (or wherever `JAAP_PARA_DATA` points; see `scripts/paths.py`).
-That folder's `README.md` describes its layout. The repo keeps only the code and these
-write-ups. Run the scripts with no path arguments
+That folder's `README.md` describes its layout. The repo keeps the code, these
+write-ups, and copies of the tables and reports in `data/` and `figures/`. Run the scripts with no path arguments
 and they read and write the folders below.
 
 | File | What it is | How it was made |
@@ -17,7 +17,7 @@ and they read and write the folders below.
 | `speeds/track_speeds.log.tsv` | What happened to each task archive: analysed (with tracks dropped and cleaned), or why it was skipped | Same command |
 | `speeds/track_speeds_report.md` | Speed by class: raw, per pilot, skill-adjusted km/h, land-outs counted, ranking places from switching, by CIVL ranking, within pilot, and the code that computes it | `poetry run python scripts/speed_model.py` |
 | `speeds/final_glide.csv`, `speeds/final_glide.log.tsv`, `speeds/final_glide_report.md` | One row per pilot-task that reached 80% of the course: whether it has a final glide or why not, and the glide's length, height lost, time, speed and glide ratio and the time from 80% to goal; the log of tasks and pilots left out; the final glide report by class | `poetry run python scripts/final_glide.py`, after `track_speeds.py` and `build_tracks_alt.py` |
-| `reference/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not. Not in git, so Time Machine is its only history; versions up to 2026-12-20 are in the repo's git history | By hand |
+| `reference/glider_lines.csv` | Two-liner or three-liner for each EN-D model with 3 or more entries, kept by hand. Each row says whether it was checked against a source (with the link) or not. A copy is in `data/`; versions up to 2026-12-20 are in the repo's git history | By hand |
 | `figures/speed_cloud_by_rank.png`, `figures/pilots_on_both.png` | Every timed pilot-task by CIVL ranking; each pilot timed on both two-liner D and CCC | `poetry run python scripts/speed_plots.py` |
 | `igc/` | Every task's track archive exactly as Airtribune serves it (538 archives, 8.6 GB), never changed: one IGC file per pilot with 1 Hz fixes, both altitudes and all headers. Everything else built from tracks is rebuilt from here offline | `poetry run python scripts/fetch_igc.py --all` |
 | `airtribune/`, `tracks/` | Cached event pages (46 MB) and the tracks parsed from `igc/` for speeds (447 MB: position every 10 s) | `collect_airtribune.py`, `track_speeds.py` |

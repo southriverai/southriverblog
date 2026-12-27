@@ -28,14 +28,27 @@ the post is right.
 - `blog/are-ccc-wings-dumb.html`: the old standalone page, which now redirects to the post.
   `scripts/blog_page.py` and `scripts/blog_reader.py` built it.
 
-## What is not here
+## The pilot tables
 
-Pilots who died in accidents are not named in the comments.
+`data/pilots/` has one row per pilot entry or per pilot and task, with names, rankings and
+results, from public Airtribune pages and tracks:
 
-Tables and tracks with one row per pilot are left out, because they hold names, rankings and
-landing places. The incident report is left out too: its list of single flights could point
-to a pilot. The scripts rebuild all of it from public pages into `~/data/jaap-para` (set
-`JAAP_PARA_DATA` to use another folder). The tracks take about 12 GB.
+- `airtribune_registrations_<year>_cat2.csv`: who entered with which wing.
+- `track_speeds.csv` and `final_glide.csv`: speed on course and final glide.
+- `flights.csv`: hours flown and landing place.
+- `candidates.csv`: the possible reserve throws behind the post's incident figure, with the
+  report in `data/incident_report.md` and a chart per flight in `data/candidates/`. This is a
+  best-effort list that the script made from published tracks. It has not been confirmed
+  flight by flight.
+
+Where the CIVL ID column held a longer number, such as a national ID typed into the wrong
+box, it says `removed-1`, `removed-2` and so on.
+
+Earlier versions of the code, notes and speed tables are on the branch
+[ccc-wings-history](https://github.com/southriverai/southriverblog/tree/ccc-wings-history).
+
+The raw tracks are not here, because they take about 12 GB. The scripts download them again
+into `~/data/jaap-para` (set `JAAP_PARA_DATA` to use another folder).
 
 ## Run it
 
