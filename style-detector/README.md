@@ -17,7 +17,7 @@ Tested on topics hidden during training, in passages of about 100 words:
 | Jaap, "The desk" (fiction) | 46 | 12 |
 | Claude, the same six topics | 30 | 26 |
 | "CCC wings are dumb", by Claude | 43 | 40 |
-| "The speed to fly in 2027", by Claude in Jaap's voice | 13 | 9 |
+| "The speed to fly at Christmas", by Claude in Jaap's voice | 13 | 9 |
 
 Counting commas alone (more than about 4 per 100 words means AI) gets 121 of the 136 held-out
 passages right. The model gets 119. All numbers are in `results.json`.
@@ -29,6 +29,7 @@ passages right. The model gets 119. All numbers are in `results.json`.
 - `data/claude/`: written by Claude for this experiment, one per topic. Claude had read Jaap's posts
   and knew the texts were for a detector, so these are not blind samples.
 - `data/test/`: AI posts written before the detector existed, and never trained on.
+  "The speed to fly at Christmas" is the first draft, when it was still called "in 2027".
 - `data/rewrite/`: the CCC post before and after Claude rewrote it to read less like AI.
 - `data/others/`: public domain openings of three novels, from Project Gutenberg through NLTK.
 

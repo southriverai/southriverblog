@@ -42,7 +42,7 @@ async function copyStyleDetector() {
   const examples = [
     ["This post", "post_markdown/the-slob-and-the-slop.md"],
     ["CCC wings are dumb (AI)", "post_markdown/ccc-wings-are-dumb.md"],
-    ["The speed to fly in 2027 (AI)", "style-detector/data/test/the-speed-to-fly-in-2027.md"],
+    ["The speed to fly at Christmas (AI)", "style-detector/data/test/the-speed-to-fly-at-christmas.md"],
     ["The insane engineering of paragliding (Jaap)", "style-detector/data/jaap/the-insane-engineering-of-paragliding.md"],
     ["Alice in Wonderland (neither)", "style-detector/data/others/alice-in-wonderland.md"],
   ];
