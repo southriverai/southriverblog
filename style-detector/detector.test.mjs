@@ -52,12 +52,12 @@ test("every version has the same places to flip between, in the same order", () 
   const places = (v) => read(v.path).match(/^\{\{.+\}\}$/gm);
   for (const v of versions) assert.deepEqual(places(v), places(versions[0]), v.id);
 });
-test("readers without scripts see one version, with its own teaser", () => {
+test("readers without scripts see one version, and who wrote it", () => {
   const { html, teaser } = renderPost(fillAllVersions(JSON.parse(readFileSync(new URL("results.json", import.meta.url)))));
   const tags = html.match(/<div class="version"[^>]*>/g);
   assert.equal(tags.length, versions.length);
   assert.equal(tags.filter((t) => !t.endsWith(" hidden>")).length, 1);
-  assert.ok(read(defaultVersion.path).includes(teaser.slice(0, 60)));
+  if (defaultVersion.id !== "human") assert.match(teaser, /^Written by Claude/);
 });
 test("comma counting separates the two writers on a topic it has not seen", () => {
   const all = samples();

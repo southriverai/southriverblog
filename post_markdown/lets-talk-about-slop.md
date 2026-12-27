@@ -1,5 +1,7 @@
 # Let's talk about slop
 
+*Written by Claude, in six versions. The bar at the bottom of the screen flips between them.*
+
 <div class="version" data-version="jaap" data-order="4" data-name="Claude pretending to be Jaap" data-note="Model 6 calls 0 of 7 passages AI">
 
 Some of the posts on this blog were written by me and some by an AI. My own posts came with typos, sentences that run on for half a paragraph and at least one plastic back that should have been a bag. The AI posts had none of that. So there is a slob on this blog and there is slop on this blog and I wanted a machine that can tell the two apart.
@@ -75,12 +77,12 @@ A small confession. This post was also written by Claude. Six times actually, wi
 
 | AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Slop turned up to the maximum | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
+| Claude at full slop | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 4/6 | 6/6 | 5/6 | 1/6 | 6/6 |
 | Claude after the STE80 Humanizer | 1/5 | 4/5 | 4/5 | 3/5 | 0/5 | 5/5 |
 | Claude with the commas taken out | 0/6 | 4/6 | 3/6 | 4/6 | 1/6 | 4/6 |
 | Claude pretending to be Jaap | 0/7 | 4/7 | 1/7 | 1/7 | 1/7 | 0/7 |
-| The same with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
@@ -98,7 +100,7 @@ This is also not the cleanest experiment in the world. The Claude texts used for
 
 </div>
 
-<div class="version" data-version="full-slop" data-order="0" data-name="Slop turned up to the maximum" data-note="Model 6 calls 6 of 6 passages AI" hidden>
+<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="Model 6 calls 6 of 6 passages AI" hidden>
 
 In today's rapidly evolving digital landscape, one question looms larger than ever: who actually wrote this? On this very blog, some posts are mine — messy, meandering, and gloriously human — and some were crafted by an AI. My posts came with typos, sprawling sentences, and a now-legendary "plastic back" that should have been a bag. The AI's posts? Flawless. Polished. Soulless. Welcome to the battle of the slob and the slop.
 
@@ -174,12 +176,12 @@ Now for the twist: this post was written by Claude, too. Not once, but six times
 
 | AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Slop turned up to the maximum | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
+| Claude at full slop | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 4/6 | 6/6 | 5/6 | 1/6 | 6/6 |
 | Claude after the STE80 Humanizer | 1/5 | 4/5 | 4/5 | 3/5 | 0/5 | 5/5 |
 | Claude with the commas taken out | 0/6 | 4/6 | 3/6 | 4/6 | 1/6 | 4/6 |
 | Claude pretending to be Jaap | 0/7 | 4/7 | 1/7 | 1/7 | 1/7 | 0/7 |
-| The same with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
@@ -273,12 +275,12 @@ This post was also written by Claude. In fact, it was written six times, with th
 
 | AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Slop turned up to the maximum | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
+| Claude at full slop | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 4/6 | 6/6 | 5/6 | 1/6 | 6/6 |
 | Claude after the STE80 Humanizer | 1/5 | 4/5 | 4/5 | 3/5 | 0/5 | 5/5 |
 | Claude with the commas taken out | 0/6 | 4/6 | 3/6 | 4/6 | 1/6 | 4/6 |
 | Claude pretending to be Jaap | 0/7 | 4/7 | 1/7 | 1/7 | 1/7 | 0/7 |
-| The same with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
@@ -372,12 +374,12 @@ Claude also wrote this post. It wrote the post six times, with the same facts an
 
 | AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Slop turned up to the maximum | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
+| Claude at full slop | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 4/6 | 6/6 | 5/6 | 1/6 | 6/6 |
 | Claude after the STE80 Humanizer | 1/5 | 4/5 | 4/5 | 3/5 | 0/5 | 5/5 |
 | Claude with the commas taken out | 0/6 | 4/6 | 3/6 | 4/6 | 1/6 | 4/6 |
 | Claude pretending to be Jaap | 0/7 | 4/7 | 1/7 | 1/7 | 1/7 | 0/7 |
-| The same with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
@@ -471,12 +473,12 @@ This post was also written by Claude. In fact it was written six times with the 
 
 | AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Slop turned up to the maximum | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
+| Claude at full slop | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 4/6 | 6/6 | 5/6 | 1/6 | 6/6 |
 | Claude after the STE80 Humanizer | 1/5 | 4/5 | 4/5 | 3/5 | 0/5 | 5/5 |
 | Claude with the commas taken out | 0/6 | 4/6 | 3/6 | 4/6 | 1/6 | 4/6 |
 | Claude pretending to be Jaap | 0/7 | 4/7 | 1/7 | 1/7 | 1/7 | 0/7 |
-| The same with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
@@ -494,7 +496,7 @@ The experiment isn't perfectly clean either. The Claude texts used for training 
 
 </div>
 
-<div class="version" data-version="full-slob" data-order="5" data-name="The same with typos" data-note="Model 6 calls 0 of 7 passages AI" hidden>
+<div class="version" data-version="full-slob" data-order="5" data-name="Claude as Jaap, with typos" data-note="Model 6 calls 0 of 7 passages AI" hidden>
 
 Some of the posts on this blog where written by me and some by an AI. My own posts came with typos and sentences that run on for half a paragraph and at least one plastic back that should of been a bag while the AI posts had none of that. So there is a slob on this blog and there is slop on this blog and i wanted a machine that can tell the two apart. 
 
@@ -568,12 +570,12 @@ A small confesion. This post was also written by Claude and actually it was writ
 
 | AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Slop turned up to the maximum | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
+| Claude at full slop | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 4/6 | 6/6 | 5/6 | 1/6 | 6/6 |
 | Claude after the STE80 Humanizer | 1/5 | 4/5 | 4/5 | 3/5 | 0/5 | 5/5 |
 | Claude with the commas taken out | 0/6 | 4/6 | 3/6 | 4/6 | 1/6 | 4/6 |
 | Claude pretending to be Jaap | 0/7 | 4/7 | 1/7 | 1/7 | 1/7 | 0/7 |
-| The same with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 

@@ -67,5 +67,7 @@ export function fillAllVersions(results) {
     const order = versions.indexOf(v);
     return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="Model ${best.number} calls ${calledAI} of ${passages} passages AI"${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
   });
-  return `${title}\n\n${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box}\n`;
+  // Says who wrote it before the first line, because most versions say "I" for Jaap.
+  const byline = defaultVersion.id === "human" ? "" : `*Written by Claude, in ${versions.length === 6 ? "six" : versions.length} versions. The bar at the bottom of the screen flips between them.*\n\n`;
+  return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box}\n`;
 }

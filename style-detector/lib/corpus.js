@@ -11,12 +11,12 @@ export const read = (path) => readFileSync(new URL(path, DATA), "utf8");
 // Jaap's own rewrite joins as soon as versions/human.md exists.
 export const versions = [
   ["human", "Jaap, by hand"],
-  ["full-slop", "Slop turned up to the maximum"],
+  ["full-slop", "Claude at full slop"],
   ["plain", "Claude without instructions"],
   ["humanizer", "Claude after the STE80 Humanizer"],
   ["no-commas", "Claude with the commas taken out"],
   ["jaap", "Claude pretending to be Jaap"],
-  ["full-slob", "The same with typos"],
+  ["full-slob", "Claude as Jaap, with typos"],
 ].map(([id, name]) => ({ id, name, path: `../versions/${id}.md` }))
   .filter((v) => existsSync(new URL(v.path, DATA)));
 export const defaultVersion = versions.find((v) => v.id === "human") ?? versions.find((v) => v.id === "jaap");
