@@ -1,7 +1,6 @@
 // Fills the shared tables, the chart and the paste-your-own box into a version of the post.
 import { versions } from "./corpus.js";
 
-const shortNames = { commas: "Commas", delta: "Delta", grammar: "Grammar", characters: "Characters", meaning: "Meaning", style: "Style" };
 const percent = (x) => `${Math.round(100 * x)}%`;
 
 const table = (head, rows) => [head, head.map(() => ":----"), ...rows].map((r) => `| ${r.join(" | ")} |`).join("\n");
@@ -16,7 +15,7 @@ function modelTable({ comparison }) {
 
 function versionTable({ comparison }) {
   return table(
-    ["Version", ...comparison.map((m) => shortNames[m.id])],
+    ["AI passages by model", ...comparison.map((m) => m.number)],
     versions.map((v) => [v.name, ...comparison.map((m) => `${m.versions[v.id].calledAI}/${m.versions[v.id].passages}`)]),
   );
 }

@@ -53,7 +53,7 @@ You can also download a disguise. At some point the CCC post was rewritten with 
 
 A small confession. This post was also written by Claude. Six times actually, with the same facts but a different setting every time. This is how many passages of each version the models call AI:
 
-| Version | Commas | Delta | Grammar | Characters | Meaning | Style |
+| AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Slop turned up to the maximum | 6/6 | 3/6 | 6/6 | 5/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 4/6 | 6/6 | 5/6 | 1/6 | 6/6 |
