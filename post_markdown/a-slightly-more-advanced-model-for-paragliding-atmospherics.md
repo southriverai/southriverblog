@@ -29,7 +29,7 @@ $$
 \\approx 50\\,\\mathrm{MW}  
 $$
 
-50 MW is about the power of a French nuclear submarine. Note that there is a bit of hand waving here since just a few hundred meters away there will also be a cold column of air of equal mass going down but let us ignore that for the sake of having big simple numbers.
+50 MW is about the power of a French nuclear submarine. Note that there is a bit of hand waving here since the half degree is a guess. Just a few hundred meters away there will also be a cold column of air of equal mass going down, but since we only count how much warmer our thermal is than that air, it is already included in our big simple number.
 
 $$  
 \\frac{50 \\mathrm{MW}}{60\\,\\mathrm{W/m^2}}  
