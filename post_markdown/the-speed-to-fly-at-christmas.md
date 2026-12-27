@@ -118,6 +118,10 @@ So is this the speed to fly at Christmas? For my simulated pilots, yes, and for 
 [*https://github.com/southriverai/paraai/tree/746e77dafeb267260911a69523465e2b7f374d31*](https://github.com/southriverai/paraai/tree/746e77dafeb267260911a69523465e2b7f374d31)  
 *Write your own strategies and compete!*
 
+## What is next?
+
+My thermals are still just numbers on a line. Real air flows over ridges, leans with the wind and sinks somewhere to make up for what goes up. The proper way to simulate that is computational fluid dynamics, or **CFD**. In the past CFD models were hard to use: you needed the right software, the right mesh, a lot of patience and preferably a PhD. But now AI is making everything easy, or so I am told. So next I want to find out if it can make me some air. Stay tuned for more flying machine learning!
+
 [image1]: images/the-speed-to-fly-at-christmas/hist.png
 
 [image2]: images/the-speed-to-fly-at-christmas/day.png
