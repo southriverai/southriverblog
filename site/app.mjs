@@ -218,7 +218,7 @@ export function createApp({ db, password, purge = async () => {} }) {
     if (posting && path === "/admin/sign-in") {
       const form = new URLSearchParams(await request.text());
       const wanted = form.get("next") ?? "";
-      const next = /^\/(admin|oauth\/authorize\?.*)$/.test(wanted) ? wanted : "/admin";
+      const next = /^\/(admin(\?post=[a-z0-9-]+)?|oauth\/authorize\?.*)$/.test(wanted) ? wanted : "/admin";
       const result = await auth.signIn(db, request, form.get("password") ?? "", password);
       return result.error ? signInPage(next, result.error) : go(next, { "set-cookie": result.cookie });
     }
@@ -232,7 +232,7 @@ export function createApp({ db, password, purge = async () => {} }) {
     if (path.startsWith("/admin/api/")) return signedIn ? adminApi(request, path.slice("/admin/api/".length), url) : problem("You are signed out. Reload the page to sign in.", 401);
     if (posting && path === "/admin/sign-out") return go("/admin", signedIn ? { "set-cookie": await auth.signOutEverywhere(db) } : {});
     if (reading && path === "/admin") {
-      if (!signedIn) return signInPage("/admin");
+      if (!signedIn) return signInPage(path + url.search);
       return html(adminPage("Admin", '<div id="app"></div>', '\n<script src="/admin/admin.js" type="module"></script>'), 200, PRIVATE);
     }
     return html(notFoundPage(), 404, PRIVATE);

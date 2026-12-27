@@ -75,6 +75,7 @@ test("a post that can't be shown can't be published, but can be opened", options
 
 test("nothing in the admin works without Jaap's sign-in, or from another site", options, async () => {
   assert.match(await page("/admin"), /type="password"/);
+  assert.equal((await signIn(PASSWORD, "/admin?post=two", "3.3.3.3")).headers.get("location"), "/admin?post=two");
   for (const [path, method] of [["posts"], ["posts/two"], ["posts/two", "PUT"], ["posts/two", "DELETE"], ["posts/two/publish", "POST"], ["images?path=images/a/b.png", "POST"]]) {
     assert.equal(await status(call(`/admin/api/${path}`, method, method && method !== "DELETE" ? "{}" : undefined)), 401, path);
   }

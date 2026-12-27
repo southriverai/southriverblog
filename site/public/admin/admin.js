@@ -1,5 +1,7 @@
 // The admin: a list of posts, and each post as readers will see it, with editing and notes per paragraph.
 const app = document.getElementById("app");
+const slug = new URLSearchParams(location.search).get("post"); // the open post, or null for the list
+const linkTo = (post) => `/admin?post=${post}`;
 const KEPT = "blog-admin-unsaved"; // text being typed, kept in this browser until it is saved
 
 const make = (tag, cls = "", ...content) => {
@@ -47,6 +49,12 @@ const kept = () => {
   }
 };
 
+/** Replaces the page, with what a post's own scripts added outside it, such as a bar or a tooltip. */
+function display(...content) {
+  for (const e of [...document.body.children]) if (e !== app && e.tagName !== "SCRIPT") e.remove();
+  app.replaceChildren(...content);
+}
+
 /** Runs `work` for a button: no double clicks, and a failure is shown at `message`. */
 async function attempt(b, message, work) {
   b.disabled = true;
@@ -70,7 +78,7 @@ async function showList() {
     if (p.live && p.changed) line.append(make("span", "tag", "unpublished changes"));
     if (p.open_notes) line.append(make("span", "tag", `${p.open_notes} open note${p.open_notes === 1 ? "" : "s"}`));
     const a = make("a", "", make("h2", "", p.title), line);
-    a.href = `#${p.slug}`;
+    a.href = linkTo(p.slug);
     return make("li", "", a);
   };
   const group = (name, list) => (list.length ? [make("h2", "group", name), make("ul", "posts", ...list.map(item))] : []);
@@ -79,7 +87,7 @@ async function showList() {
   signOut.action = "/admin/sign-out";
   const home = make("a", "", "South River Blog");
   home.href = "/";
-  app.replaceChildren(
+  display(
     make("header", "", home),
     make("main", "", button("New post", (e) => newPost(e.currentTarget), "main"), message, ...group("Drafts", posts.filter((p) => !p.live)), ...group("Published", posts.filter((p) => p.live))),
     make("footer", "", signOut),
@@ -89,26 +97,25 @@ async function showList() {
 function newPost(opener) {
   const title = make("input");
   title.required = true;
-  const slug = make("input");
-  slug.required = true;
-  slug.pattern = "[a-z0-9]+(-[a-z0-9]+)*";
-  slug.title = "Lowercase words with dashes between them";
-  slug.autocapitalize = "none";
+  const address = make("input");
+  address.required = true;
+  address.pattern = "[a-z0-9]+(-[a-z0-9]+)*";
+  address.title = "Lowercase words with dashes between them";
+  address.autocapitalize = "none";
   let typed = false;
-  slug.addEventListener("input", () => (typed = true));
+  address.addEventListener("input", () => (typed = true));
   title.addEventListener("input", () => {
-    if (!typed) slug.value = title.value.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 100).replace(/-$/, "");
+    if (!typed) address.value = title.value.normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 100).replace(/-$/, "");
   });
   const message = alertLine();
   const create = make("button", "main", "Create draft");
-  const form = make("form", "panel", make("label", "over", "Title", title), make("label", "over", "Address after /posts/", slug), message);
+  const form = make("form", "panel", make("label", "over", "Title", title), make("label", "over", "Address after /posts/", address), message);
   form.append(make("div", "acts", create, button("Cancel", () => { form.replaceWith(opener); })));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     attempt(create, message, async () => {
-      await api(`posts/${slug.value}`, "PUT", { version: 0, body: `# ${title.value.trim()}\n\n` });
-      openWhole = true;
-      location.hash = slug.value;
+      await api(`posts/${address.value}`, "PUT", { version: 0, body: `# ${title.value.trim()}\n\n` });
+      location.href = `${linkTo(address.value)}&edit`;
     });
   });
   opener.replaceWith(form);
@@ -120,7 +127,6 @@ function newPost(opener) {
 let post = null; // as the server sent it
 let parts = []; // {el, text, box, index, block?} for each part that can hold a note
 let editor = null; // {form, part, note, area, message, start}
-let openWhole = false;
 
 const clean = (s) => s.replace(/\s+/g, " ").trim();
 
@@ -128,7 +134,8 @@ function findParts(article) {
   const found = [];
   const walk = (parent) => {
     for (const el of parent.children) {
-      if (/^(UL|OL|DETAILS)$/.test(el.tagName)) walk(el);
+      // A post can wrap parts of itself in a div, for example one for each of its versions.
+      if (/^(UL|OL|DETAILS)$/.test(el.tagName) || el.querySelector(":scope > [data-block]")) walk(el);
       else if (!/^(SUMMARY|STYLE|SCRIPT|LINK)$/.test(el.tagName) && !el.classList.contains("date")) {
         const img = el.querySelector("img") ?? (el.tagName === "IMG" ? el : null);
         const text = (clean(el.textContent) || (img ? `Image: ${img.getAttribute("src")}` : "")).slice(0, 4000);
@@ -232,7 +239,7 @@ function write({ part, note, selection = note?.selection ?? "", mode = "note", t
       else if (note) await api(`notes/${note.id}`, "PUT", { text: value });
       else await api(`posts/${post.slug}/notes`, "POST", { position: part.index, quote: part.text, selection, text: value });
       keep(null);
-      await showPost(post.slug, true);
+      await showPost(true);
     });
   });
   (part?.box ?? document.getElementById("lost")).append(form);
@@ -247,7 +254,7 @@ const saveText = (body) => api(`posts/${post.slug}`, "PUT", { version: post.vers
 function noteCard(note, part) {
   const done = note.status === "done";
   const message = alertLine();
-  const act = (label, work, cls) => button(label, (e) => attempt(e.currentTarget, message, async () => { await work(); await showPost(post.slug, true); }), cls);
+  const act = (label, work, cls) => button(label, (e) => attempt(e.currentTarget, message, async () => { await work(); await showPost(true); }), cls);
   const card = make("div", done ? "enote done" : "enote");
   if (!part) card.append(make("p", "on", `Its paragraph has changed or gone: “${note.quote.slice(0, 160)}”`));
   if (note.selection) card.append(make("p", "on", `On “${note.selection}”`));
@@ -285,7 +292,7 @@ function askPublish() {
     ...line,
     make("div", "acts", button("Publish", (e) => attempt(e.currentTarget, message, async () => {
       await api(`posts/${post.slug}/publish`, "POST", { version: post.version, mark: mark.checked });
-      await showPost(post.slug, true);
+      await showPost(true);
     }), "main"), button("Cancel", closePanel)),
     message,
   );
@@ -305,8 +312,8 @@ async function showMore() {
       attempt(b, message, work);
     }, "danger");
   const remove = post.live
-    ? sure("Take offline", "Readers will no longer find it. Take it offline?", async () => { await api(`posts/${post.slug}/unpublish`, "POST", {}); await showPost(post.slug, true); })
-    : sure("Delete draft", "Delete it for good, with its notes?", async () => { await api(`posts/${post.slug}`, "DELETE"); location.hash = ""; });
+    ? sure("Take offline", "Readers will no longer find it. Take it offline?", async () => { await api(`posts/${post.slug}/unpublish`, "POST", {}); await showPost(true); })
+    : sure("Delete draft", "Delete it for good, with its notes?", async () => { await api(`posts/${post.slug}`, "DELETE"); location.href = "/admin"; });
   panel("more", make("p", "", "Earlier versions"), versions, make("div", "acts", remove, button("Close", closePanel)), message);
   try {
     for (const r of await api(`posts/${post.slug}/revisions`)) {
@@ -330,7 +337,7 @@ function showWhole(text = post.body, hint = "") {
   area.setAttribute("aria-label", "The whole text of the post");
   const message = alertLine();
   message.textContent = hint;
-  const kill = () => { keep(null); showPost(post.slug, true).catch(failed); };
+  const kill = () => { keep(null); showPost(true).catch(failed); };
   const remember = () => keep({ slug: post.slug, version: post.version, mode: "whole", text: area.value });
   area.addEventListener("input", remember);
   const file = make("input");
@@ -350,9 +357,9 @@ function showWhole(text = post.body, hint = "") {
   const save = button("Save", () => attempt(save, message, async () => {
     if (area.value !== post.body) await saveText(area.value);
     keep(null);
-    await showPost(post.slug);
+    await showPost();
   }), "main");
-  app.replaceChildren(make("div", "bar", save, button("Cancel", kill), make("span", "state"), add, file), make("main", "", message, area));
+  display(make("div", "bar", save, button("Cancel", kill), make("span", "state"), add, file), make("main", "", message, area));
   scrollTo(0, 0);
   editor = { form: area, area, message, start: post.body };
 }
@@ -377,15 +384,15 @@ async function upload(file) {
   return path;
 }
 
-async function showPost(slug, stay = false) {
-  const fresh = await api(`posts/${slug}`);
-  if (location.hash.slice(1) !== slug) return; // left while loading
+let shown = 0;
+
+async function showPost(stay = false) {
+  post = await api(`posts/${slug}`);
   const at = scrollY;
   editor = null;
-  post = fresh;
 
   const all = make("a", "", "All posts");
-  all.href = "#";
+  all.href = "/admin";
   const state = post.live ? (post.changed ? "Published, with changes readers don't see yet" : "Published") : "Draft";
   const bar = make("div", "bar", all, make("span", "state", state), button("Edit all", () => dirty() ? editor.area.focus() : showWhole()), button("More", showMore));
   if (!post.live || post.changed) bar.append(button("Publish", askPublish, "main"));
@@ -406,7 +413,7 @@ async function showPost(slug, stay = false) {
   }
   const scripts = [...article.querySelectorAll("script")];
   for (const s of scripts) s.remove();
-  app.replaceChildren(bar, make("main", "", problems, lost, article));
+  display(bar, make("main", "", problems, lost, article));
   document.title = `${post.title} | Admin`;
   parts = findParts(article);
 
@@ -415,10 +422,13 @@ async function showPost(slug, stay = false) {
     (part?.box ?? lost).append(noteCard(note, part));
     if (part && note.status === "open") part.el.classList.add("noted");
   }
+  shown++;
   // Scripts do not run from inserted HTML, so the post's charts need theirs added again.
   for (const old of scripts) {
     const s = make("script", "", old.textContent);
     for (const { name, value } of old.attributes) s.setAttribute(name, value);
+    // A browser runs a module only once for each address.
+    if (s.type === "module" && s.src) s.src = `${old.getAttribute("src")}?shown=${shown}`;
     article.append(s);
   }
   scrollTo(0, stay ? at : 0);
@@ -436,27 +446,20 @@ function restore() {
   if (part) write({ part, mode: k.mode === "text" && part.block ? "text" : "note", selection: k.selection, text: k.text });
 }
 
-const failed = (e) => app.replaceChildren(make("main", "", make("p", "err", e.message), button("Try again", route, "main")));
+const failed = (e) => display(make("main", "", make("p", "err", e.message), button("Try again", start, "main")));
 
-let current = location.hash;
-async function route() {
-  const slug = location.hash.slice(1);
-  if (dirty() && location.hash !== current && !confirm("Leave without saving what you typed?")) {
-    history.replaceState(null, "", current || "#");
-    return;
-  }
-  if (editor && location.hash !== current) keep(null);
-  editor = null;
-  current = location.hash;
-  document.title = "Admin | South River Blog";
+async function start() {
   try {
     if (!slug) return await showList();
-    await showPost(slug);
-    if (openWhole) showWhole();
-    openWhole = false;
+    await showPost();
+    if (new URLSearchParams(location.search).has("edit") && !editor) {
+      history.replaceState(null, "", linkTo(slug));
+      showWhole();
+    }
   } catch (e) {
     failed(e);
   }
 }
-addEventListener("hashchange", route);
-route();
+// The text is kept in this browser as well, but a warning saves a surprise.
+addEventListener("beforeunload", (e) => dirty() && e.preventDefault());
+start();

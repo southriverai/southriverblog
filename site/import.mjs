@@ -4,7 +4,7 @@ import { transaction } from "./db.mjs";
 
 const REPO = "https://raw.githubusercontent.com/southriverai/southriverblog";
 const PUBLISHED = "fee47ef6101b81d44be8d11299c23f586b726dd0";
-const DRAFT = { slug: "the-slob-and-the-slop", commit: "d0f50214aa0e88d121bf43c2abed356ba648d675" };
+const DRAFT = { slug: "lets-talk-about-slop", commit: "60f0e59b4d9531d5fc0e8ea5734d9ce8d9e35a35" };
 
 async function read(commit, file) {
   const answer = await fetch(`${REPO}/${commit}/${file}`);
