@@ -15,21 +15,21 @@ Now this is where things get very complicated very quickly. The outer atmosphere
 
 In the area where I fly often, around Plovdiv, located in central Bulgaria at 42 degrees latitude, the summer sun heats the ground with [about 200 W of solar](https://courses.ems.psu.edu/meteo469/book/export/html/202) over a 24h cycle. Most of that heat is radiated back into space and only 30W is converted into rising air. Most of this, but not all, happens during the day so as a ballpark figure we can take 60W per square meter. In a previous article I calculated that a paraglider needs about 1300 Watt to stay up. So every wing only needs about 22 square meters dedicated to them to keep them flying. Strangely this is about the surface area of a typical wing.
 
-We can also approach the energy question from the other direction. How much power does a good thermal use? Let's imagine a nice, well developed thermal on a good day. It has a radius of about 100m and goes up at 3m/s, given that a paraglider sinks at a bit over 1m/s, this would show up as a 2m/s climb. Let's say this one takes us up 500m. How much power does this actually use? The volume of the moving air can be computed as:
+We can also approach the energy question from the other direction. How much power does a good thermal use? Let's imagine a nice, well developed thermal on a good day. It has a radius of about 100m and goes up at 3m/s, given that a paraglider sinks at a bit over 1m/s, this would show up as a 2m/s climb. How much power does this actually use? The volume of air that moves up every second can be computed as:
 
 $$  
-\\pi \\cdot (100\\,\\mathrm{m})^2 \\cdot 500\\,\\mathrm{m}  
-\= 1.57 \\times 10^{7}\\,\\mathrm{m}^3  
+\\pi \\cdot (100\\,\\mathrm{m})^2 \\cdot 3\\,\\mathrm{m/s}  
+\= 9.42 \\times 10^{4}\\,\\mathrm{m}^3/\\mathrm{s}  
 $$
 
-Air weighs about 1.1 kg per cubic meter, and we are moving it up 3 meters every second. Since potential energy is mass times gravity times height, the power that goes into the air is:
+Air weighs about 1.1 kg per cubic meter, and it takes about 1005 Joule to heat a kilogram of it by one degree. Let's assume the air in our thermal is half a degree warmer than the air around it. Since the 60W per square meter from before is also heat, the fair thing to compare it to is the heat our thermal carries up:
 
 $$  
-3\\,\\mathrm{m/s} \\cdot 1.1\\,\\mathrm{kg/m^3} \\cdot 1.57 \\times 10^{7}\\,\\mathrm{m^3} \\cdot g  
-\\approx 50 \\mathrm{MW}  
+9.42 \\times 10^{4}\\,\\mathrm{m^3/s} \\cdot 1.1\\,\\mathrm{kg/m^3} \\cdot 1005\\,\\mathrm{J/(kg\\,K)} \\cdot 0.5\\,\\mathrm{K}  
+\\approx 50\\,\\mathrm{MW}  
 $$
 
-50 MW is about the power of a French nuclear submarine. Note that there is a bit of hand waving here since just a few hundred meters away there will also be a cold column of air of equal mass going down but let us ignore that for the sake of having big simple numbers.
+50 MW is about the power of a French nuclear submarine. Note that there is a bit of hand waving here since the half degree is a guess. Just a few hundred meters away there will also be a cold column of air of equal mass going down, but since we only count how much warmer our thermal is than that air, it is already included in our big simple number.
 
 $$  
 \\frac{50 \\mathrm{MW}}{60\\,\\mathrm{W/m^2}}  
