@@ -1,3 +1,6 @@
+> This branch is the history of the CCC wings analysis from before it moved into the blog.
+> The current version is in [ccc-wings on main](https://github.com/southriverai/southriverblog/tree/main/ccc-wings).
+
 # jaap-para
 
 - [Plan: CCC vs EN-D, measured](PLAN.md)
