@@ -12,7 +12,25 @@ Category 2 competitions from 2023 to 2026.
 
 The charts are drawn by `site/public/ccc-wings/charts.js` from `charts.json` beside it.
 
+## Background
+
+These are working notes from before the post was finished. Where they differ from the post,
+the post is right.
+
+- [PLAN.md](PLAN.md): the plan for the measurements.
+- [ccc-vs-en-d.md](ccc-vs-en-d.md): what a CCC wing gives you over an EN-D, before any data.
+- [blog/are-ccc-wings-dumb.md](blog/are-ccc-wings-dumb.md) and
+  [the draft](blog/are-ccc-wings-dumb-draft.md): the outline, and the draft with notes and
+  source checks.
+- [pilot-views.md](pilot-views.md) and [the table](pilot-views-table.md): 84 comments by
+  pilots, designers and officials, with sources. `scripts/build_comments_page.py` turns the
+  table into `blog/pilot-comments.html`.
+- `blog/are-ccc-wings-dumb.html`: the old standalone page, which now redirects to the post.
+  `scripts/blog_page.py` and `scripts/blog_reader.py` built it.
+
 ## What is not here
+
+Pilots who died in accidents are not named in the comments.
 
 Tables and tracks with one row per pilot are left out, because they hold names, rankings and
 landing places. The incident report is left out too: its list of single flights could point
