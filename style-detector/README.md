@@ -3,24 +3,38 @@
 Tells Jaap's writing from Claude's, passage by passage. This is the work behind the post
 [The slob and the slop](https://southriverblog.vercel.app/posts/the-slob-and-the-slop).
 
-It is a small logistic regression on grammar words, punctuation and sentence rhythm. It never sees
-topic words. It knows two writers only, so for text by anyone else its answer means nothing:
-it calls 58% of *Alice in Wonderland* AI.
+Six models do the same job, simplest first (`lib/models.js`). They know two writers only, so for text
+by anyone else the answer means nothing: the comma counter calls all of *Alice in Wonderland* AI.
 
 ## Results
 
-Tested on topics hidden during training, in passages of about 100 words:
+Tested on topics hidden during training, in passages of about 100 words. "Average" counts both writers
+equally. The range redraws the six topics at random 2,000 times.
 
-| Text | Passages | Called AI |
-| --- | --- | --- |
-| Jaap, five articles | 60 | 1 |
-| Jaap, "The desk" (fiction) | 46 | 12 |
-| Claude, the same six topics | 30 | 26 |
-| "CCC wings are dumb", by Claude | 43 | 40 |
-| "The speed to fly at Christmas", by Claude in Jaap's voice | 13 | 9 |
+| Model | Jaap right (106) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. Counting commas | 95 | 26 | 88% | 84 to 93% | 38 | 8 |
+| 2. Burrows's Delta | 80 | 24 | 78% | 71 to 86% | 38 | 11 |
+| 3. Grammar and rhythm | 87 | 27 | 86% | 79 to 96% | 41 | 11 |
+| 4. Runs of three characters | 99 | 21 | 82% | 69 to 93% | 23 | 7 |
+| 5. Meaning embeddings (all-MiniLM-L6-v2) | 66 | 19 | 63% | 53 to 77% | 24 | 8 |
+| 6. Style embeddings (StyleDistance) | 103 | 30 | 99% | 98 to 100% | 33 | 5 |
 
-Counting commas alone (more than about 4 per 100 words means AI) gets 121 of the 136 held-out
-passages right. The model gets 119. All numbers are in `results.json`.
+"CCC wings are dumb" and "The speed to fly at Christmas" were written by Claude, the second one in
+Jaap's voice. No model trained on them. Against the comma counter, only model 6 is clearly better and
+only model 5 clearly worse. Everything is in `results.json`.
+
+Models 3 to 6 are logistic regressions on different numbers. How strongly each one is held back is
+chosen inside the training topics. Model 3 is the one in the box in the post, because it runs in a
+browser and can say why.
+
+## The versions of the post
+
+`versions/` has the post in six settings with the same facts, from full slop to Jaap with typos.
+`{{...}}` marks the tables and chart they share. `node build-post.mjs <version>` writes the post from
+one of them. The humanizer version follows the rules of the
+[STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) (MIT), applied to the plain version.
+Claude knew what the models look for when it wrote all six.
 
 ## The texts
 
@@ -37,10 +51,12 @@ Whether Jaap had AI help with the six posts isn't recorded. The detector assumes
 
 ## Run it
 
-Needs Node and nothing else.
+Needs only Node. The embeddings are saved in `data/embeddings/`; after a change to any text, run
+`embed.py` again (it says how).
 
 ```bash
-node evaluate.mjs   # tests, trains, writes results.json and model.json
+node evaluate.mjs     # tests, trains, writes results.json and model.json
+node build-post.mjs   # writes the post with the new numbers
 node --test
 ```
 

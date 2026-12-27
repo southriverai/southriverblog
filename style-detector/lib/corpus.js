@@ -3,9 +3,19 @@ import { passagesOf } from "./features.js";
 
 const DATA = new URL("../data/", import.meta.url);
 export const MIN_WORDS = 100;
-export const L2 = 0.2;
 
 export const read = (path) => readFileSync(new URL(path, DATA), "utf8");
+
+// The versions of the post, in the order of the table. {{...}} marks a table or chart that all share.
+export const versions = [
+  ["full-slop", "Slop turned up to the maximum"],
+  ["plain", "Claude without instructions"],
+  ["humanizer", "Claude after the STE80 Humanizer"],
+  ["no-commas", "Claude with the commas taken out"],
+  ["jaap", "Claude pretending to be Jaap"],
+  ["full-slob", "The same with typos"],
+].map(([id, name]) => ({ id, name, path: `../versions/${id}.md` }));
+export const versionText = (path) => read(path).replace(/^\{\{\w+\}\}$/gm, "");
 
 // Every topic has one text by each writer, so topic alone can't give the writer away.
 export const topics = [
