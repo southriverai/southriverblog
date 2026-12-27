@@ -53,7 +53,7 @@ All strategies flew the same 10,000 days with the same thermals. None of these d
 | ThreeZones (0.7, 0.1) | 84.2 | 119.0 | 8.7% |
 | ThreeZones, tuned | 86.9 | 121.1 | 7.2% |
 | NeuralNetwork from 2026 | 85.6 | 111.1 | 13.9% |
-| **NeuralNetwork from 2027** | **95.8** | **131.7** | 6.6% |
+| **NeuralNetwork, Christmas edition** | **95.8** | **131.7** | 6.6% |
 
 ![Distances flown by three strategies over the same 10,000 days][image1]
 
@@ -99,7 +99,7 @@ Mind that this is solar time. In Bulgaria in summer 13:30 solar is almost three 
 | ----- | ----- | ----- | ----- |
 | ThreeZones, tuned | 86.9 | 121.1 | 7.2% |
 | **Sliding scale** | 94.2 | 129.0 | 10.0% |
-| NeuralNetwork from 2027 | 95.8 | 131.7 | 6.6% |
+| NeuralNetwork, Christmas edition | 95.8 | 131.7 | 6.6% |
 
 That is most of the gain of the network, without the network. What you lose is safety: it bombs out more often. That happens mostly on days with a low ceiling and usually after only a few thermals, when you do not yet know what typical looks like. So be humble until you do.
 
@@ -115,12 +115,12 @@ So is this the speed to fly at Christmas? For my simulated pilots, yes, and for 
 
 *Do you think you can do better?*  
 *All the code used for this experiment, including the trained network, is published at:*  
-[*https://github.com/southriverai/paraai/tree/746e77dafeb267260911a69523465e2b7f374d31*](https://github.com/southriverai/paraai/tree/746e77dafeb267260911a69523465e2b7f374d31)  
+[*https://github.com/southriverai/paraai/tree/a59128ecb999448bfcb014fcd046fff1605085b8*](https://github.com/southriverai/paraai/tree/a59128ecb999448bfcb014fcd046fff1605085b8)  
 *Write your own strategies and compete!*
 
 ## What is next?
 
-My thermals are still just numbers on a line. Real air flows over ridges, leans with the wind and sinks somewhere to make up for what goes up. The proper way to simulate that is computational fluid dynamics, or **CFD**. In the past CFD models were hard to use: you needed the right software, the right mesh, a lot of patience and preferably a PhD. But now AI is making everything easy, or so I am told. So next I want to find out if it can make me some air. Stay tuned for more flying machine learning!
+My thermals are still just numbers on a line. Real air flows over ridges, leans with the wind and sinks somewhere to make up for what goes up. The proper way to simulate that is computational fluid dynamics, or **CFD**. In the past CFD models were hard to use: you needed the right software, the right mesh, a lot of patience and preferably a PhD. But now AI is making everything easy, or so I am told. So there will be a *speed to fly in 2027*, and it will be fully CFD backed. Stay tuned for more flying machine learning!
 
 [image1]: images/the-speed-to-fly-at-christmas/hist.png
 
