@@ -20,7 +20,7 @@ On my articles it is wrong once in sixty. On [The desk](/posts/the-desk) it is w
 
 ## The disguise did not work
 
-Two posts are a better test because they were never used for training. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude. The detector calls 40 of its 43 passages AI. The other one is a draft called *The speed to fly at Christmas* which Claude wrote while trying to sound like me. That one does better but 9 out of 13 passages still get caught.
+Two posts are a better test because they were never used for training. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude. The detector calls 40 of its 43 passages AI. The other one is [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) which Claude wrote while trying to sound like me. That one does better but 9 out of 13 passages still get caught.
 
 My favorite result is in the history of the CCC post. At some point it went through a full rewrite with the explicit goal to read less like AI. The average score before the rewrite was 0.80, where 0 is me and 1 is the machine. After the rewrite it was 0.81.
 
@@ -53,7 +53,7 @@ That is something to keep in mind for every AI detector and not only for this on
 
 ## A confession
 
-The code, all the texts and the results are [in the repository of this blog](https://github.com/southriverai/southriverblog/tree/main/style-detector). The six Claude texts were written by the same Claude that built the detector and it had read my posts by then. That is not a clean experiment. The CCC post and the Christmas draft were written before anybody thought of a detector which is why I trust those more.
+The code, all the texts and the results are [in the repository of this blog](https://github.com/southriverai/southriverblog/tree/main/style-detector). The six Claude texts were written by the same Claude that built the detector and it had read my posts by then. That is not a clean experiment. The CCC post and the first draft of the Christmas post were written before anybody thought of a detector which is why I trust those more.
 
 This post was also written by Claude, pretending to be me. The detector does not call a single passage AI. It had just found out about the commas.
 
@@ -61,6 +61,6 @@ This post was also written by Claude, pretending to be me. The detector does not
 
 Paste something below. It runs in your own browser and the text does not go anywhere. Blue sounds like me and orange sounds like the machine. When the score is too close to call it says so.
 
-<div id="style-detector"></div>
+<div id="style-detector"><p><em>The box to paste your text in appears here on the blog.</em></p></div>
 <link rel="stylesheet" href="/style-detector/tool.css">
 <script type="module" src="/style-detector/tool.js"></script>
