@@ -43,6 +43,8 @@ Paste something below and model 3 will judge it. It runs in your own browser and
 <script type="module" src="/style-detector/tool.js"></script>`;
 
 const repository = "https://github.com/southriverai/southriverblog/tree/main/style-detector";
+// The first and last chapters are the same in every version, so they stand outside the versions.
+const chapter = (name) => read(`../chapters/${name}.md`).trim();
 const at = (key) => `<div data-at="${key}"></div>`;
 
 /** One version as a post of its own. */
@@ -69,7 +71,7 @@ export function fillAllVersions(results) {
     return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="Model ${best.number} calls ${calledAI} of ${passages} passages AI"${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
   });
   // Says who wrote it before the first line, because most versions say "I" for Jaap.
-  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${versions.length === 6 ? "six" : versions.length} versions. The bar at the bottom of the screen flips between them. `;
+  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${versions.length === 6 ? "six" : versions.length} versions. The bar at the bottom of the screen flips between them. The first and last chapters are the same in all of them. `;
   const byline = `*${author}The code, the texts and the results are [on GitHub](${repository}).*\n\n`;
-  return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box}\n\n## The code\n\nThe code of all ${results.comparison.length} models, every text they were tested on and the results are on GitHub: [southriverblog/style-detector](${repository}).\n`;
+  return `${title}\n\n${byline}${chapter("opening")}\n\n${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${chapter("match")}\n\n${box}\n\n## The code\n\nThe code of all ${results.comparison.length} models, every text they were tested on and the results are on GitHub: [southriverblog/style-detector](${repository}). My old essays from the final chapter stay private, so for that part you will only find [the code and the scores](${repository}/jury).\n`;
 }

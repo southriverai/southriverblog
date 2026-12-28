@@ -44,6 +44,14 @@ or add paragraphs freely.
 Jaap's own rewrite goes in `versions/human.md`. It then becomes the default by itself, and joins the
 scores and the table at the next `evaluate.mjs` (after `embed.py`).
 
+The first and last chapters are the same in every version. They are in `chapters/` and don't count in the
+versions' scores.
+
+## The match and the jury
+
+In the last chapter Claude tries to beat the detector, and the detector becomes a jury of four models. The
+code and the scores are in [`jury/`](jury/README.md).
+
 ## The texts
 
 - `data/jaap/`: his six posts as of 16 March 2026, before Claude corrected anything.
