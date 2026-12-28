@@ -1,15 +1,38 @@
-// Builds the blog into dist/: a home page, a page with all posts, one per topic and one per post, and the images the posts use.
+// Builds the blog into dist/: a home page, one page per post, and the images the posts use.
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { homePage, notFoundPage, postPage, topicsOf, writingPage } from "./page.mjs";
-import { renderPost } from "./render.mjs";
+import { escapeHtml, renderPost } from "./render.mjs";
 import { defaultVersion, read, versionText } from "../style-detector/lib/corpus.js";
 import { paragraphsOf } from "../style-detector/lib/features.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
+const date = (iso) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+const page = ({ title, description, body, image, math }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${description}">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${description}">
+${image ? `<meta property="og:image" content="${image}">\n` : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${math ? '<link rel="stylesheet" href="/katex/katex.min.css">\n' : ""}<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/">South River Blog</a></header>
+<main>
+${body}
+</main>
+<footer>Jaap Oosterbroek · <a href="https://github.com/southriverai">GitHub</a></footer>
+</body>
+</html>
+`;
 
 // The "paste some text" box of the post "Let's talk about slop", with a few texts to try it on.
 async function copyStyleDetector() {
@@ -30,7 +53,7 @@ async function copyStyleDetector() {
 
 async function main() {
   await rm(dist, { recursive: true, force: true });
-  for (const dir of ["posts", "topics"]) await mkdir(path.join(dist, dir), { recursive: true });
+  await mkdir(path.join(dist, "posts"), { recursive: true });
 
   const { files } = JSON.parse(await readFile(path.join(root, "post_markdown/manifest.json"), "utf8"));
   const listed = new Set(files.map((f) => f.filename));
@@ -44,20 +67,36 @@ async function main() {
   posts.sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   const images = new Set();
-  for (const [i, post] of posts.entries()) {
+  for (const post of posts) {
     for (const [, src] of post.html.matchAll(/<img[^>]* src="\/([^"]+)"/g)) {
       if (!existsSync(path.join(root, src))) throw new Error(`${post.slug} uses a missing image: ${src}`);
       images.add(src);
     }
-    const html = postPage(post, { older: posts[i + 1], newer: posts[i - 1] });
-    await writeFile(path.join(dist, "posts", `${post.slug}.html`), html);
+    const updated = date(post.updated_at) === date(post.created_at) ? "" : ` · updated ${date(post.updated_at)}`;
+    await writeFile(
+      path.join(dist, "posts", `${post.slug}.html`),
+      page({
+        title: `${post.title} | South River Blog`,
+        description: post.teaser,
+        math: post.html.includes('class="katex'),
+        body: `<article>\n<h1>${escapeHtml(post.title)}</h1>\n<p class="date">${date(post.created_at)}${updated}</p>\n${post.html}\n</article>\n<p class="back"><a href="/">All posts</a></p>`,
+      }),
+    );
   }
   for (const src of images) await cp(path.join(root, src), path.join(dist, src));
 
-  await writeFile(path.join(dist, "index.html"), homePage(posts));
-  await writeFile(path.join(dist, "writing.html"), writingPage(posts));
-  for (const [topic] of topicsOf(posts)) await writeFile(path.join(dist, "topics", `${topic}.html`), writingPage(posts, topic));
-  await writeFile(path.join(dist, "404.html"), notFoundPage());
+  const list = posts
+    .map(
+      (p) =>
+        `<li><a href="/posts/${p.slug}"><h2>${escapeHtml(p.title)}</h2><p class="date">${date(p.created_at)}</p><p>${p.teaser}</p></a></li>`,
+    )
+    .join("\n");
+  const home = { title: "South River Blog", description: "Posts by Jaap Oosterbroek, mostly about paragliding." };
+  await writeFile(path.join(dist, "index.html"), page({ ...home, body: `<ul class="posts">\n${list}\n</ul>` }));
+  await writeFile(
+    path.join(dist, "404.html"),
+    page({ ...home, title: "Page not found | South River Blog", body: '<h1>Page not found</h1>\n<p>That page does not exist. <a href="/">See all posts</a>.</p>' }),
+  );
 
   await cp(path.join(root, "site/public"), dist, { recursive: true });
   await copyStyleDetector();
