@@ -2,7 +2,7 @@
 // from this repository's history.
 import { transaction } from "./db.mjs";
 
-const POSTS = "https://raw.githubusercontent.com/southriverai/southriverblog/75f3a7b3936d025b9ba1e444d14e3b910e489065/post_markdown";
+const POSTS = "https://raw.githubusercontent.com/southriverai/southriverblog/d6f2e359130adf1ed9bb1be411d85f5ebec43f6c/post_markdown";
 
 async function read(file) {
   const answer = await fetch(`${POSTS}/${file}`);
