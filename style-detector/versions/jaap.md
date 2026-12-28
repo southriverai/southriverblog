@@ -1,22 +1,24 @@
 # Let's talk about slop
 
-Some of the posts on this blog were written by me and some by an AI. My own posts came with typos, sentences that run on for half a paragraph and at least one plastic back that should have been a bag. The AI posts had none of that. So there is a slob on this blog and there is slop on this blog and I wanted a machine that can tell the two apart.
+## Why is slop so hard to read?
 
-I asked Claude, the AI in question, to build a detector for its own writing. That is a bit like asking the fox to design the lock on the henhouse but it did come back with something that works.
+AI does not know what is important. Ask it what to check before a flight and it tells you to check the weather and your equipment and your clothing and your physical condition. But the weather can kill you and the wrong jacket just makes you cold. According to AI it all matters soooo much and nothing gets left out so you have to do the sorting yourself and that is tiring.
+
+My own posts have other problems. They have typos and sentences that run on for half a paragraph and at least one plastic back that should have been a bag. So there is slop on this blog and there is also a slob. I asked Claude, who wrote the slop, to build a detector that can tell the two of us apart. That is a bit like asking the fox to design the lock on the henhouse but it did come back with something that works. It can't tell you if a text is worth reading, only which of us wrote it.
 
 {{at:setup}}
 
 ## How to catch a robot
 
-The recipe is simple. Take six posts I wrote myself as they were before any AI was allowed to touch them. Let Claude write its own version of the same six topics. Cut everything into passages of about a hundred words and ask a model who wrote which. A model is always tested on a topic it has never seen by either of us. Otherwise it just learns that the word thermal means Jaap.
+We took six posts I wrote myself as they were before any AI was allowed to touch them and Claude wrote its own version of the same six topics. Then we cut everything into passages of about a hundred words and asked a model who wrote which. A model is always tested on a topic it has not seen before because otherwise it just learns that the word thermal means Jaap.
 
-There is more than one way to do this so we lined up six of them from very stupid to very clever:
+There is more than one way to do this so we lined up six models from very stupid to very clever:
 
 1. **Counting commas.** Too many and it was the robot.
-2. **Burrows's Delta.** The classic from 2002 that scholars use to find out who really wrote some old play. It compares how often you use the 150 most common words.
-3. **Grammar and rhythm.** A small trained model with 174 measurements of things like *the* and *some*, punctuation and the length of your sentences.
-4. **Runs of three characters.** Chop the text into tiny pieces of three characters and train on the 2000 most common ones.
-5. **Meaning embeddings.** A neural network that turns every passage into 384 numbers that describe what it is about.
+2. **Burrows's Delta.** Scholars have used this one since 2002 to find out who really wrote some old play. It compares how often you use the 150 most common words.
+3. **Grammar and rhythm.** A small model with 174 measurements of things like *the* and *some* and the length of your sentences.
+4. **Runs of three characters.** Chop the text into pieces of three characters and look at the 2000 most common ones.
+5. **Meaning embeddings.** A neural network that turns a passage into 384 numbers that describe what it is about.
 6. **Style embeddings.** A similar network called StyleDistance that was trained to ignore what you say and only look at how you say it.
 
 {{at:results}}
@@ -25,40 +27,44 @@ There is more than one way to do this so we lined up six of them from very stupi
 
 {{models}}
 
-The network that knows what everything means is barely better than a coin. If you think about it that makes sense. We both wrote about the same six things so the meaning is exactly the part that does not give us away. What I find more painful for the field of machine learning is that counting commas beats four out of the five more advanced methods.
+The style network won and gets 133 out of 136 passages right. The network that knows what everything means is barely better than a coin but we both wrote about the same six things so I suppose there was not much for it to find. What I find more painful for the field of machine learning is that counting commas comes second.
 
 {{chart}}
 
-I use about two of them per hundred words and Claude uses almost six. It especially likes to put one right before *and* or *or* which it does ten times as often as I do.
-
-Only the style network does better. It gets 133 out of 136 passages right. Now let's be honest, six topics is not a lot of data but if I redraw the topics at random the style network keeps its lead.
+I use about two commas per hundred words and Claude uses almost six. It especially likes to put one right before *and* or *or* which it does ten times as often as I do.
 
 {{at:outside}}
 
 ## Out of the lab
 
-[CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude and none of the models trained on it. The style network catches 33 of its 43 passages and the comma counter 38. Then there is [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) which Claude wrote while trying to sound like me. There the style network catches only 5 out of 13 while the grammar model still gets 11. So the best model in the lab is also the easiest one to fool with a fake mustache.
+Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude and the style network catches 33 of its 43 passages. The comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13. So the best model in the lab is easy to fool with a fake mustache.
 
-You can also download a disguise. At some point the CCC post was rewritten with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) that should make a text read less like AI. The style network caught 35 out of 43 passages before the rewrite and 36 out of 45 after it. Great success!
-
-{{at:versions}}
-
-## Six versions of this post
-
-A small confession. This post was also written by Claude. Six times actually, with the same facts but a different setting every time. This is how many passages of each version the models call AI:
-
-{{versions}}
-
-The humanizer fools the comma counter but the style network still catches all of it. Taking out the commas helps a little more. What really works is pretending to be me. To be fair Claude was cheating a bit because by then it knew exactly what the models were looking for.
+There are also tools that should make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and the style network went from 35 out of 43 passages to 36 out of 45. Great success!
 
 {{at:caution}}
 
 ## Alice in Wonderland was written by a robot
 
-Before you run off to accuse your colleagues there is a catch. These models know exactly two writers and will always pick one of us. I gave them the opening chapters of *Alice in Wonderland* and the comma counter says every single passage was written by AI. Lewis Carroll died in 1898 so he has a decent alibi. He just liked commas.
+Before you run off to accuse your colleagues you should know that these models have only ever met two writers and will always pick one of us. I gave them the opening chapters of *Alice in Wonderland* and according to the comma counter every single passage was written by AI. Lewis Carroll died in 1898 so he has a decent alibi.
 
-That is something to keep in mind for every AI detector and not only for these. It never detects AI. It detects a style and somewhere there is always some poor human who writes like that.
+I suspect other AI detectors have the same problem. They look for a style and somewhere there is some poor human who just writes like that.
 
-This is also not the cleanest experiment in the world. The Claude texts used for training were written by the same Claude that built the detector and it had read my posts by then. The code, all the texts and the results are [in the repository of this blog](https://github.com/southriverai/southriverblog/tree/main/style-detector).
+{{at:versions}}
 
-{{box}}
+## Six versions of this post
+
+This post was also written by Claude. It did so six times with the same facts and you can flip between them with the bar at the bottom. This is how many passages of each version the models call AI:
+
+{{versions}}
+
+This time the humanizer did help and the style network only catches 2 of its 7 passages. Taking out the commas works about as well. But what really works is pretending to be me because then four of the six models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+
+{{at:match}}
+
+## Can Claude learn to be me?
+
+So now I had a machine that writes like me and a machine that catches it and the obvious thing to do is let them fight. In machine learning this is called a GAN. In a real one both sides learn but here Claude only got to see its scores and try again while the detector was trained again on all the fakes after every round. Both of them also got a pile of my old essays which you don't get to read because some of them are terrible.
+
+Claude wrote ten passages per round. In the first round the detector caught none of them which was a bit embarrassing but it had never seen Claude do an impression before. Claude then tried being boring and being chatty and at some point even typos. By round five all ten were caught and rewriting them did not help.
+
+For the final exam we used a jury of four models and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 out of 122 passages that I really did write myself so perhaps don't use it in court. And it has only practiced on one forger so somebody else pretending to be me may still get away with it.
