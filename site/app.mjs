@@ -3,7 +3,7 @@ import * as auth from "./auth.mjs";
 import * as store from "./db.mjs";
 import { imageType, isImagePath, MAX_IMAGE } from "./images.mjs";
 import { handleMessage, titleOf } from "./mcp.mjs";
-import { article, homePage, notFoundPage, postPage, settings, topicsOf, writingPage } from "./page.mjs";
+import { article, homePage, notFoundPage, postPage } from "./page.mjs";
 import { escapeHtml, isSlug, renderPost } from "./render.mjs";
 
 const html = (body, status = 200, headers = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", ...headers } });
@@ -20,7 +20,7 @@ const PUBLIC = {
 const PRIVATE = { "cache-control": "no-store", "x-robots-tag": "noindex", "x-frame-options": "DENY", "referrer-policy": "same-origin" };
 
 const adminPage = (title, body, script = "") => `<!DOCTYPE html>
-<html lang="en" class="${settings}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,8 +28,6 @@ const adminPage = (title, body, script = "") => `<!DOCTYPE html>
 <title>${title} | South River Blog</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/katex/katex.min.css">
-<link rel="stylesheet" href="/riso/fonts.css">
-<link rel="stylesheet" href="/riso/screen.css">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/admin/admin.css">
 </head>
@@ -69,20 +67,6 @@ const allowPage = (query) =>
     PRIVATE,
   );
 
-// A stored post as the page templates want it.
-const shown = ({ slug, live_body, published_at, updated_at }) => ({ slug, created_at: published_at, updated_at, ...renderPost(live_body) });
-
-/** The page at `path`, or undefined. `posts` are the published posts, newest first. */
-function publicPage(path, posts) {
-  if (path === "/") return homePage(posts.map(shown));
-  if (path === "/writing") return writingPage(posts.map(shown));
-  const name = path.split("/").slice(2).join("/");
-  if (path.startsWith("/topics/")) return topicsOf(posts).some(([topic]) => topic === name) ? writingPage(posts.map(shown), name) : undefined;
-  const at = posts.findIndex((post) => post.slug === name);
-  const next = (post) => post && { slug: post.slug, title: titleOf(post.live_body) };
-  return at < 0 ? undefined : postPage(shown(posts[at]), { older: next(posts[at + 1]), newer: next(posts[at - 1]) });
-}
-
 export function createApp({ db, password, purge = async () => {} }) {
   async function image(path, request) {
     const found = await store.getImage(db, path);
@@ -113,7 +97,7 @@ export function createApp({ db, password, purge = async () => {} }) {
       version: post.version,
       live: post.live_body !== null,
       changed: post.live_body !== post.body,
-      html: article({ slug, created_at: post.published_at, updated_at: post.updated_at, ...rendered }),
+      html: article({ ...post, ...rendered }),
       blocks: rendered.blocks,
       problems: untitled ? ["The post needs a first line with its title, like “# My title”."] : rendered.errors,
       notes: await store.notesOf(db, slug),
@@ -204,9 +188,11 @@ export function createApp({ db, password, purge = async () => {} }) {
     const reading = request.method === "GET" || request.method === "HEAD";
     const posting = request.method === "POST";
 
-    if (reading && (path === "/" || path === "/writing" || /^\/(posts|topics)\//.test(path))) {
-      const page = publicPage(path, await store.livePosts(db));
-      return page ? html(page, 200, PUBLIC) : html(notFoundPage(), 404, PUBLIC);
+    if (reading && path === "/") return html(homePage(await store.livePosts(db)), 200, PUBLIC);
+    if (reading && path.startsWith("/posts/")) {
+      const slug = path.slice("/posts/".length);
+      const post = isSlug(slug) && (await store.livePost(db, slug));
+      return post ? html(postPage(post), 200, PUBLIC) : html(notFoundPage(), 404, PUBLIC);
     }
     if (reading && path.startsWith("/images/")) return image(decodeURIComponent(path.slice(1)), request);
 

@@ -42,8 +42,6 @@ test("readers see a post only once it is published, and changes only once those 
   assert.equal(purges, 1);
   assert.match(await page("/posts/one"), /First text/);
   assert.match(await page("/"), /posts\/one/);
-  assert.match(await page("/writing"), /posts\/one/);
-  assert.equal(await status(call("/topics/fiction")), 404, "no post has that topic");
 
   assert.equal(await status(admin("posts/one", "PUT", { version: 1, body: "# One\n\nSecond text.\n" })), 200);
   assert.match(await page("/posts/one"), /First text/);
