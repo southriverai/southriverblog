@@ -41,6 +41,15 @@ npm run dev
 
 Pushing to `main` publishes the code. Vercel builds other branches as previews, which use the same database.
 
+## The look
+
+The blog uses the Riso theme, see [its README](site/public/riso/README.md). The ink colour and the
+other changes to the theme are in `site/public/style.css`. The settings, such as the paper, typefaces
+and footer picture, are the `settings` in `site/page.mjs`.
+
+The topic and print of each post are in `site/look.mjs`. A post that is not listed there gets a print by itself,
+and no topic.
+
 ## The CCC wings analysis
 
 `ccc-wings/` holds the code and reports behind the post "CCC wings are dumb". Its charts are in

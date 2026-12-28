@@ -136,7 +136,7 @@ function findParts(article) {
     for (const el of parent.children) {
       // A post can wrap parts of itself in a div, for example one for each of its versions.
       if (/^(UL|OL|DETAILS)$/.test(el.tagName) || el.querySelector(":scope > [data-block]")) walk(el);
-      else if (!/^(SUMMARY|STYLE|SCRIPT|LINK)$/.test(el.tagName) && !el.classList.contains("date")) {
+      else if (!/^(SUMMARY|STYLE|SCRIPT|LINK)$/.test(el.tagName) && !el.classList.contains("lab")) {
         const img = el.querySelector("img") ?? (el.tagName === "IMG" ? el : null);
         const text = (clean(el.textContent) || (img ? `Image: ${img.getAttribute("src")}` : "")).slice(0, 4000);
         if (text) found.push({ el, text });
@@ -359,7 +359,7 @@ function showWhole(text = post.body, hint = "") {
     keep(null);
     await showPost();
   }), "main");
-  display(make("div", "bar", save, button("Cancel", kill), make("span", "state"), add, file), make("main", "", message, area));
+  display(make("div", "abar", save, button("Cancel", kill), make("span", "state"), add, file), make("main", "", message, area));
   scrollTo(0, 0);
   editor = { form: area, area, message, start: post.body };
 }
@@ -394,7 +394,7 @@ async function showPost(stay = false) {
   const all = make("a", "", "All posts");
   all.href = "/admin";
   const state = post.live ? (post.changed ? "Published, with changes readers don't see yet" : "Published") : "Draft";
-  const bar = make("div", "bar", all, make("span", "state", state), button("Edit all", () => dirty() ? editor.area.focus() : showWhole()), button("More", showMore));
+  const bar = make("div", "abar", all, make("span", "state", state), button("Edit all", () => dirty() ? editor.area.focus() : showWhole()), button("More", showMore));
   if (!post.live || post.changed) bar.append(button("Publish", askPublish, "main"));
 
   const problems = make("div", "problems", ...post.problems.map((p) => make("p", "", p)));

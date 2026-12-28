@@ -6,6 +6,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "regions": ["fra1"],
+  "functions": { "api/index.mjs": { "includeFiles": "site/riso-filters.svg" } },
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "redirects": [
     {

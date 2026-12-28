@@ -82,9 +82,6 @@ export const prepare = (db) =>
 export const livePosts = async (db) =>
   (await db.query("select slug, live_body, published_at, updated_at from posts where live_body is not null order by published_at desc")).rows;
 
-export const livePost = async (db, slug) =>
-  (await db.query("select slug, live_body, published_at, updated_at from posts where slug = $1 and live_body is not null", [slug])).rows[0];
-
 export const allPosts = async (db) =>
   (
     await db.query(`select p.slug, p.body, p.live_body is not null as live, p.live_body is distinct from p.body as changed,
