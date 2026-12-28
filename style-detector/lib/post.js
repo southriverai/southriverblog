@@ -36,15 +36,13 @@ ${bars.map(([n, v, cls]) => `<div${cls ? ` class="${cls}"` : ""}>${n}<span><i st
 
 const box = `## Try it yourself
 
-Paste something below and model 3 will judge it. It runs in your own browser and the text does not go anywhere. Blue sounds like Jaap and orange sounds like the machine. When the score is too close to call it says so.
+Paste a text of a few hundred words or pick one below and model 3 will say who it sounds like. It runs in your own browser and the text does not go anywhere.
 
 <div id="style-detector"><p><em>The box to paste your text in appears here on the blog.</em></p></div>
 <link rel="stylesheet" href="/style-detector/tool.css">
 <script type="module" src="/style-detector/tool.js"></script>`;
 
 const repository = "https://github.com/southriverai/southriverblog/tree/main/style-detector";
-// The first and last chapters are the same in every version, so they stand outside the versions.
-const chapter = (name) => read(`../chapters/${name}.md`).trim();
 const at = (key) => `<div data-at="${key}"></div>`;
 
 /** One version as a post of its own. */
@@ -71,7 +69,7 @@ export function fillAllVersions(results) {
     return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="Model ${best.number} calls ${calledAI} of ${passages} passages AI"${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
   });
   // Says who wrote it before the first line, because most versions say "I" for Jaap.
-  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${versions.length === 6 ? "six" : versions.length} versions. Flip between them with the bar at the bottom. The first and last chapters stay the same. `;
+  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${versions.length === 6 ? "six" : versions.length} versions. Flip between them with the bar at the bottom. `;
   const byline = `*${author}[Code and results](${repository}).*\n\n`;
-  return `${title}\n\n${byline}${chapter("opening")}\n\n${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${chapter("match")}\n\n${box}\n\n## The code\n\nThe code of all ${results.comparison.length} models, every text they were tested on and the results are on GitHub: [southriverblog/style-detector](${repository}). My old essays from the final chapter stay private, so for that part you will only find [the code and the scores](${repository}/jury).\n`;
+  return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box}\n\n## The code\n\nThe code of all ${results.comparison.length} models, the texts they were tested on and the results are [on GitHub](${repository}). The old essays are private, so for the last chapter there is only [the code and the scores](${repository}/jury).\n`;
 }

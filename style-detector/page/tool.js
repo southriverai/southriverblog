@@ -88,6 +88,5 @@ if (box) {
     clearTimeout(timer);
     timer = setTimeout(update, 200);
   });
-  if (!area.value) area.value = examples[0].text;
-  update();
+  if (area.value) update(); // some browsers keep the text after a reload
 }
