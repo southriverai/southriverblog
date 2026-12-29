@@ -63,7 +63,7 @@ I use about two commas per hundred words and Claude uses almost six. It especial
 
 ## Out of the lab
 
-Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude and the style network catches 33 of its 43 passages. The comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13. So the best model in the lab is easy to fool with a fake mustache.
+Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original) was written by Claude and the style network catches 33 of its 43 passages. The comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13. So the best model in the lab is easy to fool with a fake mustache.
 
 There are also tools that should make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and the style network went from 35 out of 43 passages to 36 out of 45. Great success!
 
@@ -168,7 +168,7 @@ The numbers speak for themselves. I use around two commas per hundred words, whi
 
 ## Into the wild
 
-But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](/posts/ccc-wings-are-dumb), written by Claude. The style network catches 33 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
+But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original), written by Claude. The style network catches 33 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
 
 And what about humanizers, the tools that promise to make text sound less like AI? We put one to the test, rewriting the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). The style network caught 35 of 43 passages before, and 36 of 45 after. The mask didn't slip — it was never on.
 
@@ -273,7 +273,7 @@ I use about two commas per hundred words, and Claude uses almost six. It's espec
 
 ## Outside the lab
 
-Six topics isn't much evidence, so we also tried two posts that no model had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude. The style network catches 33 of its 43 passages, and the comma counter catches 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude, but there it was trying to sound like me, and the style network catches only 5 of 13. The best model in the lab turns out to be easy to fool with a disguise.
+Six topics isn't much evidence, so we also tried two posts that no model had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original) was written by Claude. The style network catches 33 of its 43 passages, and the comma counter catches 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude, but there it was trying to sound like me, and the style network catches only 5 of 13. The best model in the lab turns out to be easy to fool with a disguise.
 
 There are also tools that promise to make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), and it didn't help: the style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 
@@ -378,7 +378,7 @@ I use about two commas per hundred words. Claude uses almost six. Claude also pu
 
 ## Posts from outside the test
 
-Six topics is a small test. We also used two posts that no model had trained on. Claude wrote [CCC wings are dumb](/posts/ccc-wings-are-dumb). The style network catches 33 of its 43 passages, and the comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), but there it tried to sound like me. The style network catches only 5 of those 13 passages. A disguise can fool the model that won the test.
+Six topics is a small test. We also used two posts that no model had trained on. Claude wrote [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original). The style network catches 33 of its 43 passages, and the comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), but there it tried to sound like me. The style network catches only 5 of those 13 passages. A disguise can fool the model that won the test.
 
 Some tools make a text sound less like AI. The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules for this. We rewrote the CCC post with those rules, but they did not help. The style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 
@@ -483,7 +483,7 @@ I use about two commas per hundred words and Claude uses almost six. It's especi
 
 ## Outside the lab
 
-Six topics isn't much evidence so we also tried two posts that no model had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude. The style network catches 33 of its 43 passages and the comma counter catches 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network catches only 5 of 13. The best model in the lab turns out to be easy to fool with a disguise.
+Six topics isn't much evidence so we also tried two posts that no model had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original) was written by Claude. The style network catches 33 of its 43 passages and the comma counter catches 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network catches only 5 of 13. The best model in the lab turns out to be easy to fool with a disguise.
 
 There are also tools that promise to make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and it didn't help. The style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 
@@ -588,7 +588,7 @@ I use about two commas per hundred words and Claude uses almost six and it espec
 
 ## Out of the lab
 
-Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude and the style network catches 33 of its 43 passages and the comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13 so the best model in the lab is easy to fool with a fake mustache.
+Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original) was written by Claude and the style network catches 33 of its 43 passages and the comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13 so the best model in the lab is easy to fool with a fake mustache.
 
 There are also tools that should make a text sound less like AI so we rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and the style network went from 35 out of 43 passages to 36 out of 45. Great succes!
 

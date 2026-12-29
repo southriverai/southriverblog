@@ -43,7 +43,7 @@ async function copyStyleDetector() {
   for (const f of ["tool.js", "tool.css", "versions.js", "versions.css"]) await cp(path.join(from, "page", f), path.join(to, f));
   const examples = [
     ["This post", versionText(defaultVersion.path)],
-    ["CCC wings are dumb (AI)", read("../../post_markdown/ccc-wings-are-dumb.md")],
+    ["CCC wings are dumb (AI)", read("test/ccc-wings-are-dumb.md")],
     ["The speed to fly at Christmas (AI)", read("test/the-speed-to-fly-at-christmas.md")],
     ["The insane engineering of paragliding (Jaap)", read("jaap/the-insane-engineering-of-paragliding.md")],
     ["Alice in Wonderland (neither)", read("others/alice-in-wonderland.md")],

@@ -37,7 +37,7 @@ I use about two commas per hundred words and Claude uses almost six and it espec
 
 ## Out of the lab
 
-Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb) was written by Claude and the style network catches 33 of its 43 passages and the comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13 so the best model in the lab is easy to fool with a fake mustache.
+Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original) was written by Claude and the style network catches 33 of its 43 passages and the comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13 so the best model in the lab is easy to fool with a fake mustache.
 
 There are also tools that should make a text sound less like AI so we rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and the style network went from 35 out of 43 passages to 36 out of 45. Great succes!
 

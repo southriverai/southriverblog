@@ -37,7 +37,7 @@ I use about two commas per hundred words. Claude uses almost six. Claude also pu
 
 ## Posts from outside the test
 
-Six topics is a small test. We also used two posts that no model had trained on. Claude wrote [CCC wings are dumb](/posts/ccc-wings-are-dumb). The style network catches 33 of its 43 passages, and the comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), but there it tried to sound like me. The style network catches only 5 of those 13 passages. A disguise can fool the model that won the test.
+Six topics is a small test. We also used two posts that no model had trained on. Claude wrote [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original). The style network catches 33 of its 43 passages, and the comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), but there it tried to sound like me. The style network catches only 5 of those 13 passages. A disguise can fool the model that won the test.
 
 Some tools make a text sound less like AI. The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules for this. We rewrote the CCC post with those rules, but they did not help. The style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 

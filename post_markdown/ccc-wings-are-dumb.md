@@ -1,8 +1,193 @@
 # CCC wings are dumb
 
+*Written by Claude, in two versions: a rewrite that tries to sound like Jaap and the longer original. Flip between them with the bar at the bottom.*
+
+<div class="version" data-version="jaap" data-order="0" data-name="Claude pretending to be Jaap" data-note="The shorter rewrite">
+
+Every XC pilot knows this moment. You have finally found a nice climb and you are working it very carefully. Then a pilot on a long skinny wing joins underneath you, climbs straight through you and is a dot on the horizon by the time you find the next thermal. Later you look up the wing and it turns out to be a **CCC**. So clearly you need one of those. Or do you?
+
+The short answer is that the same pilot flies about 3% faster on a CCC wing than on a D. Over 100 km that saves you about six minutes. For those six minutes you give up more passive safety than on any other step up the ladder.
+
+*Disclaimer: I have never flown a C, D or CCC wing and maybe I never will. So I can't tell you how they feel. What I can do is count and I have no expensive wing of my own to justify.*
+
+<div data-at="jargon"></div>
+
+## Some jargon
+
+For those of you who don't read certification documents for fun, some jargon. Paragliding wings come in classes from **A** to **D**. Testers collapse them, stall them and spin them on purpose and then watch how badly it goes. The wing has to recover by itself and a D is the wildest thing that still passes.
+
+A **CCC** wing (CIVL Competition Class) plays by different rules. There the test pilot is allowed to step in and help. So the certificate more or less assumes there is a very good pilot hanging underneath it. In practice this means more violent collapses at speed, bigger **cravats** (a piece of wing that gets stuck in its own lines) and a wing that wants your attention all day, even when the air is smooth.
+
+A **two-liner** has two main rows of lines on each side instead of three. Fewer lines means less drag and more speed. Nearly every D wing in competitions is a two-liner these days so when I say D that is the kind I mean.
+
+<div data-at="history"></div>
+
+## How did we get here?
+
+Until 2011 championships were flown in the Open Class with prototypes that did not have to pass the EN flight tests. Then came the World Championship in Piedrahita. On the second task two pilots died and four more threw their reserves. CIVL, the commission that runs these championships, stopped the event and [suspended the Open Class](https://xcmag.com/news/paragliding-world-championships-2011-cancelled/) on the spot.
+
+From then on everybody had to compete on normal EN wings and you can probably guess what happened next. The manufacturers started building competition wings that could squeeze through the D tests. Within a few months the head of testing at one of the test labs was badly hurt testing one and the test houses [refused to certify](https://xcmag.com/news/accident-halts-en-d-paraglider-development/) any more top-end D wings. By 2012 CIVL itself agreed that all of this ["has distorted and devalued the system"](https://xcmag.com/news/competition-paragliders-distorting-the-en-system-say-civl/).
+
+So in 2013 they voted to give competition wings a class of their own and in 2015 the CCC was born. The [official explanation](https://xcmag.com/wp-content/uploads/2014/02/Annex-18c-PG-Competition-Class-explained-1.pdf) says it was made "with the purpose of World and Continental Championships in mind". It also says many experts were tired of the race towards ever longer and thinner wings. So they put a limit on the aspect ratio and the limit they picked was 7.90, the highest of any EN wing on the market at the time. That is a bit like setting the speed limit by looking for the fastest car on the road.
+
+None of it was made for flying a 100 km triangle from your home hill on a Saturday.
+
+<div data-at="pilots"></div>
+
+## What do the people who fly them say?
+
+Chrigel Maurer has won the X-Alps more often than anybody else so when he calls something difficult I tend to believe him. On the [Cloudbase Mayhem podcast](https://www.cloudbasemayhem.com/256-chrigel-maurer-and-the-safety-debate/) he said a CCC wing feels fine about half of the time and a bit stressed for another 40%. For the last 10% he is "really stressed" and on "the limit of my skills, of my feeling, and of fun". Now imagine what that last 10% looks like for you and me.
+
+Not everybody agrees. On the [Paragliding Forum](https://www.paraglidingforum.com/viewtopic.php?p=693074) a long-time CCC pilot calls them "exceptionally nice to fly" and points out that the Ozone Enzo 3 has been around for about eight seasons with very few accidents you can blame on the glider. Another pilot says that going from a CCC back to a good D gives you "a significant decrease in risk with a small decrease in performance".
+
+My favourite source is Ozone itself. They make both the Enzo 3, the most successful CCC wing there is, and the Zeno 2, which is a D. Their page for the [Enzo](https://flyozone.com/paragliders/products/gliders/enzo-3) says that if you are not sure you should take the Zeno. And their page for the [Zeno](https://flyozone.com/paragliders/products/gliders/zeno-2) says it "matches the Enzo 3 in top speed and glide", which is a strange way to sell an Enzo.
+
+<div data-at="specs"></div>
+
+## What should it do on paper?
+
+Ozone doesn't publish any speeds or glide ratios but thankfully other nerds exist. Jörg Korner took about 86,000 flights from XContest and [worked out](https://doi.org/10.31223/X5G23K) how fast 73 types of wings actually sink. If you know that you can do the same trick as in [the speed to fly](/posts/the-speed-to-fly-in-2026). Take a day with 3 m/s thermals, let everybody glide at 45 km/h and compute how fast they get anywhere once you include the climbing:
+
+| Wing | Average speed | Compared with the Zeno 2 |
+| --- | --- | --- |
+| Delta 4 (C, mostly three-liner) | 25.0 km/h | -6.4% |
+| Photon (C, two-liner) | 25.7 km/h | -3.6% |
+| Zeno 2 (D, two-liner) | 26.7 km/h | |
+| Enzo 3 (CCC), flights to 2023 | 27.3 km/h | +2.4% |
+| Enzo 3 (CCC), flights from 2024 | 28.2 km/h | +5.8% |
+
+The last row looks great but that is not the wing, it is the new faired harness. According to the paper that harness did more than any new wing of recent years. On the same kind of harness a CCC should be somewhere around 2% to 3% faster than a D.
+
+<div data-at="selection"></div>
+
+## The fast pilots fly the fast wings
+
+So much for theory. If you look at real competitions the CCC pilots are 9.2% faster than the D pilots on the same tasks. Case closed?
+
+Not quite. In the competitions I looked at the median CCC pilot is number 354 in the world. The median D pilot is number 1,156 and the median C pilot is number 1,708. The fastest cyclists also ride the most expensive bikes but if you put me on one I will still not win the Tour de France.
+
+<div data-at="figure-1"></div>
+
+<figure class="fig">
+<div class="plot" data-chart="scatter" role="img" aria-label="Figure 1. Speed against world ranking"><img src="images/ccc-wings-are-dumb/speed-against-ranking.png" alt="Figure 1. Speed against world ranking"></div>
+<figcaption class="note"><strong>Figure 1. Speed against world ranking.</strong> Every dot is one pilot on one task (a random fifth of them, otherwise you would see nothing). Up is faster than the typical pilot of that task and right is a better world ranking. The lines are the medians of each class.</figcaption>
+</figure>
+
+<div data-at="figure-1-end"></div>
+
+If you follow the lines you can see the gap shrink once you compare pilots of about the same ranking. But even that is not entirely fair because pilots earn their ranking partly with their wing.
+
+<div data-at="method"></div>
+
+## Getting rid of the pilot
+
+What we really want is to take one pilot and have them fly the same task twice, once on each wing. Unfortunately pilots are hard to clone. The next best thing is a pilot who changed wings at some point.
+
+So I downloaded the GPS tracks of four seasons of Category 2 competitions (one step below the championships) from Airtribune. That is 103 events, 3,150 pilots and about 40,900 flights. For each flight I measured the speed over the middle part of the task, from 30% to 80% of the course. This leaves out the start where everybody is circling around waiting for the gate and also the final glide, which I will get to.
+
+There are 177 pilots in there that were timed on both a D and a CCC and every one of them is only compared with themselves. There are two more things to fix. Some competitions are full of world class pilots and others are not and it is much easier to look fast in the second kind. So every task gets its own level based on how fast its pilots are everywhere else. Pilots also just get better with practice. Twice as many tasks behind you makes you about 1.4% faster and you don't want to give the wing credit for that.
+
+<div data-at="figure-2"></div>
+
+<figure class="fig">
+<div class="plot" data-chart="both" role="img" aria-label="Figure 2. The same pilots on both wings"><img src="images/ccc-wings-are-dumb/same-pilots-both-wings.png" alt="Figure 2. The same pilots on both wings"></div>
+<figcaption class="note"><strong>Figure 2. The same pilots on both wings.</strong> Every dot is one pilot. Above the diagonal means they were faster on the CCC. Orange pilots flew the D first and blue pilots flew the CCC first. Open circles fall outside the chart and are drawn at the edge. The ellipse is where half the pilots would sit if the spread were normal.</figcaption>
+</figure>
+
+<div data-at="figure-2-end"></div>
+
+Of those 177 pilots 123 are above the line. So the CCC does help but as you can see it is not exactly a different sport.
+
+<div data-at="answer"></div>
+
+## Three percent
+
+After all of that the same pilot turns out to be 3.0% faster on a CCC than on a D. The 95% interval goes from 1.7% to 4.3% so it is small but it is real. It is also pretty much what the paper wings told us.
+
+The steps before it are bigger. Going from a C to a D gives you 5.3% and from a B to a C even 8.0%.
+
+<div data-at="figure-3"></div>
+
+<figure class="fig">
+<div class="plot" data-chart="speed" role="img" aria-label="Figure 3. What each step up buys"><img src="images/ccc-wings-are-dumb/gain-per-step.png" alt="Figure 3. What each step up buys"></div>
+<figcaption class="note"><strong>Figure 3. What each step up buys.</strong> The open circles are the raw gap between the pilots of two classes. The filled dots are the same pilot on both wings, with a 95% interval.</figcaption>
+</figure>
+
+<div data-at="figure-3-end"></div>
+
+An example. Say you fly 28 km/h on course on your C. On a D that becomes about 29.5 km/h and on a CCC 30.4 km/h. Over 100 km the D saves you about 11 minutes and the CCC another 6. You can lose those 6 minutes by having a slow lunch at takeoff.
+
+Perhaps you need to be really good to get the most out of a CCC? I checked and it does not look like it. The step from D to CCC is worth about 3% to 3.5% wherever I can measure it. The step from C to D is actually worth more to the pilots further down the ranking.
+
+<div data-at="figure-4"></div>
+
+<figure class="fig">
+<div class="plot" data-chart="byrank" role="img" aria-label="Figure 4. What each step up buys, by world ranking"><img src="images/ccc-wings-are-dumb/gain-by-ranking.png" alt="Figure 4. What each step up buys, by world ranking"></div>
+<figcaption class="note"><strong>Figure 4. What each step up buys, by world ranking.</strong> The same comparison, split by how good the pilots are. A group is only drawn if at least 10 pilots in it flew both wings, with a 95% interval.</figcaption>
+</figure>
+
+<div data-at="figure-4-end"></div>
+
+<div data-at="limits"></div>
+
+## What I can't tell you
+
+Competition pilots fly in big groups. They share thermals and glide together and that is not what most of us do on a normal XC day. If you are the kind of pilot that pushes out alone into strong air a CCC might give you more than 3%. The way to find out would be to compare free flights from the same site on the same day. That data is on XContest and I don't have access to it.
+
+What I could measure is the final glide, the long run to goal where everybody is standing on their speedbar. If a CCC wing is going to shine anywhere it should be there. The same pilot is 1.3% faster on the CCC but the interval goes from -0.3% to 2.9% so it might as well be nothing. On a ten minute glide we are talking about eight seconds.
+
+<div data-at="safety"></div>
+
+## How dangerous is it?
+
+I don't know and as far as I can find nobody else does either. You would need to know the accidents per hour flown for every class and nobody publishes the hours.
+
+There is some indirect evidence. In a [French analysis](https://lu-glidz.blogspot.com/2020/02/eine-bemerkenswerte-unfallstatistik.html) of fatal accidents D wings were 4% of the pilots and 13% of the deaths. CCC wings were 1% of the pilots and 2% of the deaths, which is too few to say anything. The Germans [looked at two-liners](https://sc-hw.at/wp-content/uploads/2026/01/DHV_Unfallanalyse_2024.pdf) in the C class. These wings rarely collapse, so people fly them on full bar in air where they probably should not, and when they do collapse it can get out of hand quickly.
+
+I tried to get a bit further with the competition tracks. A pilot who throws a reserve stops flying forward and comes straight down and you can see that in a GPS track. So I had the computer look for it. Please note that these are candidates and not confirmed accidents. I am still checking them by eye.
+
+<div data-at="figure-5"></div>
+
+<figure class="fig">
+<div class="plot" data-chart="incidents" role="img" aria-label="Figure 5. Incident candidates per 1,000 hours flown"><img src="images/ccc-wings-are-dumb/incident-candidates.png" alt="Figure 5. Incident candidates per 1,000 hours flown"></div>
+<figcaption class="note"><strong>Figure 5. Incident candidates per 1,000 hours flown.</strong> The open circles are the raw rate. The filled dots are corrected for world ranking, with a 95% interval. The interval for B wings runs off the right edge.</figcaption>
+</figure>
+
+<div data-at="figure-5-end"></div>
+
+There are 19 candidates in about 39,000 hours on CCC wings and 11 in about 76,000 hours on C and D wings together. If you compare pilots of the same ranking that is about three times as many per hour, but the interval goes from 1.2 to 8.6 times so don't get a tattoo of it. If I compare CCC with only the D wings there are so few cases that I can't rule out there is no difference at all.
+
+<div data-at="advice"></div>
+
+## So what should you buy?
+
+If you fly a C and you want to go faster the numbers say a D gives you more than a CCC will ever add on top of it. I found no clear difference in incident candidates between C and D but there were only 4 on D and 7 on C so I would not read too much into that. Interestingly competition pilots are going the other way. The C wings went from 33% of the entries in 2023 to 52% in 2026 while the D wings dropped from 27% to 14%.
+
+If you are trying to win the World Championship you don't have much of a choice because that is what everybody there is flying. At that level 3% is also a lot of places in the ranking. For the rest of us the CCC mostly buys six minutes.
+
+<div data-at="verdict"></div>
+
+## The dumb part
+
+People should be free to pick their own risks. This sport would not exist if they weren't and I have no problem with somebody flying a wing that bites. What I do have a problem with is the rule.
+
+If everybody in a championship is 3% faster then nobody is. The gain cancels out but the extra risk does not, everybody gets to keep all of that. This is a textbook arms race and the people in it can't really stop because the first one to go back to a D loses 3%.
+
+You can't fix this by making everybody fly D wings again. We tried that in 2011 and the competition wings simply moved into the D class. What could work is a lower limit in the competition class itself. After the 2025 World Championship some pilots proposed an aspect ratio of around 7. I have no idea if 7 is the right number, that is a question for the people who fly these things. But everybody would still be racing on equal wings and the fastest pilot would still win.
+
+So yes, CCC wings are dumb. Perhaps not the wing itself, that is an amazing piece of engineering, but having to buy one because everybody else did.
+
+The code behind the numbers and the charts is [on GitHub](https://github.com/southriverai/southriverblog/tree/main/ccc-wings). The longer version of this post has the full history, all of the sources and the assumptions behind the calculations. You can flip to it with the bar at the bottom.
+
+</div>
+
+<div class="version" data-version="original" data-order="1" data-name="The original, by Claude" data-note="Longer, all sources" hidden>
+
 For an XC pilot, mostly yes. The same pilot is about 3% faster on a CCC wing than on a two-liner EN-D. That gain is real but small, and going from a C to a D buys more, about 5%. Most of the gap you see in the air is the pilots, and the step to a CCC costs the most passive safety.
 
 *First, a disclaimer: I have never flown a C, D or CCC wing, and maybe never will. So this is not a post about how these wings feel. Where I say anything about handling or collapses, it comes from the certification rules and from what the pilots who fly them have written. What I can do is count, and I have no wing of my own to justify.*
+
+<div data-at="jargon"></div>
 
 ## The question
 
@@ -29,6 +214,8 @@ Most readers fly B or C, so why compare with a two-liner D? Because the data can
 ## A note on "D"
 
 In this post, D means a two-liner EN-D. In the competitions I measured, almost nobody flew a three-line D any more. Of about 7,400 pilot-tasks on a D wing, 113 were on a three-liner (1.5%), and for 261 more I could not tell which. That is too few to say anything about, so three-liner Ds get no line of their own in the charts or tables.
+
+<div data-at="history"></div>
 
 ## What CCC wings are for
 
@@ -58,6 +245,8 @@ The first criticism came before the class even took effect. Flybubble's explaine
 
 The first season brought the first complaints from the pilots. In June 2015 Ivan Anissimov of the Australian squad [wrote](https://aupgsquad.blogspot.com/2015/06/two-liners.html) that certification now pushed designers to make wings more prone to collapse in order to pass the tests. Anissimov suspected that the extra rows of lines on the new wings carried nothing but drag until a big collapse, and were there mainly to produce the test numbers. With the speed system cut short, everyone now flew on full bar from start to finish on a normal good day, and tactical flying was gone. Anissimov still thought the wings were better, and that they belonged in a class of their own. The advice to anyone tempted to buy one was to work towards it for years first.
 
+<div data-at="pilots"></div>
+
 ## What the pilots who fly them say
 
 I have not flown these wings, so here is what people who have flown them say, newest first.
@@ -77,6 +266,8 @@ Two-liner technology has now reached EN-C, the class many XC pilots fly. Melchio
 Hugh Miller made a similar point in 2022. Reviewing the Zeno 2 for [Cross Country](https://xcmag.com/gear-guide/paraglider-reviews/ozone-zeno-2-review-en-d-2/), Miller told readers on older wings that good decisions and good lines would keep them in the game: "those flash Zeno 2 pilots and their cash won't get away from you."
 
 These are opinions, and the pilots disagree about the risk. What I can measure is the other half of the trade, the speed.
+
+<div data-at="specs"></div>
 
 ## What the specs say
 
@@ -129,22 +320,30 @@ So in theory a CCC wing should be about 2% to 3% faster than a D, a two-liner C 
 </ul>
 </details>
 
+<div data-at="selection"></div>
+
 ## Why "the fast pilots fly CCC" proves nothing
 
 Competition pilots have a world ranking, kept by CIVL and built from their results. Number 1 is the best competition pilot in the world, and number 3,000 is a long way down. In the Category 2 competitions I looked at, from 2023 to 2026, the median CCC pilot was ranked 354. The median pilot on a D was ranked 1,156, and on a C, 1,708. Of the entries from the world's top 300, 78% were on CCC.
 
 So the pilots on CCC wings are better pilots to begin with. If you ignore that and put the classes side by side, CCC looks very good. On the same tasks, CCC pilots flew 9.2% faster than D pilots on average, and 80% of them made it to the end of the measured stretch, against 71% on D. D pilots in turn flew 11% faster than C pilots.
 
+<div data-at="figure-1"></div>
+
 <figure class="fig">
 <div class="plot" data-chart="scatter" role="img" aria-label="Figure 1. Speed against world ranking"><img src="images/ccc-wings-are-dumb/speed-against-ranking.png" alt="Figure 1. Speed against world ranking"></div>
 <figcaption class="note"><strong>Figure 1. Speed against world ranking.</strong> Timed pilot-tasks on C, D and CCC: one dot each for a random fifth of every class, so the clouds keep their relative density. Up is the pilot's speed on that task against the task's typical pilot (see "How I measured it"); right is a better world ranking. The lines are each class's median within ranking bands over every pilot-task, drawn where a band holds at least 100 of them.</figcaption>
 </figure>
+
+<div data-at="figure-1-end"></div>
 
 The orange CCC cloud sits to the right, among the best-ranked pilots, which is much of why its dots sit high. If you follow the lines, the gaps shrink. Among pilots of the same ranking, D pilots fly about 5% to 13% faster than C pilots, and CCC pilots about 2% to 9% faster than D pilots. Both gaps are smallest at the top of the ranking.
 
 It is tempting to credit all of that to the wing, but much of it is the pilots. Better pilots buy CCC wings, and the wings do not make them better pilots. The fastest cyclists ride the most expensive bikes, and nobody concludes that the bike won the race.
 
 Correcting for the ranking is not enough either. The ranking is built from results, and pilots earn those results partly with the wing, so the correction hands some of the wing's credit back to it. The rankings I have are also today's, not the ones at each event. I needed a way to take the pilot out without using the ranking at all.
+
+<div data-at="method"></div>
 
 ## How I measured it
 
@@ -160,10 +359,14 @@ So I gave every task its own level, worked out together with every pilot's skill
 
 The wing's effect then comes only from pilots who changed class. Over these four seasons 549 pilots were timed on more than one class, 221 on both a C and a D, and 177 on both a D and a CCC. Each of them is compared only with themselves.
 
+<div data-at="figure-2"></div>
+
 <figure class="fig">
 <div class="plot" data-chart="both" role="img" aria-label="Figure 2. The same pilots on both wings"><img src="images/ccc-wings-are-dumb/same-pilots-both-wings.png" alt="Figure 2. The same pilots on both wings"></div>
 <figcaption class="note"><strong>Figure 2. The same pilots on both wings.</strong> One dot per pilot timed on both a D and a CCC: on each wing, how many m/s faster or slower they flew than each task's typical pilot, on average. Above the diagonal means faster on the CCC. Orange: pilots who flew D first and moved up to CCC. Blue: pilots who flew CCC first and moved to D. Open circles are outliers beyond 2 m/s, drawn at the edge. The ellipse is where half the pilots would sit if the spread were normal, centred on the average of all of them.</figcaption>
 </figure>
+
+<div data-at="figure-2-end"></div>
 
 123 of the 177 sit above the line, so there is a clear lean towards the CCC, but the cloud stays close to the diagonal. The pilots who moved up from D to CCC gained 0.48 m/s on average. The 34 who moved the other way were only 0.11 m/s faster on the CCC. The movers up also got better in the seasons between.
 
@@ -171,25 +374,35 @@ Pilots get faster with experience. In this data, a pilot with twice as many comp
 
 Then there are the pilots who did not make it. 32% of pilot-tasks ended in a land-out before the end of the measured stretch, and a land-out has no speed. Leaving them out would compare each class on its good days only. So I also compared the chance of getting to the end of the stretch, in the same way.
 
+<div data-at="answer"></div>
+
 ## The answer: about 3%
 
 Compared with themselves, pilots were 3.0% faster on a CCC wing than on a D. The 95% interval runs from +1.7% to +4.3%, so the gain is small but real.
 
 The steps below it buy more. The same pilot was 5.3% faster on a D than on a C (+3.9% to +6.8%), and 8.0% faster on a C than on a B (+5.0% to +11.1%). Every step up the classes buys speed, and each buys less than the one before.
 
+<div data-at="figure-3"></div>
+
 <figure class="fig">
 <div class="plot" data-chart="speed" role="img" aria-label="Figure 3. What each step up buys"><img src="images/ccc-wings-are-dumb/gain-per-step.png" alt="Figure 3. What each step up buys"></div>
 <figcaption class="note"><strong>Figure 3. What each step up buys.</strong> Open circles: the raw gap between the pilots of the two classes on the same tasks. Filled dots with lines: the same pilot on both wings, with a 95% interval.</figcaption>
 </figure>
 
+<div data-at="figure-3-end"></div>
+
 Take a pilot who flies 28 km/h on course on a C. On a D they do about 29.5 km/h, and on a CCC 30.4 km/h. Over 100 km, the D saves about 11 minutes and the CCC about 6 more.
 
 The gain could depend on how good you are. To check, I split the pilots by world ranking and compared each with themselves again, within their band.
+
+<div data-at="figure-4"></div>
 
 <figure class="fig">
 <div class="plot" data-chart="byrank" role="img" aria-label="Figure 4. What each step up buys, by world ranking"><img src="images/ccc-wings-are-dumb/gain-by-ranking.png" alt="Figure 4. What each step up buys, by world ranking"></div>
 <figcaption class="note"><strong>Figure 4. What each step up buys, by world ranking.</strong> The same pilot's gain from a C to a D and from a D to a CCC, within bands of world ranking: 1 to 300, 300 to 1,000, 1,000 to 3,000, and beyond 3,000. Each dot sits at the median ranking of the pilots who flew both wings in that band, with a 95% interval. A band is drawn only where at least 10 pilots flew both.</figcaption>
 </figure>
+
+<div data-at="figure-4-end"></div>
 
 The step from C to D pays more the further down the ranking you are: about 4% for pilots in the top 300, 5% in the middle, and 8% beyond 3,000. The step from D to CCC is about 3% to 3.5% wherever it can be measured, and no larger at the top. Beyond 3,000, only two pilots flew both a D and a CCC, so there is nothing to show. At the very top, few pilots fly anything but a CCC, which is why the bands there are wide.
 
@@ -206,6 +419,8 @@ Most of the raw gap is the pilots. The ranking comparison comes out a little hig
 The last row is the simpler method, against each task's median pilot, and an earlier version of this post used it. It said about 1% for a CCC, and had the same pilot faster on a C than on a D. That is the field effect described above. It flatters pilots who fly in weaker fields and marks down pilots in stronger ones.
 
 The same pilot is also more likely to finish the measured stretch on the higher wing: +3.4 percentage points from C to D (+0.9 to +5.9), and +3.2 from D to CCC (+0.9 to +5.4). Most of the higher finish rate of CCC pilots, 80% against 71%, is still the pilots.
+
+<div data-at="limits"></div>
 
 ## What this cannot tell an XC pilot
 
@@ -231,6 +446,8 @@ The second is that small gains matter at the top, where everyone is close. Among
 
 The third is fashion, and this one is my opinion, not a finding. Pilots copy the people they want to beat, and those people fly CCC. Ozone says Enzo pilots have won 80% of World Cup and world-level competitions since 2017. That says more about who flies an Enzo than about the Enzo. It is the same selection as with the rankings earlier, at the very top.
 
+<div data-at="safety"></div>
+
 ## The safety side
 
 How much more dangerous is a CCC wing? I cannot answer that, and as far as I can find, nobody can yet.
@@ -245,16 +462,22 @@ So a two-liner D, and now a two-liner C, is closer to a CCC wing than its letter
 
 I can get a rate per hour from the competition tracks. A reserve throw and an unrecovered collapse end a flight the same way: the pilot stops flying forward and comes straight down. I searched the tracks for that and counted the hours each class flew. A computer found these candidates, and they are not confirmed incidents. I am still checking each one by eye, and the counts may change.
 
+<div data-at="figure-5"></div>
+
 <figure class="fig">
 <div class="plot" data-chart="incidents" role="img" aria-label="Figure 5. Incident candidates per 1,000 hours flown"><img src="images/ccc-wings-are-dumb/incident-candidates.png" alt="Figure 5. Incident candidates per 1,000 hours flown"></div>
 <figcaption class="note"><strong>Figure 5. Incident candidates per 1,000 hours flown.</strong> Open circles: the raw rate. Filled dots with lines: adjusted for world ranking, with a 95% interval. Each class is compared with what pilots of its ranking show across all classes. B's interval runs off the right edge.</figcaption>
 </figure>
+
+<div data-at="figure-5-end"></div>
 
 CCC wings showed 19 candidates in about 39,000 hours, D wings 4 in about 23,000. Per hour that is nearly three times the rate. Compared with D pilots of the same ranking, it is about two and a half times (95% interval 0.65 to 9.5). Counting only the clearest cases, the ones that start with a sudden plunge, it is 12 against 2: about three times, with an even wider interval. Four candidates on the D side is too few to rule out no difference, and far too few to see a 20% one.
 
 It is also fair to compare CCC with C and D wings together. Those had 11 candidates in about 76,000 hours, and CCC wings show about three times their rate at the same ranking (95% interval 1.2 to 8.6). That interval stays above one, so this is the one result here that chance struggles to explain. It is still a count of candidates, not of checked incidents, and it rests on a few dozen flights.
 
 The highest rate is on B wings, flown by the least experienced pilots in these fields, and the ranking does not explain it away.
+
+<div data-at="advice"></div>
 
 ## What about EN-C?
 
@@ -267,6 +490,8 @@ An earlier version of this post had it the other way round, with the same pilot 
 On the final glide the D is faster again, 4.5% (+2.6% to +6.4%), but over the last fifth of the course, climbs included, the two come out level (+0.2%, -3.1% to +3.7%).
 
 Competition pilots are moving the other way, though. D fell from 27% of entries in 2023 to 14% in 2026, while C rose from 33% to 52%. A pilot on a C who can handle a D gives up about 5%. Whether the D's demands are worth it is a question of risk, and the tracks show no clear difference there: 4 incident candidates in about 23,000 hours on D, 7 in about 53,000 on C.
+
+<div data-at="verdict"></div>
 
 ## Verdict
 
@@ -290,5 +515,9 @@ So the wing is dumb, and buying one to get faster mostly is too. The dumbest par
 
 The code behind the numbers and charts is [on GitHub](https://github.com/southriverai/southriverblog/tree/main/ccc-wings).
 
+</div>
+
+<link rel="stylesheet" href="/style-detector/versions.css">
+<script type="module" src="/style-detector/versions.js"></script>
 <link rel="stylesheet" href="/ccc-wings/charts.css">
 <script src="/ccc-wings/charts.js" defer></script>
