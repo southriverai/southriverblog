@@ -4,8 +4,9 @@ import { BlobPreconditionFailedError, get, list, put } from "@vercel/blob";
 export const blobStore = (prefix) => ({
   /** {text, etag}, or null when there is no such file. */
   async read(name) {
+    // Reading gives a weak etag (W/"..."), and writing only takes the strong one.
     const file = await get(prefix + name, { access: "private", useCache: false });
-    return file && { text: await new Response(file.stream).text(), etag: file.blob.etag };
+    return file && { text: await new Response(file.stream).text(), etag: file.blob.etag.replace(/^W\//, "") };
   },
   /** Replaces the file that had this etag, or without one makes a new file. False when another change came first. */
   async write(name, text, etag) {
