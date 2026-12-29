@@ -1,121 +1,83 @@
-// Jaap's sign-in, and the OAuth sign-in through which Jaap lets Claude in.
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+// Jaap's login. The password is chosen on the blog, through a setup link that works once. To set a new
+// password, make a new code, put its SHA-256 hash here and send Jaap /login#setup=<code>.
+import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 
-const sha256 = (text) => createHash("sha256").update(text).digest();
-const hash = (token) => sha256(token).toString("hex");
+export const SETUP = "423f850d2bfaf3fef3626dd8b1980d9065e7a3613ba12a9aff647882754e02d6";
+export const MIN_PASSWORD = 12;
 
-const MINUTE = 60;
-const DAY = 24 * 60 * MINUTE;
 const COOKIE = "__Host-blog";
-const SESSION = 90 * DAY;
-const MIN_PASSWORD = 12;
-const MAX_FAILED = 10; // for one address, in 15 minutes
+const MARK = "editor"; // only tells the page to load the editing tools; it gives no access
+const YEAR = 365 * 24 * 60 * 60;
+const WINDOW = 15 * 60 * 1000;
+const MAX_FAILED = 10; // for one address, in one window
+const MAX_FAILED_ALL = 200;
 
-export async function issue(db, kind, seconds, data = {}) {
-  const token = randomBytes(32).toString("base64url");
-  await db.query("delete from tokens where expires_at < now()");
-  await db.query("insert into tokens (hash, kind, data, expires_at) values ($1, $2, $3, now() + make_interval(secs => $4))", [hash(token), kind, data, seconds]);
-  return token;
-}
+const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const slowHash = async (password, salt) => (await promisify(scrypt)(password.normalize("NFKC"), salt, 32)).toString("hex");
 
-const check = async (db, kind, token) =>
-  token ? (await db.query("select data from tokens where hash = $1 and kind = $2 and expires_at > now()", [hash(token), kind])).rows[0]?.data : undefined;
+export function createAuth({ store, setup = SETUP }) {
+  let login; // {hash, salt, secret, setup}, kept in memory once it is there
+  const failed = new Map(); // address -> times
 
-/** Like check, but the token works only once. */
-export const redeem = async (db, kind, token) =>
-  token ? (await db.query("delete from tokens where hash = $1 and kind = $2 and expires_at > now() returning data", [hash(token), kind])).rows[0]?.data : undefined;
-
-const cookie = (value, seconds) => `${COOKIE}=${value}; Path=/; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`;
-const sessionToken = (request) => request.headers.get("cookie")?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]+)`))?.[1];
-
-export const signedIn = async (db, request) => Boolean(await check(db, "session", sessionToken(request)));
-
-/** Returns {cookie} or {error}. */
-export async function signIn(db, request, given, password) {
-  if (!password || password.length < MIN_PASSWORD) {
-    return { error: `Set ADMIN_PASSWORD in Vercel first, with at least ${MIN_PASSWORD} characters, and deploy again.` };
+  // A login made with an older setup code still counts until the new code is used, so that one is read again each time.
+  async function load() {
+    if (login?.setup !== setup) login = JSON.parse((await store.read("login.json"))?.text ?? "null");
+    return login;
   }
-  const address = request.headers.get("x-real-ip") ?? "unknown";
+
+  const sign = (expires) => createHmac("sha256", login.secret).update(expires).digest("hex");
+  function cookies() {
+    const expires = String(Date.now() + YEAR * 1000);
+    return [
+      `${COOKIE}=${expires}.${sign(expires)}; Path=/; Max-Age=${YEAR}; HttpOnly; Secure; SameSite=Lax`,
+      `${MARK}=1; Path=/; Max-Age=${YEAR}; Secure; SameSite=Lax`,
+    ];
+  }
+
   // Counted before the password is looked at, so that guesses sent at the same moment count too.
-  await db.query("delete from failed_logins where at < now() - interval '15 minutes'");
-  await db.query("insert into failed_logins (address) values ($1)", [address]);
-  const { rows } = await db.query("select count(*)::int as n from failed_logins where address = $1", [address]);
-  if (rows[0].n > MAX_FAILED) return { error: "Too many wrong passwords. Try again in 15 minutes." };
-  if (!timingSafeEqual(sha256(given), sha256(password))) return { error: "That password is not right." };
-  await db.query("delete from failed_logins where address = $1", [address]);
-  return { cookie: cookie(await issue(db, "session", SESSION), SESSION) };
-}
+  function tooMany(address) {
+    const since = Date.now() - WINDOW;
+    let all = 0;
+    for (const [who, times] of failed) {
+      const recent = times.filter((t) => t > since);
+      if (recent.length) failed.set(who, recent);
+      else failed.delete(who);
+      all += recent.length;
+    }
+    const mine = failed.get(address) ?? [];
+    if (mine.length >= MAX_FAILED || all >= MAX_FAILED_ALL) return true;
+    failed.set(address, [...mine, Date.now()]);
+    return false;
+  }
 
-/** Signs out every device and disconnects Claude. */
-export async function signOutEverywhere(db) {
-  await db.query("delete from tokens");
-  return cookie("", 0);
-}
-
-// Claude's access. Claude is the only client, so the only addresses a code can be sent to are Claude's.
-const CLIENT = "claude";
-const CALLBACKS = ["https://claude.ai/api/mcp/auth_callback", "https://claude.com/api/mcp/auth_callback"];
-const ACCESS = 60 * MINUTE;
-const REFRESH = 90 * DAY;
-
-export const resourceMetadata = (origin) => ({ resource: `${origin}/mcp`, authorization_servers: [origin], bearer_methods_supported: ["header"] });
-
-export const serverMetadata = (origin) => ({
-  issuer: origin,
-  authorization_endpoint: `${origin}/oauth/authorize`,
-  token_endpoint: `${origin}/oauth/token`,
-  registration_endpoint: `${origin}/oauth/register`,
-  response_types_supported: ["code"],
-  grant_types_supported: ["authorization_code", "refresh_token"],
-  token_endpoint_auth_methods_supported: ["none"],
-  code_challenge_methods_supported: ["S256"],
-});
-
-export function register({ redirect_uris: uris } = {}) {
-  if (!Array.isArray(uris) || !uris.length || !uris.every((u) => CALLBACKS.includes(u))) return { error: "invalid_redirect_uri" };
   return {
-    client_id: CLIENT,
-    client_name: "Claude",
-    redirect_uris: uris,
-    token_endpoint_auth_method: "none",
-    grant_types: ["authorization_code", "refresh_token"],
-    response_types: ["code"],
+    async signedIn(request) {
+      const [, expires, signature] = request.headers.get("cookie")?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=(\\d{13})\\.([0-9a-f]{64})(?:;|$)`)) ?? [];
+      return Boolean(expires && Number(expires) > Date.now() && (await load()) && same(signature, sign(expires)));
+    },
+
+    /** Returns {cookies} or {error}. With a setup `code` it sets the password first. */
+    async signIn(address, password, code) {
+      if (tooMany(address)) return { error: "Too many tries. Wait 15 minutes and try again." };
+      if (code) {
+        if (!same(sha256(code), setup)) return { error: "This setup link is not right. Ask Claude for a new one." };
+        const old = await store.read("login.json");
+        if (old && JSON.parse(old.text).setup === setup) return { error: "This setup link was already used. Log in with your password." };
+        if (password.length < MIN_PASSWORD) return { error: `Use at least ${MIN_PASSWORD} characters.` };
+        const salt = randomBytes(16).toString("hex");
+        const made = { hash: await slowHash(password, salt), salt, secret: randomBytes(32).toString("hex"), setup };
+        if (!(await store.write("login.json", JSON.stringify(made), old?.etag))) return { error: "That did not work. Try again." };
+        login = made;
+      } else {
+        if (!(await load())) return { error: "There is no password yet. Open the setup link first." };
+        if (!same(await slowHash(password, login.salt), login.hash)) return { error: "That password is not right." };
+      }
+      failed.delete(address);
+      return { cookies: cookies() };
+    },
+
+    signOut: () => [`${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`, `${MARK}=; Path=/; Max-Age=0; Secure; SameSite=Lax`],
   };
 }
-
-/** Says what is wrong with an authorization request, or returns undefined. */
-export function badAuthorization(query, origin) {
-  if (query.get("client_id") !== CLIENT || !CALLBACKS.includes(query.get("redirect_uri"))) return "Only Claude can be connected here.";
-  if (query.get("response_type") !== "code") return "Unknown response type.";
-  if (query.get("code_challenge_method") !== "S256" || !/^[\w-]{43}$/.test(query.get("code_challenge") ?? "")) return "The request has no valid code challenge.";
-  if (query.has("resource") && query.get("resource").replace(/\/$/, "") !== `${origin}/mcp`) return "The request is for another address.";
-}
-
-/** Where to send the browser after Jaap allowed the request. */
-export async function authorize(db, query) {
-  const redirect = query.get("redirect_uri");
-  const code = await issue(db, "code", 5 * MINUTE, { redirect, challenge: query.get("code_challenge") });
-  const to = new URL(redirect);
-  to.searchParams.set("code", code);
-  if (query.has("state")) to.searchParams.set("state", query.get("state"));
-  return to.href;
-}
-
-export async function exchange(db, form) {
-  if (form.get("grant_type") === "authorization_code") {
-    const code = await redeem(db, "code", form.get("code"));
-    const challenge = createHash("sha256").update(form.get("code_verifier") ?? "").digest("base64url");
-    if (!code || code.redirect !== form.get("redirect_uri") || code.challenge !== challenge) return { error: "invalid_grant" };
-  } else if (form.get("grant_type") === "refresh_token") {
-    if (!(await redeem(db, "refresh", form.get("refresh_token")))) return { error: "invalid_grant" };
-  } else return { error: "unsupported_grant_type" };
-  return {
-    access_token: await issue(db, "access", ACCESS),
-    token_type: "Bearer",
-    expires_in: ACCESS,
-    refresh_token: await issue(db, "refresh", REFRESH),
-  };
-}
-
-export const claudeAllowed = async (db, request) =>
-  Boolean(await check(db, "access", request.headers.get("authorization")?.match(/^Bearer ([\w-]+)$/i)?.[1]));

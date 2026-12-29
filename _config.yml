@@ -1,6 +1,10 @@
 # Jekyll configuration for GitHub Pages
+# Exclude post_markdown directory from Jekyll processing
+# since it's handled by JavaScript
 
 exclude:
+  - post_markdown/
+  - post_markdown/**
   - __pycache__/
   - script/
   - soutriverblog/

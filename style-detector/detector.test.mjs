@@ -46,7 +46,7 @@ test("every version Claude wrote states the same numbers", () => {
 });
 test("the post is built from the results as they are now", () => {
   const results = JSON.parse(readFileSync(new URL("results.json", import.meta.url)));
-  assert.equal(readFileSync(new URL("post.md", import.meta.url), "utf8"), fillAllVersions(results));
+  assert.equal(readFileSync(new URL("../post_markdown/lets-talk-about-slop.md", import.meta.url), "utf8"), fillAllVersions(results));
 });
 test("every version has the same places to flip between, in the same order", () => {
   const places = (v) => read(v.path).match(/^\{\{.+\}\}$/gm);

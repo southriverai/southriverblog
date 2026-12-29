@@ -1,10 +1,12 @@
-// Builds dist/, the files that never change between deployments: styling, scripts, images and formulas'
-// fonts. The pages themselves come from the database, through api/index.mjs.
+// Checks every post and builds dist/, the plain files: images, styling, scripts and the fonts of the
+// formulas. The pages themselves come from api/index.mjs, because Jaap can change them on the blog.
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { connect, prepare } from "./db.mjs";
-import { importPosts } from "./import.mjs";
+import { notFoundPage } from "./page.mjs";
+import { readFiles } from "./posts.mjs";
+import { renderPost } from "./render.mjs";
 import { defaultVersion, read, versionText } from "../style-detector/lib/corpus.js";
 import { paragraphsOf } from "../style-detector/lib/features.js";
 
@@ -28,17 +30,24 @@ async function copyStyleDetector() {
   await writeFile(path.join(to, "examples.json"), JSON.stringify(texts));
 }
 
-// Stops here without a database, so that a blog without posts can never go live.
-const db = connect();
-await prepare(db);
-await importPosts(db);
-await db.end();
+async function main() {
+  await rm(dist, { recursive: true, force: true });
+  await mkdir(dist);
 
-await rm(dist, { recursive: true, force: true });
-await mkdir(dist);
-await cp(path.join(root, "site/public"), dist, { recursive: true });
-await cp(path.join(root, "images"), path.join(dist, "images"), { recursive: true });
-await copyStyleDetector();
-const katex = path.join(root, "node_modules/katex/dist");
-await cp(path.join(katex, "katex.min.css"), path.join(dist, "katex/katex.min.css"));
-await cp(path.join(katex, "fonts"), path.join(dist, "katex/fonts"), { recursive: true });
+  const posts = readFiles();
+  for (const { slug, body } of posts) {
+    for (const [, src] of renderPost(body).html.matchAll(/<img[^>]* src="\/([^"]+)"/g)) {
+      if (!existsSync(path.join(root, src))) throw new Error(`${slug} uses a missing image: ${src}`);
+    }
+  }
+  await cp(path.join(root, "images"), path.join(dist, "images"), { recursive: true });
+  await writeFile(path.join(dist, "404.html"), notFoundPage());
+  await cp(path.join(root, "site/public"), dist, { recursive: true });
+  await copyStyleDetector();
+  const katexDist = path.join(root, "node_modules/katex/dist");
+  await cp(path.join(katexDist, "katex.min.css"), path.join(dist, "katex/katex.min.css"));
+  await cp(path.join(katexDist, "fonts"), path.join(dist, "katex/fonts"), { recursive: true });
+  console.log(`Checked ${posts.length} posts`);
+}
+
+await main();

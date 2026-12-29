@@ -2,44 +2,46 @@
 
 Jaap's blog, hosted on Vercel at https://blog.southriverai.com.
 
-The posts, drafts and notes are in a Postgres database (Neon, connected to the Vercel project). This
-repository holds the code, the styling and the older images.
+The posts are in `post_markdown/`, and Jaap can also change them on the blog itself. `api/index.mjs`
+makes the pages, and Vercel keeps them until something changes. `npm run build` checks the posts and
+puts the images, styling and scripts in `dist/`. The code is in `site/`.
 
-## Write and publish
-
-Everything happens at `/admin`, behind Jaap's password:
-
-- Open a post to see it as readers will. Tap a paragraph to leave a note on it or change its text.
-- "Edit all" opens the whole post as markdown. The first line is `# Title`; formulas go between `$` or `$$`.
-- Saving never changes what readers see. "Publish" does, at once.
-- "More" has the earlier versions, "Take offline", and "Delete draft".
-
-Claude connects to `/mcp` after Jaap allows it. It can read posts, save drafts, add images and answer
-notes. It can't publish, take offline or delete.
-
-## How it works
-
-- `api/index.mjs` answers every request that is not for a plain file, with `site/app.mjs`.
-- `site/render.mjs` turns markdown into HTML and `site/page.mjs` puts it in the blog's page.
-- Vercel keeps the public pages in its cache until something is published.
-- `npm run build` creates the tables, fills an empty database with the posts from this repository's
-  history (`site/import.mjs`), and puts the plain files in `dist/`. It stops without a database.
-
-Settings in Vercel: `DATABASE_URL` comes with the database, and `ADMIN_PASSWORD` is Jaap's password, at
-least 12 characters. After changing the password, sign out everywhere at the bottom of `/admin`, since
-devices that are signed in stay signed in.
-
-## Work on the code
+## Work on it locally
 
 ```bash
 npm ci
-TEST_DATABASE_URL=postgres://localhost/blogtest npm test   # empties that database
-export DATABASE_URL=postgres://localhost/blog ADMIN_PASSWORD=something-long
+npm test
 npm run build
 npm run dev
 ```
 
-Pushing to `main` publishes the code. Vercel builds other branches as previews, which use the same database.
+## Change a post on the blog
+
+"Log in" is at the bottom of every page. After that, tap a paragraph on a post, change it and save. It
+is live immediately. "Versions" shows every text the post had before, and can make one live again.
+
+The edits are in a private Vercel Blob store: `edits.json` has the live text of each edited post,
+`history/` every text that was replaced, and `login.json` the hash of the password. For a new password,
+see `site/auth.mjs`.
+
+## Change a post in this repository
+
+**First run `npm run pull`.** An edit made on the blog wins over the file here, until the post's
+`includes_edit` in `post_markdown/manifest.json` names that edit. `npm run pull` brings the edits into the
+files and sets it. For the slop post, also put them in its sources in `style-detector/`.
+
+1. Edit the post, or add a new `<name>.md` that starts with a `# Title` line. Its address will be
+   `/posts/<name>`. Put its images in a folder under `images/`.
+2. For a new post, add its name and dates to `post_markdown/manifest.json`. After a real change to
+   an existing post, change its `updated_at`.
+3. Run `npm run build` and check the result.
+
+A formula that cannot be rendered, a missing image, or a post that is not in `manifest.json` stops
+the build.
+
+## Publish
+
+Pushing to `main` publishes the blog. Vercel builds other branches as previews.
 The old address, https://southriverblog.vercel.app, redirects to https://blog.southriverai.com.
 
 ## The CCC wings analysis

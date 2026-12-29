@@ -3,17 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node site/build.mjs",
+    "build": "node site/build.mjs && (node site/try-store.mjs || echo TRY FAILED)",
     "test": "node --test site/*.test.mjs style-detector/*.test.mjs",
-    "dev": "node site/dev.mjs"
+    "dev": "node site/dev.mjs",
+    "pull": "node site/pull.mjs"
   },
   "engines": {
     "node": "24.x"
   },
   "dependencies": {
-    "@vercel/functions": "^4.0.8",
+    "@vercel/blob": "3.0.1",
+    "@vercel/functions": "4.0.8",
     "katex": "0.19.2",
-    "marked": "18.4.4",
-    "pg": "^8.23.1"
+    "marked": "18.4.4"
   }
 }

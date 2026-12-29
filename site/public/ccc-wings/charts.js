@@ -11,6 +11,10 @@
   const n = x => Math.round(x).toLocaleString("en");
   const vs = r => r === 1 ? "the typical pilot" : pct((r - 1) * 100) ;
 
+  // Charts in a hidden version of the post get the width of the visible ones, so that they are
+  // ready, at their final height, when a reader flips to it.
+  const widthOf = host => host.clientWidth || document.querySelector(".version:not([hidden])")?.clientWidth || 0;
+
   const tip = document.createElement("div");
   tip.className = "tip";
   document.body.append(tip);
@@ -64,7 +68,7 @@
   // Figure 1: every timed pilot-task, speed against ranking, with class medians.
   const MIN_BAND = 100;  // a band's median is drawn only with at least this many pilot-tasks
   function scatter(host) {
-    const W = Math.min(720, Math.max(320, host.clientWidth)), narrow = W < 500, H = Math.round(W * (narrow ? 0.9 : 0.62));
+    const W = Math.min(720, Math.max(320, widthOf(host))), narrow = W < 500, H = Math.round(W * (narrow ? 0.9 : 0.62));
     const m = {l: narrow ? 64 : 76, r: 14, t: 10, b: 46}, pw = W - m.l - m.r, ph = H - m.t - m.b;
     const R0 = 20000, R1 = 1, X = r => m.l + (Math.log10(R0) - Math.log10(r)) / Math.log10(R0 / R1) * pw;
     const Y0 = 0.75, Y1 = 1.25, Y = v => m.t + (Y1 - v) / (Y1 - Y0) * ph;
@@ -118,7 +122,7 @@
   // Figure 2: pilots timed on both D (two-liner) and CCC, by which they flew first, in m/s
   // against each task's typical pilot (task_par in blog_charts.py), with the 50% covariance ellipse of all of them.
   function both(host) {
-    const pts = D.both, W = Math.min(720, Math.max(320, host.clientWidth)), narrow = W < 500;
+    const pts = D.both, W = Math.min(720, Math.max(320, widthOf(host))), narrow = W < 500;
     const m = {l: narrow ? 64 : 84, t: 10, b: 46}, side = Math.min(W - m.l - 12, 440), H = side + m.t + m.b;
     const ox = m.l + Math.max(0, (W - m.l - side - 12) / 2);
     const a = -2, b = 2, cl = v => Math.min(b, Math.max(a, v)), out = p => p[0] !== cl(p[0]) || p[1] !== cl(p[1]);
@@ -175,7 +179,7 @@
   // Figures 3 and 4: one row per class, dots with intervals. A value beyond the axis is
   // drawn at its edge with an arrow and its number.
   function dots(host, rows, o) {
-    const W = Math.min(720, Math.max(320, host.clientWidth)), rowH = o.rowH || 58, narrow = W < 500;
+    const W = Math.min(720, Math.max(320, widthOf(host))), rowH = o.rowH || 58, narrow = W < 500;
     const m = {l: narrow ? 84 : 104, r: narrow ? (o.rn || 76) : (o.rw || 110), t: 6, b: 40}, pw = W - m.l - m.r, H = m.t + rows.length * rowH + m.b;
     const X = v => m.l + (Math.min(o.max, Math.max(o.min, v)) - o.min) / (o.max - o.min) * pw;
     const s = el("svg", {viewBox: `0 0 ${W} ${H}`}, host);
@@ -229,7 +233,7 @@
 
   // Figure 4: the same pilot's gain for each step up, by world ranking band.
   function byrank(host) {
-    const W = Math.min(720, Math.max(320, host.clientWidth)), narrow = W < 500, H = Math.round(W * (narrow ? 0.8 : 0.5));
+    const W = Math.min(720, Math.max(320, widthOf(host))), narrow = W < 500, H = Math.round(W * (narrow ? 0.8 : 0.5));
     const m = {l: narrow ? 50 : 60, r: 14, t: 12, b: 46}, pw = W - m.l - m.r, ph = H - m.t - m.b;
     const R0 = 10000, R1 = 1, X = r => m.l + (Math.log10(R0) - Math.log10(Math.min(R0, Math.max(R1, r)))) / Math.log10(R0 / R1) * pw;
     const top = Math.ceil(Math.max(...D.byrank.map(b => b.hi)) / 2) * 2, Y = v => m.t + (top - v) / top * ph;
@@ -293,7 +297,7 @@
     host.querySelector("img")?.remove();
     let w = 0;
     new ResizeObserver(() => {
-      const nw = Math.round(host.clientWidth);
+      const nw = Math.round(widthOf(host));
       if (Math.abs(nw - w) < 8) return;
       w = nw; host.querySelector("svg")?.remove(); draw(host);
     }).observe(host);

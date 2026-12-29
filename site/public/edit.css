@@ -1,0 +1,40 @@
+/* The login page and Jaap's editing tools. Readers only get this on /login. */
+[hidden] { display: none !important; }
+.login { max-width: 360px; }
+.login label { display: block; font: 600 15px/1.4 system-ui, sans-serif; margin-bottom: 6px; }
+.login input, .edit-block textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 6px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: max(16px, 1em);
+}
+.login button { margin-top: 16px; }
+.login button, .edit-block button, .edit-strip button {
+  min-height: 40px; padding: 6px 14px; border: 1px solid var(--muted); border-radius: 6px;
+  background: var(--bg); color: var(--text); font: 600 15px/1.2 system-ui, sans-serif; cursor: pointer;
+}
+.login button, .edit-block div button:first-child { background: var(--text); border-color: var(--text); color: var(--bg); }
+.login button:disabled, .edit-block button:disabled { opacity: 0.6; }
+.error { color: #b3261e; font: 15px/1.4 system-ui, sans-serif; margin: 10px 0; }
+.error:empty { display: none; }
+@media (prefers-color-scheme: dark) { .error { color: #ffb4ab; } }
+
+.editing [data-block] { cursor: text; }
+@media (hover: hover) { .editing [data-block]:hover { outline: 1px dashed var(--muted); outline-offset: 6px; } }
+.edit-block { margin: 0 0 24px; }
+.edit-block textarea { display: block; line-height: 1.5; resize: vertical; max-height: 65vh; }
+.edit-block div { display: flex; gap: 10px; margin-top: 10px; }
+.edit-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font: 15px/1.4 system-ui, sans-serif;
+}
+.edit-strip form { margin: 0; }
+form.edit-strip { margin-bottom: 32px; }
+div.edit-strip {
+  gap: 8px; padding: 8px 10px; font-size: 14px;
+  /* At the top, because the switch between versions of a post is at the bottom. */
+  position: sticky; top: 8px; z-index: 10; margin: 8px -10px 0; max-height: 60vh; overflow-y: auto;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.18);
+}
+.edit-strip ul { flex-basis: 100%; margin: 0; padding: 0; list-style: none; }
+.edit-strip li a { display: block; padding: 8px 0; }
+.edit-strip span { flex: 1; }
+div.edit-strip button { padding: 6px 11px; font-size: 14px; }

@@ -35,7 +35,7 @@ browser and can say why.
 [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) (MIT), applied to the plain version.
 Claude knew what the models look for when it wrote all six.
 
-`node build-post.mjs` puts all of them in one markdown post, `post.md`, each in its own `<div class="version">`.
+`node build-post.mjs` puts all of them in one markdown post, each in its own `<div class="version">`.
 The default one comes first and the others are hidden. `page/versions.js` adds the bar at the bottom of
 the screen that flips between them and keeps the reader's place. It does that with the `{{at:...}}`
 lines, which every version has in the same order. Between two of those lines a version can split, join
@@ -71,7 +71,7 @@ Needs only Node. The embeddings are saved in `data/embeddings/`; after a change 
 
 ```bash
 node evaluate.mjs     # tests, trains, writes results.json and model.json
-node build-post.mjs   # writes post.md with the new numbers; save it as the post in the admin
+node build-post.mjs   # writes the post with the new numbers
 node --test
 ```
 
