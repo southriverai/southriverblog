@@ -2,9 +2,9 @@
 
 
 
-<div class="version" data-version="jaap" data-order="0" data-name="Claude pretending to be Jaap" data-note="The shorter rewrite">
+<div class="version" data-version="jaap" data-order="0" data-name="Jaap" data-note="The shorter rewrite">
 
-Every XC pilot knows this moment. You have finally found a nice climb and you are working it very carefully. Then a pilot on a long skinny wing joins underneath you, climbs straight through you and is a dot on the horizon by the time you find the next thermal. Later you look up the wing and it turns out to be a **CCC**. So clearly you need one of those. Or do you?
+Every XC pilot knows this moment. You have finally found a nice climb and you are working it very carefully. Then a pilot on a long skinny wing joins underneath you, climbs straight through you and is a dot on the horizon by the time you find the next thermal. Surely this person must be flying a **CCC** wing. So clearly you need one of those. Or do you?
 
 The short answer is that the same pilot flies about 3% faster on a CCC wing than on a D. Over 100 km that saves you about six minutes. For those six minutes you give up more passive safety than on any other step up the ladder.
 
