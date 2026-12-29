@@ -96,7 +96,7 @@ export function createApp({ store, purge = async () => {}, files, setup }) {
       }
       return forReaders((all) => postPage(find(all)));
     }
-    if (reading && path === "/login") return html(loginPage({ next: safeNext(url.searchParams.get("next")), min: MIN_PASSWORD }));
+    if (reading && path === "/login") return html(loginPage({ next: safeNext(url.searchParams.get("next")), min: MIN_PASSWORD, setup: await auth.needsSetup() }));
 
     // Everything below acts for Jaap, so another site must not be able to send it.
     const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? url.host;
@@ -106,7 +106,7 @@ export function createApp({ store, purge = async () => {}, files, setup }) {
       const next = safeNext(form.get("next"));
       const code = form.get("code") ?? "";
       const result = await auth.signIn(request.headers.get("x-real-ip") ?? "unknown", (form.get("password") ?? "").slice(0, 1000), code);
-      return result.error ? html(loginPage({ next, code, error: result.error, min: MIN_PASSWORD }), 401) : go(next, result.cookies);
+      return result.error ? html(loginPage({ next, code, error: result.error, min: MIN_PASSWORD, setup: await auth.needsSetup() }), 401) : go(next, result.cookies);
     }
     if (request.method === "POST" && path === "/logout") return go("/", auth.signOut());
     const [, editing, action, version] = path.match(/^\/edit\/([a-z0-9-]+)(?:\/([a-z]+)(?:\/(\d+))?)?$/) ?? [];

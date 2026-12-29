@@ -79,7 +79,11 @@ test("the setup link works once, and only with a long password", async () => {
   assert.equal((await attempt({ password: "correct horse battery", code: "wrong" })).status, 401);
   assert.equal((await attempt({ password: "short", code: "code" })).status, 401);
   assert.equal((await attempt({ password: "correct horse battery", code: "code" })).status, 303);
-  assert.match(await (await attempt({ password: "someone else's words", code: "code" })).text(), /already used/);
+  // Sent twice, by a double click for example: that is just a login.
+  assert.equal((await attempt({ password: "correct horse battery", code: "code" })).status, 303);
+  const used = await attempt({ password: "someone else's words", code: "code" });
+  assert.equal(used.status, 401);
+  assert.match(await used.text(), /if \(false && form\.code\.value\)/);
   assert.equal((await attempt({ password: "correct horse battery" })).status, 303);
   assert.equal((await attempt({ password: "someone else's words" })).status, 401);
 });

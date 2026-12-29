@@ -83,8 +83,8 @@ export function homePage(posts) {
 export const notFoundPage = () =>
   page({ ...home, title: "Page not found | South River Blog", body: '<h1>Page not found</h1>\n<p>That page does not exist. <a href="/">See all posts</a>.</p>' });
 
-/** With /login#setup=<code> the same form sets the password. The code stays out of the address that the server logs. */
-export const loginPage = ({ next, error = "", code = "", min }) =>
+/** With /login#setup=<code> the same form sets the password, as long as `setup` says that this is still to do. The code stays out of the address that the server logs. */
+export const loginPage = ({ next, error = "", code = "", min, setup }) =>
   page({
     ...home,
     title: "Log in | South River Blog",
@@ -102,12 +102,14 @@ ${error ? `<p class="error" role="alert">${escapeHtml(error)}</p>\n` : ""}<butto
 const form = document.querySelector(".login");
 const code = location.hash.match(/^#setup=([\\w-]+)$/)?.[1];
 if (code) form.code.value = code;
-if (form.code.value) {
+if (${setup} && form.code.value) {
   form.querySelector("h1").textContent = "Choose your password";
   form.querySelector("button").textContent = "Save and log in";
   document.getElementById("setup-hint").hidden = false;
   form.password.autocomplete = "new-password";
   form.password.minLength = ${min};
 }
+form.onsubmit = () => { form.querySelector("button").disabled = true; };
+onpageshow = () => { form.querySelector("button").disabled = false; };
 </script>\n`,
   });
