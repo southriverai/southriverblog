@@ -7,9 +7,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "southriverblog.vercel.app" }],
-      "destination": "https://blog.southriverai.com/:path*",
+      "destination": "https://blog.southriverai.com/$1",
       "permanent": true
     },
     {
