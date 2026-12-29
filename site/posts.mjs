@@ -39,8 +39,11 @@ export function createPosts({ store, files = readFiles() }) {
     all: async () => (await load()).posts,
     find: async (slug) => (await load()).posts.find((p) => p.slug === slug),
 
-    /** Replaces the text with id `id` by what `change` makes of it. Returns {kept} (the name of the version it replaced) or {error, status}. */
-    async save(slug, id, change) {
+    /**
+     * Replaces the text with id `id` by what `change` makes of it. Returns {post, kept}, where `kept` is the
+     * name of the version it replaced, or {error, status}. With `dry` nothing is saved.
+     */
+    async save(slug, id, change, { dry = false } = {}) {
       const { posts, edits, etag } = await load();
       const post = posts.find((p) => p.slug === slug);
       if (post.id !== id) return { error: "This post was changed somewhere else in the meantime. Reload the page and try again.", status: 409 };
@@ -52,11 +55,13 @@ export function createPosts({ store, files = readFiles() }) {
         return { error: e.message, status: 400 };
       }
       const kept = String(Date.now());
-      if (body === post.body) return {};
+      if (body === post.body) return { post };
+      const result = { post: { ...post, body, id: textId(body), updated_at: new Date(Number(kept)).toISOString() }, kept };
+      if (dry) return result;
       // The old text is put away first, so that it is never lost.
       await store.write(`${history(slug)}${kept}.md`, post.body);
       if (!(await store.write("edits.json", JSON.stringify({ ...edits, [slug]: { id: kept, body } }), etag))) return { error: "Another change came first. Try again.", status: 409 };
-      return { kept };
+      return result;
     },
 
     /** When each earlier version was replaced, latest first. */

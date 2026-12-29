@@ -2,7 +2,7 @@
 [hidden] { display: none !important; }
 .login { max-width: 360px; }
 .login label { display: block; font: 600 15px/1.4 system-ui, sans-serif; margin-bottom: 6px; }
-.login input, .edit-block textarea {
+.login input {
   width: 100%; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 6px;
   background: var(--bg); color: var(--text); font: inherit; font-size: max(16px, 1em);
 }
@@ -19,9 +19,13 @@
 
 .editing [data-block] { cursor: text; }
 @media (hover: hover) { .editing [data-block]:hover { outline: 1px dashed var(--muted); outline-offset: 6px; } }
-.edit-block { margin: 0 0 24px; }
-.edit-block textarea { display: block; line-height: 1.5; resize: vertical; max-height: 65vh; }
-.edit-block div { display: flex; gap: 10px; margin-top: 10px; }
+.edit-block { margin: 0 0 20px; scroll-margin: 90px; }
+.edit-block textarea {
+  display: block; width: 100%; padding: 0; border: 0; border-radius: 2px; resize: none; overflow: hidden;
+  outline: 1px solid var(--link); outline-offset: 6px; background: none; color: var(--text); font: inherit;
+}
+.edit-block textarea:disabled { opacity: 0.6; }
+.edit-block div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .edit-strip {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px;
   border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font: 15px/1.4 system-ui, sans-serif;
@@ -38,3 +42,4 @@ div.edit-strip {
 .edit-strip li a { display: block; padding: 8px 0; }
 .edit-strip span { flex: 1; }
 div.edit-strip button { padding: 6px 11px; font-size: 14px; }
+.edit-block .error { margin: 14px 0 0; }

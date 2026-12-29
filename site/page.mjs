@@ -32,7 +32,7 @@ const home = { title: "South River Blog", description: "Posts by Jaap Oosterbroe
 // Readers never load the editing tools: only a browser where Jaap logged in has this cookie.
 const tools = `<script>if (/(^|; )editor=1/.test(document.cookie)) document.head.append(Object.assign(document.createElement("script"), { type: "module", src: "/edit.js" }));</script>\n`;
 
-function article(post, rendered) {
+export function article(post, rendered) {
   const updated = date(post.updated_at) === date(post.created_at) ? "" : ` · updated ${date(post.updated_at)}`;
   return `<article data-post="${post.slug}" data-text="${post.id}">\n<h1 data-block="0">${escapeHtml(rendered.title)}</h1>\n<p class="date">${date(post.created_at)}${updated}</p>\n${rendered.html}\n</article>`;
 }

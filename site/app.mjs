@@ -1,7 +1,7 @@
 // Answers the requests that are not for a plain file: the home page, the posts, and Jaap's login and edits.
 import { createAuth, MIN_PASSWORD } from "./auth.mjs";
-import { homePage, loginPage, notFoundPage, postPage, versionPage } from "./page.mjs";
-import { createPosts } from "./posts.mjs";
+import { article, homePage, loginPage, notFoundPage, postPage, versionPage } from "./page.mjs";
+import { createPosts, textId } from "./posts.mjs";
 import { renderPost } from "./render.mjs";
 
 const MAX_TEXT = 200_000;
@@ -22,12 +22,33 @@ const go = (location, cookies = []) => {
 };
 const safeNext = (next) => (/^\/(posts\/[a-z0-9-]+)?$/.test(next ?? "") ? next : "/");
 
-/** The text with one block replaced. An empty text takes the block away. */
-function replaceBlock(body, number, text) {
+/** The text with one block replaced, or with `place` ("above" or "below") with a new one next to it. No text takes the block away. */
+function changeBlock(body, number, text, place) {
   const block = renderPost(body).blocks[number];
-  if (!block) throw new Error("That part of the post is gone. Reload the page.");
-  if (number === 0 && (!text || text.includes("\n"))) throw new Error("The title has to be one line.");
-  return body.slice(0, block.start) + text + body.slice(block.end);
+  if (!block || (place === "above" && number === 0)) throw new Error("That part of the post is gone. Reload the page.");
+  if (number === 0 && !place && (!text || text.includes("\n"))) throw new Error("The title has to be one line.");
+  const before = body.slice(0, place === "below" ? block.end : block.start).trimEnd();
+  const after = body.slice(place === "above" ? block.start : block.end).replace(/^\s*\n/, "");
+  if (number === 0 && !place) return body.slice(0, block.start) + text + body.slice(block.end);
+  return `${[before, text, after].filter(Boolean).join("\n\n").trimEnd()}\n`;
+}
+
+/** What the editing tools need to show a text: its blocks as markdown, its HTML, and `rest`, which names everything outside the blocks. */
+function forEditor(post) {
+  const rendered = renderPost(post.body);
+  let rest = "";
+  let from = 0;
+  for (const { start, end } of rendered.blocks) {
+    rest += post.body.slice(from, start);
+    from = end;
+  }
+  rest += post.body.slice(from);
+  return {
+    id: post.id,
+    blocks: rendered.blocks.map(({ start, end }) => post.body.slice(start, end)),
+    rest: textId(rest.replace(/\s+/g, "")),
+    html: article(post, rendered),
+  };
 }
 
 export function createApp({ store, purge = async () => {}, files, setup }) {
@@ -52,22 +73,34 @@ export function createApp({ store, purge = async () => {}, files, setup }) {
 
   async function edit(request, slug, action, version) {
     if (request.method === "GET" && !action) {
-      const { id, body } = await posts.find(slug);
+      const post = await posts.find(slug);
       // The page that was open is not the live text: a reader's request can put the old page back in the cache.
       const shown = new URL(request.url).searchParams.get("shown");
-      if (shown !== null && shown !== id) await clear();
-      return json({ id, blocks: renderPost(body).blocks.map(({ start, end }) => body.slice(start, end)) });
+      if (shown !== null && shown !== post.id) await clear();
+      return json(forEditor(post));
     }
     if (request.method === "GET" && action === "versions" && !version) return json(await posts.versions(slug));
     if (request.method === "GET" && action === "versions" && /^\d{13}$/.test(version)) {
       const [post, body] = await Promise.all([posts.find(slug), posts.version(slug, version)]);
       return body ? html(versionPage(post, { name: version, body, id: post.id })) : html(notFoundPage(), 404);
     }
-    if (request.method === "POST" && !action) {
-      const { id, block, text } = (await request.json().catch(() => null)) ?? {};
-      if (typeof id !== "string" || !Number.isSafeInteger(block) || typeof text !== "string" || text.length > MAX_TEXT) return json({ error: "That text could not be read." }, 400);
-      const result = await changed(await posts.save(slug, id, (body) => replaceBlock(body, block, text.replace(/\r\n/g, "\n").trim())));
-      return json(result, result.status ?? 200);
+    // "preview" answers what a save would, without waiting for the store.
+    if (request.method === "POST" && (!action || action === "preview")) {
+      const { id, block, text, place, version } = (await request.json().catch(() => null)) ?? {};
+      let change;
+      if (/^\d{13}$/.test(version ?? "")) {
+        const old = await posts.version(slug, version);
+        if (!old) return json({ error: "That version is gone." }, 404);
+        change = () => old;
+      } else {
+        if (!Number.isSafeInteger(block) || typeof text !== "string" || text.length > MAX_TEXT || ![undefined, "above", "below"].includes(place)) return json({ error: "That text could not be read." }, 400);
+        change = (body) => changeBlock(body, block, text.replace(/\r\n/g, "\n").trim(), place);
+      }
+      const dry = action === "preview";
+      const result = await posts.save(slug, id, change, { dry });
+      if (result.error) return json(result, result.status);
+      if (!dry) await changed(result);
+      return json({ ...forEditor(result.post), kept: result.kept });
     }
     if (request.method === "POST" && action === "restore") {
       const form = new URLSearchParams(await request.text());
