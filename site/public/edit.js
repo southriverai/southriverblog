@@ -1,4 +1,4 @@
-// Jaap's editing tools: tap a paragraph, change its text, save. Loaded only where Jaap logged in; the
+// Jaap's editing tools: click a paragraph, change its text, save. Loaded only where Jaap logged in; the
 // server checks the login again for everything.
 const article = document.querySelector("article[data-post]");
 const slug = article.dataset.post;
@@ -7,6 +7,7 @@ const el = (tag, props = {}, ...children) => {
   node.append(...children);
   return node;
 };
+const button = (label, onclick) => el("button", { type: "button", onclick }, label);
 document.head.append(el("link", { rel: "stylesheet", href: "/edit.css" }));
 
 const strip = el("div", { className: "edit-strip" });
@@ -15,21 +16,17 @@ document.body.prepend(strip);
 document.body.classList.add("editing");
 
 async function ask(path, body) {
-  const response = await fetch(`/edit/${slug}${path}`, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-  if (response.status === 401) {
-    strip.replaceChildren("You are logged out. ", el("a", { href: `/login?next=/posts/${slug}` }, "Log in"));
+  let response, answer;
+  try {
+    response = await fetch(`/edit/${slug}${path}`, body && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    answer = await response.json();
+  } catch {
+    throw new Error("Could not reach the blog. Try again.");
   }
-  const answer = await response.json();
+  if (response.status === 401) throw new Error("You are logged out. Log in again in another tab, then try again.");
   if (!response.ok) throw new Error(answer.error);
   return answer;
 }
-
-// The server sends the browser on to the post afterwards.
-const restoreForm = (version, id, label) =>
-  el("form", { method: "post", action: `/edit/${slug}/restore` },
-    el("input", { type: "hidden", name: "version", value: version }),
-    el("input", { type: "hidden", name: "id", value: id }),
-    el("button", {}, label));
 
 const when = (version) => new Date(Number(version)).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
 
@@ -39,107 +36,240 @@ async function showVersions() {
     strip.replaceChildren(
       el("strong", {}, versions.length ? "Earlier versions, live until:" : "No earlier versions yet."),
       el("ul", {}, ...versions.map((v) => el("li", {}, el("a", { href: `/edit/${slug}/versions/${v}` }, when(v))))),
-      el("button", { type: "button", onclick: () => showStrip() }, "Close"),
+      button("Close", () => showStrip()),
     );
   } catch (e) {
-    if (navigator.onLine === false) strip.prepend("You are offline. ");
-    else strip.prepend(`${e.message} `);
+    showStrip(e.message);
   }
 }
 
-function showStrip(...first) {
+function showStrip(text = "Click text to edit it", ...buttons) {
   strip.replaceChildren(
-    ...(first.length ? first : [el("span", {}, "Tap text to edit it")]),
-    el("button", { type: "button", onclick: showVersions }, "Versions"),
+    el("span", {}, text),
+    ...buttons,
+    button("Versions", showVersions),
     el("form", { method: "post", action: "/logout" }, el("button", {}, "Log out")),
   );
 }
 
-let open; // the editor that is open: {form, area, before}
-const changed = () => open && open.area.value !== open.before;
+// The text on the page: {id, blocks, rest, html}, as the server gives it.
+let state;
+const blockAt = (number, root = article) => root.querySelector(`[data-block="${number}"]`);
+
+/** Changes the page into another text, touching only the blocks that differ. False if that can't be done in place. */
+function show(next) {
+  const old = state.blocks;
+  const blocks = next.blocks;
+  let first = 0;
+  while (first < Math.min(old.length, blocks.length) && old[first] === blocks[first]) first++;
+  let same = 0;
+  while (same < Math.min(old.length, blocks.length) - first && old.at(-1 - same) === blocks.at(-1 - same)) same++;
+
+  const page = new DOMParser().parseFromString(next.html, "text/html").querySelector("article");
+  const formulas = page.querySelector(".katex") && !document.querySelector('link[href^="/katex/"]');
+  if (next.rest !== state.rest || formulas) return false;
+
+  const added = [];
+  for (let i = first; i < blocks.length - same; i++) added.push(blockAt(i, page));
+  const removed = [];
+  for (let i = first; i < old.length - same; i++) removed.push(blockAt(i));
+  const later = [];
+  for (let i = old.length - same; i < old.length; i++) later.push(blockAt(i));
+  if ([...added, ...removed, ...later].some((node) => !node)) return false;
+  // Between two blocks can be a chart, so look at what the new blocks stand next to.
+  const following = added.at(-1)?.nextElementSibling?.dataset.block !== undefined && later[0];
+  if (removed.length) removed[0].before(...added);
+  else if (following) following.before(...added);
+  else if (added.length) blockAt(first - 1).after(...added);
+  for (const node of removed) node.remove();
+  [...added, ...later].forEach((node, i) => {
+    node.dataset.block = first + i;
+  });
+
+  article.querySelector(".date").textContent = page.querySelector(".date").textContent;
+  document.title = `${blockAt(0).textContent} | South River Blog`;
+  article.dataset.text = next.id;
+  state = next;
+  return true;
+}
+
+let open; // the editor that is open: {form, area, before, block}
+const changed = () => Boolean(open) && open.area.value !== open.before;
+let saving = 0;
+let queue = Promise.resolve();
 
 function close() {
-  open.form.previousElementSibling.hidden = false;
+  if (!open) return;
   open.form.remove();
+  if (open.block) open.block.hidden = false;
   open = undefined;
 }
 
-function edit(block, id, number, text) {
-  if (changed()) {
-    open.form.scrollIntoView({ block: "center" });
-    open.area.focus();
-    return;
+/** Saves a change after the ones before it. `change` is asked for when it is its turn, because the numbers of the blocks can shift. */
+function save(change, reopen) {
+  saving++;
+  queue = queue.then(() => saveNow(change(), reopen)).finally(() => saving--);
+}
+
+/** Shows the change at once and saves it behind that. `reopen` brings the editor back if it could not be saved. */
+async function saveNow(change, reopen) {
+  const before = state;
+  const editor = open;
+  const closeEditor = () => open === editor && close();
+  const body = { id: state.id, ...change };
+  strip.querySelector("span").textContent = "Saving…";
+  let settled = false;
+  const preview = ask("/preview", body).then(
+    (next) => {
+      if (!settled && show(next)) closeEditor();
+    },
+    () => {}, // the save itself says what is wrong
+  );
+  try {
+    const next = await ask("", body);
+    settled = true;
+    if (next.id !== state.id && !show(next)) {
+      sessionStorage.setItem(`saved:${slug}`, next.kept ?? "");
+      closeEditor();
+      saving = 0;
+      return location.reload();
+    }
+    closeEditor();
+    if (next.kept) saved(next.kept);
+    else showStrip();
+  } catch (e) {
+    settled = true;
+    await preview;
+    if (state !== before) show(before);
+    closeEditor();
+    // Jaap may be typing in the next paragraph already.
+    if (open || !reopen) showStrip(`Not saved. ${e.message}`, ...(reopen ? [button("Show my text", () => !changed() && reopen(e.message))] : []));
+    else {
+      showStrip();
+      reopen(e.message);
+    }
   }
-  if (open) close();
-  const area = el("textarea", { value: text, rows: 3 });
-  area.setAttribute("aria-label", number ? "Paragraph" : "Title");
-  const error = el("p", { className: "error" });
-  error.setAttribute("role", "alert");
-  const save = el("button", {}, "Save");
-  const form = el("form", { className: "edit-block" }, area, error,
-    el("div", {}, save, el("button", { type: "button", onclick: close }, "Cancel")));
+}
+
+const saved = (kept) => showStrip("Live.", button("Undo", () => !saving && !changed() && save(() => ({ version: kept }))));
+
+/** Opens an editor for block `number`, or with `place` for a new one above or below it. */
+function edit(number, { place, text = place ? "" : state.blocks[number], caret, error = "" } = {}) {
+  close();
+  const block = blockAt(number);
+  const area = el("textarea", { value: text, rows: 1, placeholder: place ? "New text. A blank line starts a new paragraph." : "" });
+  area.setAttribute("aria-label", number || place ? "Text" : "Title");
+  const message = el("p", { className: "error" }, error);
+  message.setAttribute("role", "alert");
+
+  // The text stays where it was and looks the same, except where markdown looks different.
+  const like = place ? undefined : getComputedStyle(block);
+  if (like && /^(P|H\d)$/.test(block.tagName)) Object.assign(area.style, { font: like.font, letterSpacing: like.letterSpacing });
+
+  const at = () => Number(block.dataset.block);
+  const submit = () => {
+    const value = area.value;
+    if (!changed() && !error) return close();
+    if (place && !value.trim()) return close();
+    lock();
+    save(() => ({ block: at(), text: value, place }), (why) => edit(at(), { place, text: value, error: why }));
+  };
+  const lock = () => {
+    for (const control of form.querySelectorAll("button, textarea")) control.disabled = true;
+  };
+  const beside = (where) => {
+    if (changed()) {
+      message.textContent = "Save or cancel this change first.";
+      return;
+    }
+    edit(at(), { place: where });
+  };
+  const tools = place
+    ? []
+    : [
+        number > 0 && button("Add above", () => beside("above")),
+        button("Add below", () => beside("below")),
+        number > 0 &&
+          button("Delete", () => {
+            lock();
+            save(() => ({ block: at(), text: "" }), (why) => edit(at(), { error: why }));
+          }),
+      ].filter(Boolean);
+  const form = el("form", { className: "edit-block" }, area, message, el("div", {}, el("button", {}, "Save"), button("Cancel", close), ...tools));
+  if (like) form.style.margin = like.margin;
+
   const fit = () => {
-    area.style.height = "auto";
-    area.style.height = `${area.scrollHeight + 4}px`;
+    area.style.height = "0";
+    area.style.height = `${area.scrollHeight}px`;
   };
   area.oninput = fit;
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    if (!changed()) return close();
-    save.disabled = true;
-    save.textContent = "Saving…";
-    error.textContent = "";
-    try {
-      const { kept } = await ask("", { id, block: number, text: area.value });
-      if (kept) sessionStorage.setItem(`saved:${slug}`, JSON.stringify({ kept, block: number }));
-      open = undefined;
-      location.reload();
-    } catch (e) {
-      // A TypeError or SyntaxError here means that no proper answer came back.
-      error.textContent = e.constructor === Error ? e.message : "Could not reach the blog. Your text is still here, try again.";
-      save.disabled = false;
-      save.textContent = "Save";
+  area.onkeydown = (event) => {
+    if (event.key === "Escape" && !changed()) close();
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      submit();
     }
   };
-  open = { form, area, before: text };
-  block.after(form);
-  block.hidden = true;
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    submit();
+  };
+  if (place === "above") block.before(form);
+  else block.after(form);
+  if (!place) block.hidden = true;
+  // A text that could not be saved still counts as a change.
+  open = { form, area, before: error && !place ? state.blocks[number] : place ? "" : text, block: place ? undefined : block };
   fit();
   area.focus({ preventScroll: true });
+  area.setSelectionRange(caret ?? text.length, caret ?? text.length);
+  form.scrollIntoView({ block: "nearest" });
+}
+
+/** Where in the markdown Jaap clicked, found by the words before it. */
+function caretAt(event, text) {
+  const range = document.caretRangeFromPoint?.(event.clientX, event.clientY);
+  if (range?.startContainer.nodeType !== Node.TEXT_NODE) return undefined;
+  const words = range.startContainer.data.slice(0, range.startOffset).slice(-24);
+  const at = text.indexOf(words);
+  return words && at >= 0 ? at + words.length : undefined;
 }
 
 addEventListener("beforeunload", (event) => {
-  if (changed()) event.preventDefault();
+  if (changed() || saving) event.preventDefault();
 });
 
 async function start() {
-  const { id, blocks } = await ask(`?shown=${article.dataset.text}`);
+  state = await ask(`?shown=${article.dataset.text}`);
   const tries = `tries:${slug}`;
-  if (id !== article.dataset.text) {
-    // Right after saving, the old page can still come back for a moment.
+  if (state.id !== article.dataset.text) {
+    // The page came from before the last change, which can happen for a moment.
     const count = Number(sessionStorage.getItem(tries) ?? 0);
     sessionStorage.setItem(tries, count + 1);
-    if (count < 5) return setTimeout(() => location.reload(), 700 * (count + 1));
+    if (count < 5) return setTimeout(() => location.reload(), 500 * count);
     sessionStorage.removeItem(tries);
     return strip.replaceChildren("This page is behind the live text. Reload it in a minute.");
   }
   sessionStorage.removeItem(tries);
 
-  const saved = JSON.parse(sessionStorage.getItem(`saved:${slug}`));
+  const kept = sessionStorage.getItem(`saved:${slug}`);
   sessionStorage.removeItem(`saved:${slug}`);
-  if (saved) {
-    showStrip(el("span", {}, "Live."), restoreForm(saved.kept, id, "Undo"));
-    article.querySelector(`[data-block="${saved.block}"]`)?.scrollIntoView({ block: "center" });
-  } else showStrip();
+  if (kept) saved(kept);
+  else showStrip();
 
   article.addEventListener("click", (event) => {
     const block = event.target.closest("[data-block]");
     if (!block || event.target.closest("a, button") || String(getSelection())) return;
-    edit(block, id, Number(block.dataset.block), blocks[block.dataset.block]);
+    if (open?.area.disabled) return;
+    if (changed()) {
+      open.form.scrollIntoView({ block: "center" });
+      return open.area.focus();
+    }
+    const number = Number(block.dataset.block);
+    edit(number, { caret: caretAt(event, state.blocks[number]) });
   });
 }
 
 strip.textContent = "Loading…";
 start().catch((e) => {
-  if (!strip.querySelector("a")) strip.textContent = `Editing does not work right now: ${e.message}`;
+  strip.replaceChildren(`${e.message} `, el("a", { href: `/login?next=/posts/${slug}` }, "Log in"));
 });

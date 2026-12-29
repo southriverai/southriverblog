@@ -41,6 +41,25 @@ test("saves one paragraph, live at once, and keeps the rest and the version befo
   assert.match(await (await get(`/edit/one/versions/${kept}`, cookie)).text(), /<p data-block="4">Same\.<\/p>/);
 });
 
+test("adds a paragraph above or below another, and takes one away", async () => {
+  const cookie = await enter();
+  const change = async (path, fields) => (await send(`/edit/one${path}`, { id: (await load(cookie)).id, ...fields }, { cookie })).json();
+  const before = await load(cookie);
+  const preview = await change("/preview", { block: 2, text: "New.\n\nTwo.", place: "above" });
+  assert.equal(await (await get("/posts/one.md")).text(), body);
+  const saved = await change("", { block: 2, text: "New.\n\nTwo.", place: "above" });
+  assert.deepEqual([saved.id, saved.blocks, saved.rest], [preview.id, preview.blocks, before.rest]);
+  assert.deepEqual(saved.blocks.slice(1, 5), ["Hello *there*.", "New.", "Two.", "A formula $x \\= 1$ here."]);
+  assert.match(await (await get("/posts/one.md")).text(), /<div class="version">\n\nNew\.\n\nTwo\.\n\nA formula/);
+  assert.equal((await change("", { block: 0, text: "Under the title.", place: "below" })).blocks[1], "Under the title.");
+  assert.equal((await change("", { block: 0, text: "No.", place: "above" })).status, 400);
+  const less = await change("", { block: 1, text: "" });
+  assert.deepEqual(less.blocks, saved.blocks);
+  assert.equal(less.rest, before.rest);
+  const undone = await change("", { version: less.kept });
+  assert.equal(undone.blocks[1], "Under the title.");
+});
+
 test("an earlier version can go live again, and that can be undone too", async () => {
   const cookie = await enter();
   const { kept } = await (await save(cookie, 0, "New title")).json();

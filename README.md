@@ -17,7 +17,7 @@ npm run dev
 
 ## Change a post on the blog
 
-"Log in" is at the bottom of every page. After that, tap a paragraph on a post, change it and save. It
+"Log in" is at the bottom of every page. After that, click text on a post to change it, add a paragraph next to it, or delete it. It
 is live immediately. "Versions" shows every text the post had before, and can make one live again.
 
 The edits are in a private Vercel Blob store: `edits.json` has the live text of each edited post,
