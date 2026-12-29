@@ -58,13 +58,15 @@ export function createAuth({ store, setup = SETUP }) {
       return Boolean(expires && Number(expires) > Date.now() && (await load()) && same(signature, sign(expires)));
     },
 
-    /** Returns {cookies} or {error}. With a setup `code` it sets the password first. */
+    /** Whether the password can still be chosen with the setup link. */
+    needsSetup: async () => (await load())?.setup !== setup,
+
+    /** Returns {cookies} or {error}. With a setup `code` that was not used yet it sets the password first. */
     async signIn(address, password, code) {
       if (tooMany(address)) return { error: "Too many tries. Wait 15 minutes and try again." };
-      if (code) {
+      const old = code ? await store.read("login.json") : null;
+      if (code && !(old && JSON.parse(old.text).setup === setup)) {
         if (!same(sha256(code), setup)) return { error: "This setup link is not right. Ask Claude for a new one." };
-        const old = await store.read("login.json");
-        if (old && JSON.parse(old.text).setup === setup) return { error: "This setup link was already used. Log in with your password." };
         if (password.length < MIN_PASSWORD) return { error: `Use at least ${MIN_PASSWORD} characters.` };
         const salt = randomBytes(16).toString("hex");
         const made = { hash: await slowHash(password, salt), salt, secret: randomBytes(32).toString("hex"), setup };
