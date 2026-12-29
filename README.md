@@ -1,6 +1,6 @@
 # South River Blog
 
-Jaap's blog, hosted on Vercel at https://southriverblog.vercel.app.
+Jaap's blog, hosted on Vercel at https://blog.southriverai.com.
 
 The posts, drafts and notes are in a Postgres database (Neon, connected to the Vercel project). This
 repository holds the code, the styling and the older images.
@@ -40,6 +40,7 @@ npm run dev
 ```
 
 Pushing to `main` publishes the code. Vercel builds other branches as previews, which use the same database.
+The old address, https://southriverblog.vercel.app, redirects to https://blog.southriverai.com.
 
 ## The CCC wings analysis
 

@@ -4,7 +4,9 @@ import { escapeHtml, renderPost } from "./render.mjs";
 const day = (date) =>
   new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-const page = ({ title, description, body, math }) => `<!DOCTYPE html>
+const SITE = "https://blog.southriverai.com";
+
+const page = ({ title, description, body, math, url }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,7 +15,7 @@ const page = ({ title, description, body, math }) => `<!DOCTYPE html>
 <meta name="description" content="${description}">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${description}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${url ? `<link rel="canonical" href="${SITE}${url}">\n<meta property="og:url" content="${SITE}${url}">\n` : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${math ? '<link rel="stylesheet" href="/katex/katex.min.css">\n' : ""}<link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -39,6 +41,7 @@ export function postPage(post) {
   return page({
     title: `${rendered.title} | South River Blog`,
     description: rendered.teaser,
+    url: `/posts/${post.slug}`,
     math: rendered.html.includes('class="katex'),
     body: `${article({ ...post, ...rendered })}\n<p class="back"><a href="/">All posts</a></p>`,
   });
@@ -52,7 +55,7 @@ export function homePage(posts) {
       return `<li><a href="/posts/${post.slug}"><h2>${escapeHtml(title)}</h2><p class="date">${day(post.published_at)}</p><p>${teaser}</p></a></li>`;
     })
     .join("\n");
-  return page({ ...home, body: `<ul class="posts">\n${list}\n</ul>` });
+  return page({ ...home, url: "/", body: `<ul class="posts">\n${list}\n</ul>` });
 }
 
 export const notFoundPage = () =>

@@ -9,6 +9,12 @@
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "southriverblog.vercel.app" }],
+      "destination": "https://blog.southriverai.com/$1",
+      "permanent": true
+    },
+    {
       "source": "/post(\\.html)?",
       "has": [{ "type": "query", "key": "slug", "value": "(?<slug>[a-z0-9-]+)" }],
       "destination": "/posts/:slug",
