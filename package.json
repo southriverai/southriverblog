@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node site/build.mjs && (node site/try-store.mjs || echo TRY FAILED)",
+    "build": "node site/build.mjs",
     "test": "node --test site/*.test.mjs style-detector/*.test.mjs",
     "dev": "node site/dev.mjs",
     "pull": "node site/pull.mjs"
