@@ -1,0 +1,83 @@
+// Jaap's login. The password is chosen on the blog, through a setup link that works once. To set a new
+// password, make a new code, put its SHA-256 hash here and send Jaap /login#setup=<code>.
+import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+
+export const SETUP = "423f850d2bfaf3fef3626dd8b1980d9065e7a3613ba12a9aff647882754e02d6";
+export const MIN_PASSWORD = 12;
+
+const COOKIE = "__Host-blog";
+const MARK = "editor"; // only tells the page to load the editing tools; it gives no access
+const YEAR = 365 * 24 * 60 * 60;
+const WINDOW = 15 * 60 * 1000;
+const MAX_FAILED = 10; // for one address, in one window
+const MAX_FAILED_ALL = 200;
+
+const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const slowHash = async (password, salt) => (await promisify(scrypt)(password.normalize("NFKC"), salt, 32)).toString("hex");
+
+export function createAuth({ store, setup = SETUP }) {
+  let login; // {hash, salt, secret, setup}, kept in memory once it is there
+  const failed = new Map(); // address -> times
+
+  // A login made with an older setup code still counts until the new code is used, so that one is read again each time.
+  async function load() {
+    if (login?.setup !== setup) login = JSON.parse((await store.read("login.json"))?.text ?? "null");
+    return login;
+  }
+
+  const sign = (expires) => createHmac("sha256", login.secret).update(expires).digest("hex");
+  function cookies() {
+    const expires = String(Date.now() + YEAR * 1000);
+    return [
+      `${COOKIE}=${expires}.${sign(expires)}; Path=/; Max-Age=${YEAR}; HttpOnly; Secure; SameSite=Lax`,
+      `${MARK}=1; Path=/; Max-Age=${YEAR}; Secure; SameSite=Lax`,
+    ];
+  }
+
+  // Counted before the password is looked at, so that guesses sent at the same moment count too.
+  function tooMany(address) {
+    const since = Date.now() - WINDOW;
+    let all = 0;
+    for (const [who, times] of failed) {
+      const recent = times.filter((t) => t > since);
+      if (recent.length) failed.set(who, recent);
+      else failed.delete(who);
+      all += recent.length;
+    }
+    const mine = failed.get(address) ?? [];
+    if (mine.length >= MAX_FAILED || all >= MAX_FAILED_ALL) return true;
+    failed.set(address, [...mine, Date.now()]);
+    return false;
+  }
+
+  return {
+    async signedIn(request) {
+      const [, expires, signature] = request.headers.get("cookie")?.match(new RegExp(`(?:^|;\\s*)${COOKIE}=(\\d{13})\\.([0-9a-f]{64})(?:;|$)`)) ?? [];
+      return Boolean(expires && Number(expires) > Date.now() && (await load()) && same(signature, sign(expires)));
+    },
+
+    /** Returns {cookies} or {error}. With a setup `code` it sets the password first. */
+    async signIn(address, password, code) {
+      if (tooMany(address)) return { error: "Too many tries. Wait 15 minutes and try again." };
+      if (code) {
+        if (!same(sha256(code), setup)) return { error: "This setup link is not right. Ask Claude for a new one." };
+        const old = await store.read("login.json");
+        if (old && JSON.parse(old.text).setup === setup) return { error: "This setup link was already used. Log in with your password." };
+        if (password.length < MIN_PASSWORD) return { error: `Use at least ${MIN_PASSWORD} characters.` };
+        const salt = randomBytes(16).toString("hex");
+        const made = { hash: await slowHash(password, salt), salt, secret: randomBytes(32).toString("hex"), setup };
+        if (!(await store.write("login.json", JSON.stringify(made), old?.etag))) return { error: "That did not work. Try again." };
+        login = made;
+      } else {
+        if (!(await load())) return { error: "There is no password yet. Open the setup link first." };
+        if (!same(await slowHash(password, login.salt), login.hash)) return { error: "That password is not right." };
+      }
+      failed.delete(address);
+      return { cookies: cookies() };
+    },
+
+    signOut: () => [`${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`, `${MARK}=; Path=/; Max-Age=0; Secure; SameSite=Lax`],
+  };
+}

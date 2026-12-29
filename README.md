@@ -2,8 +2,9 @@
 
 Jaap's blog, hosted on Vercel at https://blog.southriverai.com.
 
-`npm run build` turns the posts in `post_markdown/` into a static site in `dist/`. The code and
-styling are in `site/`.
+The posts are in `post_markdown/`, and Jaap can also change them on the blog itself. `api/index.mjs`
+makes the pages, and Vercel keeps them until something changes. `npm run build` checks the posts and
+puts the images, styling and scripts in `dist/`. The code is in `site/`.
 
 ## Work on it locally
 
@@ -11,12 +12,23 @@ styling are in `site/`.
 npm ci
 npm test
 npm run build
-npx serve dist
+npm run dev
 ```
 
-## Add or change a post
+## Change a post on the blog
 
-Posts are markdown files in `post_markdown/`, and this repository is the only place to edit them.
+"Log in" is at the bottom of every page. After that, tap a paragraph on a post, change it and save. It
+is live immediately. "Versions" shows every text the post had before, and can make one live again.
+
+The edits are in a private Vercel Blob store: `edits.json` has the live text of each edited post,
+`history/` every text that was replaced, and `login.json` the hash of the password. For a new password,
+see `site/auth.mjs`.
+
+## Change a post in this repository
+
+**First run `npm run pull`.** An edit made on the blog wins over the file here, until the post's
+`includes_edit` in `post_markdown/manifest.json` names that edit. `npm run pull` brings the edits into the
+files and sets it. For the slop post, also put them in its sources in `style-detector/`.
 
 1. Edit the post, or add a new `<name>.md` that starts with a `# Title` line. Its address will be
    `/posts/<name>`. Put its images in a folder under `images/`.

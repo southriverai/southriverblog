@@ -8,15 +8,56 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "southriverblog.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "southriverblog.vercel.app"
+        }
+      ],
       "destination": "https://blog.southriverai.com/$1",
       "permanent": true
     },
     {
       "source": "/post(\\.html)?",
-      "has": [{ "type": "query", "key": "slug", "value": "(?<slug>[a-z0-9-]+)" }],
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "(?<slug>[a-z0-9-]+)"
+        }
+      ],
       "destination": "/posts/:slug",
       "permanent": true
+    }
+  ],
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "post_markdown/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api"
+    },
+    {
+      "source": "/posts/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/login",
+      "destination": "/api"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api"
+    },
+    {
+      "source": "/edit/(.*)",
+      "destination": "/api"
     }
   ]
 }
