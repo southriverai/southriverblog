@@ -1,6 +1,6 @@
 # CCC wings are dumb: the code and numbers
 
-The analysis behind the post [CCC wings are dumb](https://southriverblog.vercel.app/posts/ccc-wings-are-dumb):
+The analysis behind the post [CCC wings are dumb](https://blog.southriverai.com/posts/ccc-wings-are-dumb):
 how much faster the same pilot flies on a CCC wing, measured from the GPS tracks of FAI
 Category 2 competitions from 2023 to 2026.
 

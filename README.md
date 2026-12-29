@@ -1,6 +1,6 @@
 # South River Blog
 
-Jaap's blog, hosted on Vercel at https://southriverblog.vercel.app.
+Jaap's blog, hosted on Vercel at https://blog.southriverai.com.
 
 `npm run build` turns the posts in `post_markdown/` into a static site in `dist/`. The code and
 styling are in `site/`.
@@ -30,6 +30,7 @@ the build.
 ## Publish
 
 Pushing to `main` publishes the blog. Vercel builds other branches as previews.
+The old address, https://southriverblog.vercel.app, redirects to https://blog.southriverai.com.
 
 ## The CCC wings analysis
 

@@ -9,10 +9,11 @@ import { paragraphsOf } from "../style-detector/lib/features.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
+const siteUrl = "https://blog.southriverai.com";
 const date = (iso) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-const page = ({ title, description, body, image, math }) => `<!DOCTYPE html>
+const page = ({ title, description, body, image, math, url }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -21,7 +22,7 @@ const page = ({ title, description, body, image, math }) => `<!DOCTYPE html>
 <meta name="description" content="${description}">
 <meta property="og:title" content="${escapeHtml(title)}">
 <meta property="og:description" content="${description}">
-${image ? `<meta property="og:image" content="${image}">\n` : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${url ? `<link rel="canonical" href="${siteUrl}${url}">\n<meta property="og:url" content="${siteUrl}${url}">\n` : ""}${image ? `<meta property="og:image" content="${image}">\n` : ""}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${math ? '<link rel="stylesheet" href="/katex/katex.min.css">\n' : ""}<link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -78,6 +79,7 @@ async function main() {
       page({
         title: `${post.title} | South River Blog`,
         description: post.teaser,
+        url: `/posts/${post.slug}`,
         math: post.html.includes('class="katex'),
         body: `<article>\n<h1>${escapeHtml(post.title)}</h1>\n<p class="date">${date(post.created_at)}${updated}</p>\n${post.html}\n</article>\n<p class="back"><a href="/">All posts</a></p>`,
       }),
@@ -92,7 +94,7 @@ async function main() {
     )
     .join("\n");
   const home = { title: "South River Blog", description: "Posts by Jaap Oosterbroek, mostly about paragliding." };
-  await writeFile(path.join(dist, "index.html"), page({ ...home, body: `<ul class="posts">\n${list}\n</ul>` }));
+  await writeFile(path.join(dist, "index.html"), page({ ...home, url: "/", body: `<ul class="posts">\n${list}\n</ul>` }));
   await writeFile(
     path.join(dist, "404.html"),
     page({ ...home, title: "Page not found | South River Blog", body: '<h1>Page not found</h1>\n<p>That page does not exist. <a href="/">See all posts</a>.</p>' }),

@@ -6,8 +6,8 @@
 <script>
   const slug = new URLSearchParams(location.search).get("slug") || "";
   const path = /^[a-z0-9-]+$/.test(slug) ? "posts/" + slug : "";
-  location.replace("https://southriverblog.vercel.app/" + path);
+  location.replace("https://blog.southriverai.com/" + path);
 </script>
 </head>
-<body><p>This blog has moved to <a href="https://southriverblog.vercel.app/">southriverblog.vercel.app</a>.</p></body>
+<body><p>This blog has moved to <a href="https://blog.southriverai.com/">blog.southriverai.com</a>.</p></body>
 </html>
