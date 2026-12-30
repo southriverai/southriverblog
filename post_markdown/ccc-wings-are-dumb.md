@@ -153,7 +153,7 @@ If you fly a C and you want your number to go up a D gives you more than a CCC w
 
 People should be free to pick their own risks. This sport would not exist if they weren't. The arms race around CCC wings does feel beyond the point of reason though. I know just banning the class is not a solution but if everybody in a championship is 3% faster but seems to deploy reserves three times as often that seems like a silly trade.
 
-The code behind the numbers and the charts is [on GitHub](https://github.com/southriverai/southriverblog/tree/main/ccc-wings). There is also [a longer version of this post](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) with the full history, all of the sources and the assumptions behind the calculations.
+The code behind the numbers and the charts is [on GitHub](https://github.com/southriverai/southriverblog/tree/main/ccc-wings).
 
 </div>
 
