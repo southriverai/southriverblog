@@ -37,7 +37,7 @@ The numbers speak for themselves. I use around two commas per hundred words, whi
 
 ## Into the wild
 
-But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](/posts/ccc-wings-are-dumb#version=original), written by Claude. The style network catches 33 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
+But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md), written by Claude. The style network catches 33 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
 
 And what about humanizers, the tools that promise to make text sound less like AI? We put one to the test, rewriting the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). The style network caught 35 of 43 passages before, and 36 of 45 after. The mask didn't slip — it was never on.
 

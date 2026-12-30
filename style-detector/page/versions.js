@@ -1,6 +1,8 @@
 // The bar that flips between the versions of a post. The reader stays at the same place in the
 // article: the line they are reading is looked up in one version and put at the same height in the other.
-const versions = [...document.querySelectorAll(".version")].sort((a, b) => a.dataset.order - b.dataset.order);
+// A version with data-admin is only for Jaap: it stays hidden unless this browser is logged in (site/auth.mjs).
+const admin = /(^|; )editor=1/.test(document.cookie);
+const versions = [...document.querySelectorAll(admin ? ".version" : ".version:not([data-admin])")].sort((a, b) => a.dataset.order - b.dataset.order);
 const el = (tag, className, props = {}) => Object.assign(document.createElement(tag), { className, ...props });
 
 // A version cut into sections at the places both versions have, each with its paragraphs and list items.
@@ -89,8 +91,8 @@ row.append(
 const bar = el("nav", "vs", { ariaLabel: "Versions of this post" });
 bar.append(row);
 
-document.documentElement.style.overflowAnchor = "none"; // the browser must not correct the scroll as well
+if (versions.length > 1) document.documentElement.style.overflowAnchor = "none"; // the browser must not correct the scroll as well
 const asked = versions.find((v) => location.hash === `#version=${v.dataset.version}`);
 if (asked) display(asked);
 show();
-document.body.append(bar);
+if (versions.length > 1) document.body.append(bar);

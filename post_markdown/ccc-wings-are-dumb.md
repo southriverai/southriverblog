@@ -153,11 +153,11 @@ If you fly a C and you want your number to go up a D gives you more than a CCC w
 
 People should be free to pick their own risks. This sport would not exist if they weren't. The arms race around CCC wings does feel beyond the point of reason though. I know just banning the class is not a solution but if everybody in a championship is 3% faster but seems to deploy reserves three times as often that seems like a silly trade.
 
-The code behind the numbers and the charts is [on GitHub](https://github.com/southriverai/southriverblog/tree/main/ccc-wings). The longer version of this post has the full history, all of the sources and the assumptions behind the calculations. You can flip to it with the bar at the bottom.
+The code behind the numbers and the charts is [on GitHub](https://github.com/southriverai/southriverblog/tree/main/ccc-wings). There is also [a longer version of this post](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) with the full history, all of the sources and the assumptions behind the calculations.
 
 </div>
 
-<div class="version" data-version="original" data-order="1" data-name="The original, by Claude" data-note="Longer, all sources" hidden>
+<div class="version" data-version="original" data-order="1" data-name="The original, by Claude" data-note="Longer, all sources" data-admin data-nosnippet hidden>
 
 For an XC pilot, mostly yes. The same pilot is about 3% faster on a CCC wing than on a two-liner EN-D. That gain is real but small, and going from a C to a D buys more, about 5%. Most of the gap you see in the air is the pilots, and the step to a CCC costs the most passive safety.
 
