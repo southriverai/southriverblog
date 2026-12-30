@@ -41,6 +41,9 @@ the screen that flips between them and keeps the reader's place. It does that wi
 lines, which every version has in the same order. Between two of those lines a version can split, join
 or add paragraphs freely.
 
+A version with `data-admin` only shows where Jaap is logged in, like the original of the CCC post. It is
+hidden, not secret: it is still in the page's source.
+
 Jaap's own rewrite goes in `versions/human.md`. It then becomes the default by itself, and joins the
 scores and the table at the next `evaluate.mjs` (after `embed.py`).
 
