@@ -70,7 +70,17 @@ is how much the scores move. `prompt.mjs` prints the complete prompt. Give it to
 conversation, save the answer as `recipes/runs/<recipe>/<run>.md` with the model's name in the file name,
 run `embed.py`, and `node recipes/repeat.mjs` shows the scores of all runs next to each other.
 
-So far only the two recipes in code have been run. The ones for a model are untested.
+First test, 1 January 2027: three runs each by Claude Opus 5.6, in new conversations, from the same notes.
+Passages called AI:
+
+| Recipe | Commas | Meaning | Style | Commas per 100 words |
+| --- | --- | --- | --- | --- |
+| Without instructions | 5/6, 4/7, 3/6 | 1/6, 1/7, 1/6 | 5/6, 3/7, 4/6 | 5.3, 4.4, 4.5 |
+| Pretending to be Jaap | 0/7, 0/7, 0/7 | 1/7, 1/7, 1/7 | 0/7, 0/7, 0/7 | 0, 0.2, 0 |
+
+Pretending to be Jaap repeats well. Without instructions moves by a few passages, because nothing in it fixes
+the style. All six runs kept every number, link and mark. The ones as Jaap sometimes add a joke that is not
+in the notes. This is one subject and one model. `full-slop.md` and `humanizer.md` have not been run yet.
 
 ## The match and the jury
 
