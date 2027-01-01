@@ -12,7 +12,7 @@ on:
         description: Which generator
         type: choice
         default: all
-        options: [all, full-slop, jaap, plain, humanizer]
+        options: [all, full-slop, jaap, jaap-2, plain, humanizer]
 permissions:
   contents: read
 concurrency: recipes
