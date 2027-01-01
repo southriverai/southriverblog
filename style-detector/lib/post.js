@@ -2,7 +2,7 @@
 import { defaultVersion, read, versions } from "./corpus.js";
 
 // The post shows four of the seven detectors, numbered 1 to 4. The rest are in results.json and the README.
-const SHOWN = { commas: "Comma detector", meaning: "Meaning detector", style: "Style detector", imitation: "Imitation detector" };
+const SHOWN = { commas: "Commas", meaning: "Meaning", style: "Style", imitation: "Imitations" };
 const shown = ({ comparison }) => comparison.filter((m) => SHOWN[m.id]);
 
 const percent = (x) => `${Math.round(100 * x)}%`;
@@ -21,7 +21,7 @@ function modelTable(results) {
 function versionTable(results) {
   const comparison = shown(results);
   return table(
-    ["Passages called AI, by generator", ...comparison.map((m) => SHOWN[m.id])],
+    ["Generator", ...comparison.map((m) => SHOWN[m.id])],
     versions.map((v) => [v.name, ...comparison.map((m) => `${m.versions[v.id].calledAI}/${m.versions[v.id].passages}`)]),
   );
 }
