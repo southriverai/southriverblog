@@ -42,8 +42,8 @@ First person: Jaap. "We" is Jaap and Claude.
 - opening chapters of *Alice in Wonderland*: comma counter calls every passage AI; Lewis Carroll died in 1898, decent alibi
 - other AI detectors probably have the same problem: they look for a style, and some human writes that way
 {{at:versions}}
-6. Five versions of this post
-- Claude wrote this post too, five times, same facts; switch with the bar at the bottom
+6. Four versions of this post
+- Claude wrote this post too, four times, same facts; switch with the bar at the bottom
 - lead-in to a table: passages of each version the models call AI
 {{versions}}
 {{at:match}}

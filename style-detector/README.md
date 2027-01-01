@@ -32,10 +32,10 @@ browser and can say why.
 
 ## The versions of the post
 
-`versions/` has the post in five settings with the same facts, from full slop to Claude pretending to be Jaap.
+`versions/` has the post in four settings with the same facts, from full slop to Claude pretending to be Jaap.
 `{{...}}` marks the tables and chart they share. The humanizer version follows the rules of the
 [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) (MIT), applied to the plain version.
-Claude knew what the models look for when it wrote all five.
+Claude knew what the models look for when it wrote all four.
 
 `node build-post.mjs` puts all of them in one markdown post, each in its own `<div class="version">`.
 The default one comes first and the others are hidden. `page/versions.js` adds the bar at the bottom of
@@ -61,11 +61,10 @@ The versions in the post were written by Claude in conversation, so they can't b
 | Without instructions | notes | a model with `plain.md` |
 | Full slop | notes | a model with `full-slop.md` |
 | STE80 Humanizer | the text without instructions | a model with `humanizer.md` and a fixed version of its rules |
-| Commas taken out | the text without instructions | `code.mjs`, no AI |
 | Pretending to be Jaap | notes | a model with `jaap.md` and three of his posts |
 
-`code.mjs` gives the same text every time. A model never writes the same words twice, so there the question
-is how much the scores move. One command runs all five in the right order, scores every text with the three
+A model never writes the same words twice, so the question is how much the scores move. One command runs
+all four in the right order, scores every text with the three
 detectors of the post and prints one table:
 
 ```bash

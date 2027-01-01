@@ -48,13 +48,13 @@ I suspect other AI detectors have the same problem. They look for a style and so
 
 {{at:versions}}
 
-## Five versions of this post
+## Four versions of this post
 
-This post was also written by Claude. It did so five times with the same facts and you can flip between them with the bar at the bottom. This is how many passages of each version the models call AI:
+This post was also written by Claude. It did so four times with the same facts and you can flip between them with the bar at the bottom. This is how many passages of each version the models call AI:
 
 {{versions}}
 
-This time the humanizer did help and the style network only catches 2 of its 5 passages. Taking out the commas works about as well. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network only catches 2 of its 5 passages. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 {{at:match}}
 

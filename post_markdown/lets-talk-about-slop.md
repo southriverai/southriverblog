@@ -1,8 +1,8 @@
 # Let's talk about slop
 
-*Written by Claude, in five versions. Flip between them with the bar at the bottom. [Code and results](https://github.com/southriverai/southriverblog/tree/main/style-detector).*
+*Written by Claude, in four versions. Flip between them with the bar at the bottom. [Code and results](https://github.com/southriverai/southriverblog/tree/main/style-detector).*
 
-<div class="version" data-version="jaap" data-order="4" data-name="Claude pretending to be Jaap" data-note="The style network calls 0 of 6 passages AI">
+<div class="version" data-version="jaap" data-order="3" data-name="Claude pretending to be Jaap" data-note="The style network calls 0 of 6 passages AI">
 
 ## Why is slop so hard to read?
 
@@ -71,9 +71,9 @@ I suspect other AI detectors have the same problem. They look for a style and so
 
 <div data-at="versions"></div>
 
-## Five versions of this post
+## Four versions of this post
 
-This post was also written by Claude. It did so five times with the same facts and you can flip between them with the bar at the bottom. This is how many passages of each version the models call AI:
+This post was also written by Claude. It did so four times with the same facts and you can flip between them with the bar at the bottom. This is how many passages of each version the models call AI:
 
 <div data-at="versions-start"></div>
 
@@ -82,12 +82,11 @@ This post was also written by Claude. It did so five times with the same facts a
 | Claude at full slop | 6/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 2/6 | 5/6 |
 | Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
 | Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help and the style network only catches 2 of its 5 passages. Taking out the commas works about as well. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network only catches 2 of its 5 passages. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -165,9 +164,9 @@ And that points to a deeper truth, one that likely extends to other AI detectors
 
 <div data-at="versions"></div>
 
-## One post, five voices
+## One post, four voices
 
-Now for the twist: this post was written by Claude, too. Not once, but five times — same facts, different voices, all just a tap away in the bar at the bottom. Here's how many passages of each version the models call AI:
+Now for the twist: this post was written by Claude, too. Not once, but four times — same facts, different voices, all just a tap away in the bar at the bottom. Here's how many passages of each version the models call AI:
 
 <div data-at="versions-start"></div>
 
@@ -176,12 +175,11 @@ Now for the twist: this post was written by Claude, too. Not once, but five time
 | Claude at full slop | 6/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 2/6 | 5/6 |
 | Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
 | Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. Taking out the commas? Nearly as effective. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -259,9 +257,9 @@ Other AI detectors probably share this problem. They recognize a style, and some
 
 <div data-at="versions"></div>
 
-## Five versions of this post
+## Four versions of this post
 
-This post was also written by Claude. It was written five times, with the same facts, and you can flip between the versions with the bar at the bottom. Here's how many passages of each version the models call AI:
+This post was also written by Claude. It was written four times, with the same facts, and you can flip between the versions with the bar at the bottom. Here's how many passages of each version the models call AI:
 
 <div data-at="versions-start"></div>
 
@@ -270,12 +268,11 @@ This post was also written by Claude. It was written five times, with the same f
 | Claude at full slop | 6/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 2/6 | 5/6 |
 | Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
 | Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help: the style network catches only 2 of its 5 passages. Taking out the commas works about as well. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
+This time the humanizer did help: the style network catches only 2 of its 5 passages. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -353,9 +350,9 @@ Other AI detectors probably have the same problem. They look for a style, and so
 
 <div data-at="versions"></div>
 
-## Five versions of this post
+## Four versions of this post
 
-Claude also wrote this post. It wrote the post five times, with the same facts each time. Use the bar at the bottom to change the version. This is how many passages of each version the models call AI:
+Claude also wrote this post. It wrote the post four times, with the same facts each time. Use the bar at the bottom to change the version. This is how many passages of each version the models call AI:
 
 <div data-at="versions-start"></div>
 
@@ -364,112 +361,17 @@ Claude also wrote this post. It wrote the post five times, with the same facts e
 | Claude at full slop | 6/6 | 2/6 | 6/6 |
 | Claude without instructions | 6/6 | 2/6 | 5/6 |
 | Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
 | Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer helped. The style network catches only 2 of its 5 passages. The version without commas does about as well. The version that imitates me does best. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
+This time the humanizer helped. The style network catches only 2 of its 5 passages. The version that imitates me does better. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to write like me?
 
 I now had a machine that writes like me and a machine that catches it. The next step was a contest between them. In the first round, Claude fooled the detector every time. But the detector learned from every fake. In round five, it caught all ten. The detector also made mistakes. It said that AI wrote 12 of 122 passages that I wrote myself. Do not use it in court.
-
-</div>
-
-<div class="version" data-version="no-commas" data-order="3" data-name="Claude with the commas taken out" data-note="The style network calls 3 of 6 passages AI" hidden>
-
-## Why slop is hard to read
-
-AI doesn't know what is important. Ask it what to check before a flight and it will list the weather and your equipment and your clothing and your physical condition in exactly the same tone. But the weather can kill you and the wrong jacket only makes you cold. When everything matters equally and nothing is left out the reader has to do the sorting. That's tiring.
-
-My own posts have a different problem. There are sentences that run on for half a paragraph because I couldn't be bothered to end them. So this blog has slop and it also has a slob. Claude wrote the slop and I asked it to build a detector that could tell us apart. It's a little like asking the fox to design the lock on the henhouse but the result works. It can't say whether a text is worth reading. It can only say which of us wrote it.
-
-<div data-at="setup"></div>
-
-## The setup
-
-We started with six posts I wrote myself in the state they were in before any AI touched them with only the typos fixed. Claude then wrote its own version of each one on the same six topics. We cut all of the texts into passages of about a hundred words and asked each model who wrote them. Every model was tested on a topic it had never seen so it couldn't win by learning that thermals mean Jaap.
-
-We compared three models from very simple to fairly sophisticated:
-
-1. **Counting commas.** If there are too many then it was the robot.
-2. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
-3. **Style embeddings.** A similar network called StyleDistance that was trained to ignore the topic and capture only how something is written.
-
-<div data-at="results"></div>
-
-## The results
-
-<div data-at="models-start"></div>
-
-| Model | Jaap's passages right | Claude's passages right | Average |
-| :---- | :---- | :---- | :---- |
-| 1. Counting commas | 94 of 105 | 26 of 30 | 88% |
-| 2. Meaning embeddings | 63 of 105 | 20 of 30 | 63% |
-| 3. Style embeddings | 102 of 105 | 30 of 30 | **99%** |
-
-<div data-at="models-end"></div>
-
-The style network wins with 132 of 135 passages right. The meaning network is barely better than a coin flip. That makes sense: we wrote about the same topics so meaning doesn't give either of us away. The surprise is that second place goes to counting commas.
-
-<div data-at="chart-start"></div>
-
-<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude imitating Jaap 4.4, Claude, the same six topics 5.7, CCC wings are dumb 6.0.">
-<figcaption>Commas per 100 words</figcaption>
-<div class="me">Jaap, six posts<span><i style="width:29.9%"></i>2.1</span></div>
-<div>Claude imitating Jaap<span><i style="width:62.8%"></i>4.4</span></div>
-<div>Claude, the same six topics<span><i style="width:82.0%"></i>5.7</span></div>
-<div>CCC wings are dumb<span><i style="width:86.1%"></i>6.0</span></div>
-</figure>
-
-<div data-at="chart-end"></div>
-
-I use about two commas per hundred words and Claude uses almost six. It's especially fond of a comma right before *and* or *or* which it uses ten times as often as I do.
-
-<div data-at="outside"></div>
-
-## Outside the lab
-
-Six topics isn't much evidence so we also tried two posts that no model had trained on. [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) was written by Claude. The style network catches 32 of its 43 passages and the comma counter catches 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network catches only 5 of 13. The best model in the lab turns out to be easy to fool with a disguise.
-
-There are also tools that promise to make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and it didn't help. The style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
-
-<div data-at="caution"></div>
-
-## A word of caution
-
-These models have only ever met two writers and they will always pick one of them. I gave them the opening chapters of *Alice in Wonderland* and the comma counter attributed every single passage to AI. Lewis Carroll died in 1898 so he has a decent alibi.
-
-Other AI detectors probably share this problem. They recognize a style and somewhere there's a human who simply writes that way.
-
-<div data-at="versions"></div>
-
-## Five versions of this post
-
-This post was also written by Claude. It was written five times with the same facts and you can flip between the versions with the bar at the bottom. Here's how many passages of each version the models call AI:
-
-<div data-at="versions-start"></div>
-
-| AI passages by model | Commas | Meaning | Style |
-| :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 2/6 | 6/6 |
-| Claude without instructions | 6/6 | 2/6 | 5/6 |
-| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
-| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
-
-<div data-at="versions-end"></div>
-
-This time the humanizer did help and the style network catches only 2 of its 5 passages. Taking out the commas works about as well. What works best is imitating me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
-
-<div data-at="match"></div>
-
-## Can Claude learn to be me?
-
-At this point I had a machine that writes like me and a machine that catches it so the obvious next step was to let them compete. In the first round Claude fooled the detector every single time. But the detector learned from every fake and by round five it caught all ten. It also accused me in 12 of 122 passages that I did write myself so it isn't ready for court.
 
 </div>
 
