@@ -23,7 +23,7 @@ async function copyStyleDetector() {
     ["This post", versionText(defaultVersion.path)],
     ["CCC wings are dumb (AI)", read("test/ccc-wings-are-dumb.md")],
     ["The speed to fly at Christmas (AI)", read("test/the-speed-to-fly-at-christmas.md")],
-    ["The insane engineering of paragliding (Jaap)", read("jaap/the-insane-engineering-of-paragliding.md")],
+    ["The insane engineering of paragliding (Jaap)", read("spelling/the-insane-engineering-of-paragliding.md")],
     ["Alice in Wonderland (neither)", read("others/alice-in-wonderland.md")],
   ];
   const texts = examples.map(([name, source]) => ({ name, text: paragraphsOf(source).slice(0, 150).join("\n\n") }));

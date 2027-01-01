@@ -4,13 +4,13 @@
 
 AI does not know what is important. Ask it what to check before a flight and it tells you to check the weather and your equipment and your clothing and your physical condition. But the weather can kill you and the wrong jacket just makes you cold. According to AI it all matters soooo much and nothing gets left out so you have to do the sorting yourself and that is tiring.
 
-My own posts have other problems. They have typos and sentences that run on for half a paragraph and at least one plastic back that should have been a bag. So there is slop on this blog and there is also a slob. I asked Claude, who wrote the slop, to build a detector that can tell the two of us apart. That is a bit like asking the fox to design the lock on the henhouse but it did come back with something that works. It can't tell you if a text is worth reading, only which of us wrote it.
+My own posts have another problem. They have sentences that run on for half a paragraph because I could not be bothered to end them. So there is slop on this blog and there is also a slob. I asked Claude, who wrote the slop, to build a detector that can tell the two of us apart. That is a bit like asking the fox to design the lock on the henhouse but it did come back with something that works. It can't tell you if a text is worth reading, only which of us wrote it.
 
 {{at:setup}}
 
 ## How to catch a robot
 
-We took six posts I wrote myself as they were before any AI was allowed to touch them and Claude wrote its own version of the same six topics. Then we cut everything into passages of about a hundred words and asked a model who wrote which. A model is always tested on a topic it has not seen before because otherwise it just learns that the word thermal means Jaap.
+We took six posts I wrote myself as they were before any AI was allowed to touch them, with only the typos fixed, and Claude wrote its own version of the same six topics. Then we cut everything into passages of about a hundred words and asked a model who wrote which. A model is always tested on a topic it has not seen before because otherwise it just learns that the word thermal means Jaap.
 
 There is more than one way to do this so we lined up three models from very stupid to very clever:
 
@@ -24,7 +24,7 @@ There is more than one way to do this so we lined up three models from very stup
 
 {{models}}
 
-The style network won and gets 133 out of 136 passages right. The network that knows what everything means is barely better than a coin but we both wrote about the same six things so I suppose there was not much for it to find. What I find more painful for the field of machine learning is that counting commas comes second.
+The style network won and gets 132 out of 135 passages right. The network that knows what everything means is barely better than a coin but we both wrote about the same six things so I suppose there was not much for it to find. What I find more painful for the field of machine learning is that counting commas comes second.
 
 {{chart}}
 
@@ -34,7 +34,7 @@ I use about two commas per hundred words and Claude uses almost six. It especial
 
 ## Out of the lab
 
-Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) was written by Claude and the style network catches 33 of its 43 passages. The comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13. So the best model in the lab is easy to fool with a fake mustache.
+Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) was written by Claude and the style network catches 32 of its 43 passages. The comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13. So the best model in the lab is easy to fool with a fake mustache.
 
 There are also tools that should make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and the style network went from 35 out of 43 passages to 36 out of 45. Great success!
 
@@ -48,9 +48,9 @@ I suspect other AI detectors have the same problem. They look for a style and so
 
 {{at:versions}}
 
-## Six versions of this post
+## Five versions of this post
 
-This post was also written by Claude. It did so six times with the same facts and you can flip between them with the bar at the bottom. This is how many passages of each version the models call AI:
+This post was also written by Claude. It did so five times with the same facts and you can flip between them with the bar at the bottom. This is how many passages of each version the models call AI:
 
 {{versions}}
 

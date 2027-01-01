@@ -4,13 +4,13 @@
 
 AI does not know what is important. Ask it what to check before a flight. It tells you to check the weather, your equipment, your clothing and your physical condition. But the weather can kill you, and the wrong jacket only makes you cold. AI gives everything the same importance and leaves nothing out. The reader must then find the important parts, and that is tiring.
 
-My own posts have different problems. They have typos and very long sentences. In one of them, a plastic bag became a "plastic back". So this blog has slop, and it also has a slob. Claude wrote the slop. I asked Claude to build a detector that can tell the two of us apart. That is like asking the fox to design the lock on the henhouse, but the detector works. It cannot tell you if a text is worth reading. It can only tell you which of us wrote it.
+My own posts have a different problem. Some sentences are half a paragraph long, because I was too lazy to end them. So this blog has slop, and it also has a slob. Claude wrote the slop. I asked Claude to build a detector that can tell the two of us apart. That is like asking the fox to design the lock on the henhouse, but the detector works. It cannot tell you if a text is worth reading. It can only tell you which of us wrote it.
 
 {{at:setup}}
 
 ## How the test works
 
-We took six posts that I wrote myself. We used the versions from before any AI changed them. Claude wrote its own post on each of the six topics. We cut all the texts into passages of about a hundred words. Then we asked each model who wrote each passage. We always tested a model on a topic that it had not seen before.
+We took six posts that I wrote myself. We used the versions from before any AI changed them, and we fixed only the typos. Claude wrote its own post on each of the six topics. We cut all the texts into passages of about a hundred words. Then we asked each model who wrote each passage. We always tested a model on a topic that it had not seen before.
 
 We compared three models. The simplest is first:
 
@@ -24,7 +24,7 @@ We compared three models. The simplest is first:
 
 {{models}}
 
-The style network won. It gets 133 of 136 passages right. The meaning network is only a little better than a coin. Claude and I wrote about the same topics, so the meaning does not show who the writer is. The comma counter came second.
+The style network won. It gets 132 of 135 passages right. The meaning network is only a little better than a coin. Claude and I wrote about the same topics, so the meaning does not show who the writer is. The comma counter came second.
 
 {{chart}}
 
@@ -34,7 +34,7 @@ I use about two commas per hundred words. Claude uses almost six. Claude also pu
 
 ## Posts from outside the test
 
-Six topics is a small test. We also used two posts that no model had trained on. Claude wrote [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md). The style network catches 33 of its 43 passages, and the comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), but there it tried to sound like me. The style network catches only 5 of those 13 passages. A disguise can fool the model that won the test.
+Six topics is a small test. We also used two posts that no model had trained on. Claude wrote [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md). The style network catches 32 of its 43 passages, and the comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), but there it tried to sound like me. The style network catches only 5 of those 13 passages. A disguise can fool the model that won the test.
 
 Some tools make a text sound less like AI. The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules for this. We rewrote the CCC post with those rules, but they did not help. The style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 
@@ -48,13 +48,13 @@ Other AI detectors probably have the same problem. They look for a style, and so
 
 {{at:versions}}
 
-## Six versions of this post
+## Five versions of this post
 
-Claude also wrote this post. It wrote the post six times, with the same facts each time. Use the bar at the bottom to change the version. This is how many passages of each version the models call AI:
+Claude also wrote this post. It wrote the post five times, with the same facts each time. Use the bar at the bottom to change the version. This is how many passages of each version the models call AI:
 
 {{versions}}
 
-This time the humanizer helped. The style network catches only 2 of its 6 passages. The version without commas does about as well. The versions that imitate me do best. Two of the three models do not catch one passage of them. But Claude knew what the models look for.
+This time the humanizer helped. The style network catches only 2 of its 6 passages. The version without commas does about as well. The version that imitates me does best. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
 
 {{at:match}}
 

@@ -4,13 +4,13 @@
 
 In today's fast-paced digital landscape, we've all been there: you're three paragraphs into an article, and you've learned... nothing. Why? Because AI doesn't know what's important. Ask it what to check before a flight, and it delivers the weather, your equipment, your clothing, and your physical condition — each one crucial, each one critical. But the weather can kill you. The wrong jacket? It just makes you cold. When everything matters, nothing does.
 
-My own posts tell a different story — messy, meandering, and gloriously human, complete with typos, sprawling sentences, and a now-legendary "plastic back" that should have been a bag. Slop, meet slob. So I did something bold: I asked Claude, the very AI behind the slop, to build a detector that could tell us apart. It's not just asking the fox to guard the henhouse — it's asking the fox to design the lock. And here's the thing: it worked. It won't tell you whether a text is worth your time. It will tell you which of us wrote it.
+My own posts tell a different story — messy, meandering, and gloriously human, with sprawling sentences that run on for half a paragraph because ending them was simply too much effort. Slop, meet slob. So I did something bold: I asked Claude, the very AI behind the slop, to build a detector that could tell us apart. It's not just asking the fox to guard the henhouse — it's asking the fox to design the lock. And here's the thing: it worked. It won't tell you whether a text is worth your time. It will tell you which of us wrote it.
 
 {{at:setup}}
 
 ## Setting the stage
 
-Let's dive in. We took six posts I wrote myself, untouched by any AI, and had Claude craft its own take on the same six topics. We sliced everything into passages of roughly a hundred words, and we posed one deceptively simple question: who wrote this? Crucially, every model was tested on a topic it had never seen before. No shortcuts. No cheating. Just style.
+Let's dive in. We took six posts I wrote myself, untouched by any AI and with only the typos fixed, and had Claude craft its own take on the same six topics. We sliced everything into passages of roughly a hundred words, and we posed one deceptively simple question: who wrote this? Crucially, every model was tested on a topic it had never seen before. No shortcuts. No cheating. Just style.
 
 Here are the three contenders, from delightfully simple to seriously sophisticated:
 
@@ -24,7 +24,7 @@ Here are the three contenders, from delightfully simple to seriously sophisticat
 
 {{models}}
 
-Let that sink in. The style network takes the crown, with a remarkable 133 of 136 passages right. The meaning network — a genuine marvel of modern AI — barely outperforms a coin flip, because when two writers cover the same topics, meaning isn't the signal; it's the noise. And the runner-up? Not a neural network. Not a sophisticated algorithm. The humble comma counter.
+Let that sink in. The style network takes the crown, with a remarkable 132 of 135 passages right. The meaning network — a genuine marvel of modern AI — barely outperforms a coin flip, because when two writers cover the same topics, meaning isn't the signal; it's the noise. And the runner-up? Not a neural network. Not a sophisticated algorithm. The humble comma counter.
 
 {{chart}}
 
@@ -34,7 +34,7 @@ The numbers speak for themselves. I use around two commas per hundred words, whi
 
 ## Into the wild
 
-But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md), written by Claude. The style network catches 33 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
+But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md), written by Claude. The style network catches 32 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
 
 And what about humanizers, the tools that promise to make text sound less like AI? We put one to the test, rewriting the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). The style network caught 35 of 43 passages before, and 36 of 45 after. The mask didn't slip — it was never on.
 
@@ -48,13 +48,13 @@ And that points to a deeper truth, one that likely extends to other AI detectors
 
 {{at:versions}}
 
-## One post, six voices
+## One post, five voices
 
-Now for the twist: this post was written by Claude, too. Not once, but six times — same facts, different voices, all just a tap away in the bar at the bottom. Here's how many passages of each version the models call AI:
+Now for the twist: this post was written by Claude, too. Not once, but five times — same facts, different voices, all just a tap away in the bar at the bottom. Here's how many passages of each version the models call AI:
 
 {{versions}}
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 6 passages. Taking out the commas? Nearly as effective. But the true masters of disguise are the versions that imitate me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 6 passages. Taking out the commas? Nearly as effective. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 {{at:match}}
 
