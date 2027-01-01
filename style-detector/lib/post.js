@@ -2,7 +2,7 @@
 import { defaultVersion, read, versions } from "./corpus.js";
 
 // The post shows four of the seven detectors, numbered 1 to 4. The rest are in results.json and the README.
-const SHOWN = { commas: "Commas", meaning: "Meaning", style: "Style", imitation: "Imitations" };
+const SHOWN = { commas: "Comma", meaning: "Meaning", style: "Style", imitation: "Imitation" };
 const shown = ({ comparison }) => comparison.filter((m) => SHOWN[m.id]);
 
 const percent = (x) => `${Math.round(100 * x)}%`;
