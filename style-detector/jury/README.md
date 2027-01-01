@@ -42,6 +42,10 @@ came from.
 
 ## What this doesn't show
 
+The jury trained on texts that still had their typos. It has no measure for typos, but one of its four models
+measures how predictable the words are, and a typo makes a word less predictable. So typos may have helped it
+recognise Jaap a little. We have not run it again without them.
+
 There was one forger, who had read Jaap's posts and knew how the detector works. A detector that has only
 seen Claude's ordinary writing still misses nearly every imitation. So the jury recognises Claude imitating
 Jaap after training on it, and nothing more general than that.

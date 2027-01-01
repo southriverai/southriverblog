@@ -5,22 +5,22 @@
    "number": 1,
    "id": "commas",
    "name": "Counting commas",
-   "jaapRight": 95,
-   "jaapTotal": 106,
+   "jaapRight": 94,
+   "jaapTotal": 105,
    "claudeRight": 26,
    "claudeTotal": 30,
-   "right": 121,
-   "total": 136,
+   "right": 120,
+   "total": 135,
    "balanced": 0.881,
    "range": [
-    0.836,
+    0.835,
     0.931
    ],
    "minusCommas": [
     0,
     0
    ],
-   "auc": 0.961,
+   "auc": 0.96,
    "byTopic": {
     "Economist": {
      "jaap": "5/6",
@@ -35,7 +35,7 @@
      "claude": "5/5"
     },
     "Speed to fly 2026": {
-     "jaap": "15/15",
+     "jaap": "14/14",
      "claude": "3/5"
     },
     "Atmospherics": {
@@ -73,8 +73,8 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 6,
-     "passages": 6
+     "calledAI": 7,
+     "passages": 7
     },
     "humanizer": {
      "calledAI": 2,
@@ -85,10 +85,6 @@
      "passages": 7
     },
     "jaap": {
-     "calledAI": 0,
-     "passages": 7
-    },
-    "full-slob": {
      "calledAI": 0,
      "passages": 7
     }
@@ -112,22 +108,22 @@
    "number": 2,
    "id": "delta",
    "name": "Burrows's Delta",
-   "jaapRight": 80,
-   "jaapTotal": 106,
+   "jaapRight": 78,
+   "jaapTotal": 105,
    "claudeRight": 24,
    "claudeTotal": 30,
-   "right": 104,
-   "total": 136,
-   "balanced": 0.777,
+   "right": 102,
+   "total": 135,
+   "balanced": 0.771,
    "range": [
-    0.71,
-    0.864
+    0.708,
+    0.858
    ],
    "minusCommas": [
-    -0.188,
-    0.004
+    -0.192,
+    0.003
    ],
-   "auc": 0.837,
+   "auc": 0.835,
    "byTopic": {
     "Economist": {
      "jaap": "5/6",
@@ -142,11 +138,11 @@
      "claude": "5/5"
     },
     "Speed to fly 2026": {
-     "jaap": "14/15",
+     "jaap": "13/14",
      "claude": "4/5"
     },
     "Atmospherics": {
-     "jaap": "15/18",
+     "jaap": "14/18",
      "claude": "4/5"
     },
     "The desk": {
@@ -181,7 +177,7 @@
     },
     "plain": {
      "calledAI": 5,
-     "passages": 6
+     "passages": 7
     },
     "humanizer": {
      "calledAI": 4,
@@ -192,21 +188,17 @@
      "passages": 7
     },
     "jaap": {
-     "calledAI": 3,
-     "passages": 7
-    },
-    "full-slob": {
-     "calledAI": 3,
+     "calledAI": 2,
      "passages": 7
     }
    },
    "others": {
     "alice-in-wonderland": {
-     "calledAI": 30,
+     "calledAI": 28,
      "passages": 88
     },
     "emma": {
-     "calledAI": 24,
+     "calledAI": 25,
      "passages": 73
     },
     "moby-dick": {
@@ -219,22 +211,22 @@
    "number": 3,
    "id": "grammar",
    "name": "Grammar and rhythm",
-   "jaapRight": 87,
-   "jaapTotal": 106,
-   "claudeRight": 27,
+   "jaapRight": 84,
+   "jaapTotal": 105,
+   "claudeRight": 26,
    "claudeTotal": 30,
-   "right": 114,
-   "total": 136,
-   "balanced": 0.86,
+   "right": 110,
+   "total": 135,
+   "balanced": 0.833,
    "range": [
-    0.79,
-    0.955
+    0.767,
+    0.938
    ],
    "minusCommas": [
-    -0.108,
-    0.099
+    -0.126,
+    0.069
    ],
-   "auc": 0.946,
+   "auc": 0.94,
    "byTopic": {
     "Economist": {
      "jaap": "6/6",
@@ -249,15 +241,15 @@
      "claude": "5/5"
     },
     "Speed to fly 2026": {
-     "jaap": "14/15",
-     "claude": "5/5"
+     "jaap": "13/14",
+     "claude": "4/5"
     },
     "Atmospherics": {
      "jaap": "18/18",
      "claude": "4/5"
     },
     "The desk": {
-     "jaap": "28/46",
+     "jaap": "26/46",
      "claude": "6/6"
     }
    },
@@ -287,37 +279,33 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 6,
-     "passages": 6
+     "calledAI": 7,
+     "passages": 7
     },
     "humanizer": {
      "calledAI": 6,
      "passages": 6
     },
     "no-commas": {
-     "calledAI": 2,
+     "calledAI": 3,
      "passages": 7
     },
     "jaap": {
-     "calledAI": 0,
-     "passages": 7
-    },
-    "full-slob": {
-     "calledAI": 0,
+     "calledAI": 1,
      "passages": 7
     }
    },
    "others": {
     "alice-in-wonderland": {
-     "calledAI": 51,
+     "calledAI": 52,
      "passages": 88
     },
     "emma": {
-     "calledAI": 35,
+     "calledAI": 37,
      "passages": 73
     },
     "moby-dick": {
-     "calledAI": 34,
+     "calledAI": 32,
      "passages": 67
     }
    }
@@ -326,22 +314,22 @@
    "number": 4,
    "id": "characters",
    "name": "Runs of three characters",
-   "jaapRight": 99,
-   "jaapTotal": 106,
-   "claudeRight": 21,
+   "jaapRight": 100,
+   "jaapTotal": 105,
+   "claudeRight": 20,
    "claudeTotal": 30,
    "right": 120,
-   "total": 136,
-   "balanced": 0.817,
+   "total": 135,
+   "balanced": 0.81,
    "range": [
-    0.694,
-    0.925
+    0.687,
+    0.916
    ],
    "minusCommas": [
-    -0.178,
-    0.043
+    -0.184,
+    0.013
    ],
-   "auc": 0.917,
+   "auc": 0.913,
    "byTopic": {
     "Economist": {
      "jaap": "6/6",
@@ -356,21 +344,21 @@
      "claude": "5/5"
     },
     "Speed to fly 2026": {
-     "jaap": "15/15",
-     "claude": "4/5"
+     "jaap": "14/14",
+     "claude": "3/5"
     },
     "Atmospherics": {
      "jaap": "18/18",
      "claude": "4/5"
     },
     "The desk": {
-     "jaap": "39/46",
+     "jaap": "41/46",
      "claude": "5/6"
     }
    },
    "unseen": {
     "ccc-wings-are-dumb": {
-     "calledAI": 23,
+     "calledAI": 25,
      "passages": 43
     },
     "the-speed-to-fly-at-christmas": {
@@ -380,11 +368,11 @@
    },
    "rewrite": {
     "before": {
-     "calledAI": 28,
+     "calledAI": 29,
      "passages": 43
     },
     "after": {
-     "calledAI": 24,
+     "calledAI": 25,
      "passages": 45
     }
    },
@@ -395,10 +383,10 @@
     },
     "plain": {
      "calledAI": 6,
-     "passages": 6
+     "passages": 7
     },
     "humanizer": {
-     "calledAI": 2,
+     "calledAI": 3,
      "passages": 6
     },
     "no-commas": {
@@ -408,23 +396,19 @@
     "jaap": {
      "calledAI": 1,
      "passages": 7
-    },
-    "full-slob": {
-     "calledAI": 1,
-     "passages": 7
     }
    },
    "others": {
     "alice-in-wonderland": {
-     "calledAI": 25,
+     "calledAI": 27,
      "passages": 88
     },
     "emma": {
-     "calledAI": 12,
+     "calledAI": 11,
      "passages": 73
     },
     "moby-dick": {
-     "calledAI": 11,
+     "calledAI": 9,
      "passages": 67
     }
    }
@@ -433,22 +417,22 @@
    "number": 5,
    "id": "meaning",
    "name": "Meaning embeddings",
-   "jaapRight": 66,
-   "jaapTotal": 106,
-   "claudeRight": 19,
+   "jaapRight": 63,
+   "jaapTotal": 105,
+   "claudeRight": 20,
    "claudeTotal": 30,
-   "right": 85,
-   "total": 136,
-   "balanced": 0.628,
+   "right": 83,
+   "total": 135,
+   "balanced": 0.633,
    "range": [
-    0.528,
-    0.767
+    0.52,
+    0.787
    ],
    "minusCommas": [
-    -0.357,
-    -0.101
+    -0.362,
+    -0.071
    ],
-   "auc": 0.659,
+   "auc": 0.632,
    "byTopic": {
     "Economist": {
      "jaap": "4/6",
@@ -463,21 +447,21 @@
      "claude": "2/5"
     },
     "Speed to fly 2026": {
-     "jaap": "14/15",
-     "claude": "2/5"
+     "jaap": "13/14",
+     "claude": "3/5"
     },
     "Atmospherics": {
      "jaap": "12/18",
      "claude": "4/5"
     },
     "The desk": {
-     "jaap": "15/46",
+     "jaap": "13/46",
      "claude": "6/6"
     }
    },
    "unseen": {
     "ccc-wings-are-dumb": {
-     "calledAI": 24,
+     "calledAI": 23,
      "passages": 43
     },
     "the-speed-to-fly-at-christmas": {
@@ -487,7 +471,7 @@
    },
    "rewrite": {
     "before": {
-     "calledAI": 21,
+     "calledAI": 20,
      "passages": 43
     },
     "after": {
@@ -501,8 +485,8 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 1,
-     "passages": 6
+     "calledAI": 2,
+     "passages": 7
     },
     "humanizer": {
      "calledAI": 1,
@@ -515,23 +499,19 @@
     "jaap": {
      "calledAI": 1,
      "passages": 7
-    },
-    "full-slob": {
-     "calledAI": 1,
-     "passages": 7
     }
    },
    "others": {
     "alice-in-wonderland": {
-     "calledAI": 31,
+     "calledAI": 33,
      "passages": 88
     },
     "emma": {
-     "calledAI": 8,
+     "calledAI": 7,
      "passages": 73
     },
     "moby-dick": {
-     "calledAI": 9,
+     "calledAI": 8,
      "passages": 67
     }
    }
@@ -540,12 +520,12 @@
    "number": 6,
    "id": "style",
    "name": "Style embeddings",
-   "jaapRight": 103,
-   "jaapTotal": 106,
+   "jaapRight": 102,
+   "jaapTotal": 105,
    "claudeRight": 30,
    "claudeTotal": 30,
-   "right": 133,
-   "total": 136,
+   "right": 132,
+   "total": 135,
    "balanced": 0.986,
    "range": [
     0.978,
@@ -553,7 +533,7 @@
    ],
    "minusCommas": [
     0.055,
-    0.159
+    0.16
    ],
    "auc": 0.999,
    "byTopic": {
@@ -570,7 +550,7 @@
      "claude": "5/5"
     },
     "Speed to fly 2026": {
-     "jaap": "15/15",
+     "jaap": "14/14",
      "claude": "5/5"
     },
     "Atmospherics": {
@@ -584,7 +564,7 @@
    },
    "unseen": {
     "ccc-wings-are-dumb": {
-     "calledAI": 33,
+     "calledAI": 32,
      "passages": 43
     },
     "the-speed-to-fly-at-christmas": {
@@ -608,8 +588,8 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 5,
-     "passages": 6
+     "calledAI": 6,
+     "passages": 7
     },
     "humanizer": {
      "calledAI": 2,
@@ -622,10 +602,6 @@
     "jaap": {
      "calledAI": 0,
      "passages": 7
-    },
-    "full-slob": {
-     "calledAI": 0,
-     "passages": 7
     }
    },
    "others": {
@@ -634,11 +610,11 @@
      "passages": 88
     },
     "emma": {
-     "calledAI": 69,
+     "calledAI": 60,
      "passages": 73
     },
     "moby-dick": {
-     "calledAI": 65,
+     "calledAI": 63,
      "passages": 67
     }
    }
@@ -651,12 +627,12 @@
     "before": {
      "passages": 6,
      "calledAI": 0,
-     "mean": 0.032
+     "mean": 0.038
     },
     "after": {
      "passages": 6,
      "calledAI": 0,
-     "mean": 0.033
+     "mean": 0.04
     }
    },
    "Equality pulse": {
@@ -668,14 +644,14 @@
     "after": {
      "passages": 4,
      "calledAI": 0,
-     "mean": 0.042
+     "mean": 0.043
     }
    },
    "Insane engineering": {
     "before": {
      "passages": 17,
      "calledAI": 0,
-     "mean": 0.056
+     "mean": 0.06
     },
     "after": {
      "passages": 17,
@@ -685,38 +661,38 @@
    },
    "Speed to fly 2026": {
     "before": {
-     "passages": 15,
+     "passages": 14,
      "calledAI": 1,
-     "mean": 0.107
+     "mean": 0.113
     },
     "after": {
      "passages": 14,
      "calledAI": 1,
-     "mean": 0.114
+     "mean": 0.113
     }
    },
    "Atmospherics": {
     "before": {
      "passages": 18,
      "calledAI": 0,
-     "mean": 0.045
+     "mean": 0.047
     },
     "after": {
      "passages": 19,
      "calledAI": 1,
-     "mean": 0.09
+     "mean": 0.092
     }
    },
    "The desk": {
     "before": {
      "passages": 46,
-     "calledAI": 18,
-     "mean": 0.436
+     "calledAI": 20,
+     "mean": 0.446
     },
     "after": {
      "passages": 46,
      "calledAI": 22,
-     "mean": 0.475
+     "mean": 0.478
     }
    }
   },
@@ -724,12 +700,12 @@
    "after": {
     "passages": 45,
     "calledAI": 44,
-    "mean": 0.899
+    "mean": 0.898
    },
    "before": {
     "passages": 43,
     "calledAI": 39,
-    "mean": 0.886
+    "mean": 0.885
    }
   }
  },
@@ -737,83 +713,83 @@
   "jaap": [
    {
     "name": "sentences with no comma",
-    "weight": -0.386
+    "weight": -0.388
    },
    {
     "name": "word: of",
-    "weight": -0.288
+    "weight": -0.298
    },
    {
     "name": "word: some",
-    "weight": -0.271
-   },
-   {
-    "name": "word: or",
-    "weight": -0.246
+    "weight": -0.274
    },
    {
     "name": "word: not",
-    "weight": -0.239
+    "weight": -0.227
+   },
+   {
+    "name": "word: or",
+    "weight": -0.217
    },
    {
     "name": "word: am",
-    "weight": -0.198
+    "weight": -0.205
    },
    {
     "name": "word: here",
-    "weight": -0.19
+    "weight": -0.196
    },
    {
     "name": "very long sentences",
-    "weight": -0.178
+    "weight": -0.177
    },
    {
     "name": "average sentence length",
-    "weight": -0.173
+    "weight": -0.176
    },
    {
     "name": "word: in",
-    "weight": -0.171
-   },
-   {
-    "name": "word: up",
-    "weight": -0.163
+    "weight": -0.166
    },
    {
     "name": "quotation marks",
-    "weight": -0.163
+    "weight": -0.166
+   },
+   {
+    "name": "word: up",
+    "weight": -0.161
    },
    {
     "name": "word: out",
-    "weight": -0.157
-   },
-   {
-    "name": "word: me",
-    "weight": -0.155
-   },
-   {
-    "name": "word: pretty",
-    "weight": -0.152
-   },
-   {
-    "name": "word: around",
-    "weight": -0.151
-   },
-   {
-    "name": "word: perhaps",
-    "weight": -0.15
+    "weight": -0.16
    },
    {
     "name": "word: even",
-    "weight": -0.147
+    "weight": -0.16
    },
    {
-    "name": "word: but",
-    "weight": -0.144
+    "name": "word: me",
+    "weight": -0.157
+   },
+   {
+    "name": "word: around",
+    "weight": -0.157
    },
    {
     "name": "long words",
-    "weight": -0.14
+    "weight": -0.154
+   },
+   {
+    "name": "word: perhaps",
+    "weight": -0.149
+   },
+   {
+    "name": "word: pretty",
+    "weight": -0.149
+   },
+   {
+    "name": "word: but",
+    "weight": -0.146
    }
   ],
   "ai": [
@@ -823,7 +799,7 @@
    },
    {
     "name": "commas",
-    "weight": 0.449
+    "weight": 0.448
    },
    {
     "name": "sentences opening with an early comma",
@@ -831,76 +807,76 @@
    },
    {
     "name": "word: each",
-    "weight": 0.356
+    "weight": 0.357
    },
    {
     "name": "word: who",
-    "weight": 0.307
+    "weight": 0.314
    },
    {
     "name": "word: where",
-    "weight": 0.238
+    "weight": 0.244
    },
    {
     "name": "colons",
-    "weight": 0.236
-   },
-   {
-    "name": "word: than",
-    "weight": 0.229
+    "weight": 0.243
    },
    {
     "name": "word: a",
-    "weight": 0.227
+    "weight": 0.235
+   },
+   {
+    "name": "word: than",
+    "weight": 0.224
    },
    {
     "name": "word: so",
-    "weight": 0.218
-   },
-   {
-    "name": "contractions",
-    "weight": 0.209
+    "weight": 0.221
    },
    {
     "name": "word: because",
-    "weight": 0.206
+    "weight": 0.212
+   },
+   {
+    "name": "word: may",
+    "weight": 0.203
    },
    {
     "name": "word: it",
-    "weight": 0.206
+    "weight": 0.203
    },
    {
     "name": "word: been",
     "weight": 0.201
    },
    {
-    "name": "word: may",
-    "weight": 0.2
-   },
-   {
     "name": "word: the",
-    "weight": 0.197
+    "weight": 0.196
    },
    {
     "name": "word: same",
-    "weight": 0.189
-   },
-   {
-    "name": "word: through",
-    "weight": 0.189
+    "weight": 0.188
    },
    {
     "name": "word: when",
-    "weight": 0.187
+    "weight": 0.188
+   },
+   {
+    "name": "contractions",
+    "weight": 0.182
+   },
+   {
+    "name": "word: through",
+    "weight": 0.18
    },
    {
     "name": "word: for",
-    "weight": 0.173
+    "weight": 0.177
    }
   ]
  },
  "commasPer100": {
-  "Jaap's six posts": 2.091,
+  "Jaap's six posts": 2.092,
   "Claude on the same six topics": 5.743,
   "ccc-wings-are-dumb": 6.025,
   "the-speed-to-fly-at-christmas": 4.399,

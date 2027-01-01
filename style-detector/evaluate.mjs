@@ -98,7 +98,7 @@ const results = {
   comparison, box,
   tells: { jaap: ranked.slice(0, 20), ai: ranked.slice(-20).reverse() },
   commasPer100: {
-    "Jaap's six posts": commaRate(folder("jaap")),
+    "Jaap's six posts": commaRate(folder("spelling")),
     "Claude on the same six topics": commaRate(folder("claude")),
     ...Object.fromEntries([...folder("test"), ...folder("others")].map((p) => [nameOf(p), commaRate([p])])),
   },

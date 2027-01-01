@@ -13,14 +13,14 @@ by anyone else the answer means nothing: the comma counter calls all of *Alice i
 Tested on topics hidden during training, in passages of about 100 words. "Average" counts both writers
 equally. The range redraws the six topics at random 2,000 times.
 
-| Model | Jaap right (106) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) |
+| Model | Jaap right (105) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1. Counting commas | 95 | 26 | 88% | 84 to 93% | 38 | 8 |
-| 2. Burrows's Delta | 80 | 24 | 78% | 71 to 86% | 38 | 11 |
-| 3. Grammar and rhythm | 87 | 27 | 86% | 79 to 96% | 41 | 11 |
-| 4. Runs of three characters | 99 | 21 | 82% | 69 to 93% | 23 | 7 |
-| 5. Meaning embeddings (all-MiniLM-L6-v2) | 66 | 19 | 63% | 53 to 77% | 24 | 8 |
-| 6. Style embeddings (StyleDistance) | 103 | 30 | 99% | 98 to 100% | 33 | 5 |
+| 1. Counting commas | 94 | 26 | 88% | 84 to 93% | 38 | 8 |
+| 2. Burrows's Delta | 78 | 24 | 77% | 71 to 86% | 38 | 11 |
+| 3. Grammar and rhythm | 84 | 26 | 83% | 77 to 94% | 41 | 11 |
+| 4. Runs of three characters | 100 | 20 | 81% | 69 to 92% | 25 | 7 |
+| 5. Meaning embeddings (all-MiniLM-L6-v2) | 63 | 20 | 63% | 52 to 79% | 23 | 8 |
+| 6. Style embeddings (StyleDistance) | 102 | 30 | 99% | 98 to 100% | 32 | 5 |
 
 "CCC wings are dumb" and "The speed to fly at Christmas" were written by Claude, the second one in
 Jaap's voice. No model trained on them. Against the comma counter, only model 6 is clearly better and
@@ -32,10 +32,10 @@ browser and can say why.
 
 ## The versions of the post
 
-`versions/` has the post in six settings with the same facts, from full slop to Jaap with typos.
+`versions/` has the post in five settings with the same facts, from full slop to Claude pretending to be Jaap.
 `{{...}}` marks the tables and chart they share. The humanizer version follows the rules of the
 [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) (MIT), applied to the plain version.
-Claude knew what the models look for when it wrote all six.
+Claude knew what the models look for when it wrote all five.
 
 `node build-post.mjs` puts all of them in one markdown post, each in its own `<div class="version">`.
 The default one comes first and the others are hidden. `page/versions.js` adds the bar at the bottom of
@@ -63,15 +63,17 @@ The versions in the post were written by Claude in conversation, so they can't b
 | STE80 Humanizer | the text without instructions | a model with `humanizer.md` and a fixed version of its rules |
 | Commas taken out | the text without instructions | `code.mjs`, no AI |
 | Pretending to be Jaap | notes | a model with `jaap.md` and three of his posts |
-| With typos | the text pretending to be Jaap | `code.mjs`, no AI |
 
 `code.mjs` gives the same text every time. A model never writes the same words twice, so there the question
 is how much the scores move. `prompt.mjs` prints the complete prompt. Give it to a model with an empty
 conversation, save the answer as `recipes/runs/<recipe>/<run>.md` with the model's name in the file name,
 run `embed.py`, and `node recipes/repeat.mjs` shows the scores of all runs next to each other.
 
-First test, 1 January 2027: three runs each by Claude Opus 5.6, in new conversations, from the same notes.
-Passages called AI:
+First test, 1 January 2027: three runs each by Claude Opus 5.6. **This was not a clean test.** The runs were
+helpers inside Claude Code, so each got about 50,000 tokens of other instructions before the recipe, and nobody
+outside that setup can repeat it. We can't see whether those instructions included notes on Jaap's style. If
+they did, that helped the runs pretending to be Jaap and coloured the ones without instructions. The notes and
+Jaap's posts in the prompt also still had typos then. Passages called AI:
 
 | Recipe | Commas | Meaning | Style | Commas per 100 words |
 | --- | --- | --- | --- | --- |
@@ -89,8 +91,11 @@ code and the scores are in [`jury/`](jury/README.md).
 
 ## The texts
 
-- `data/jaap/`: his six posts as of 16 March 2026, before Claude corrected anything.
-- `data/edited/`: the same posts after Claude's corrections. The scores barely change.
+- `data/jaap/`: Jaap's six posts as of 16 March 2026, before Claude corrected anything.
+- `data/spelling/`: the same posts with only the typos fixed (`spelling.py`). The detectors train and are
+  tested on these, so none can learn typos as a sign of Jaap. None has a measure for typos, and they barely mattered before
+  this: with the typos in, the averages were 88, 78, 86, 82, 63 and 99%.
+- `data/edited/`: the same posts after all of Claude's corrections, rewritten sentences included.
 - `data/claude/`: written by Claude for this experiment, one per topic. Claude had read Jaap's posts
   and knew the texts were for a detector, so these are not blind samples.
 - `data/test/`: AI posts written before the detector existed, and never trained on.

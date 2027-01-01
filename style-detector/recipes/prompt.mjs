@@ -24,7 +24,7 @@ export function prompt(name, input, rules) {
     });
     return `${ask}\n${texts.join("\n\n")}\n\nText:\n\n${input}`;
   }
-  const examples = name === "jaap" ? `\n\nJaap's own posts:\n\n${EXAMPLES.map((e) => read(`jaap/${e}.md`)).join("\n\n---\n\n")}` : "";
+  const examples = name === "jaap" ? `\n\nJaap's own posts:\n\n${EXAMPLES.map((e) => read(`spelling/${e}.md`)).join("\n\n---\n\n")}` : "";
   return `${ask}\n${input}${examples}`;
 }
 

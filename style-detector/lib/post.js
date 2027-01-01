@@ -76,7 +76,7 @@ export function fillAllVersions(results) {
     return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="The style network calls ${calledAI} of ${passages} passages AI"${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
   });
   // Says who wrote it before the first line, because most versions say "I" for Jaap.
-  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${versions.length === 6 ? "six" : versions.length} versions. Flip between them with the bar at the bottom. `;
+  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${["", "one", "two", "three", "four", "five", "six"][versions.length]} versions. Flip between them with the bar at the bottom. `;
   const byline = `*${author}[Code and results](${repository}).*\n\n`;
   return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box(results)}\n\n## The code\n\nThe code of these three models and the others we tried, the texts they were tested on and the results are [on GitHub](${repository}). The old essays are private, so for the last chapter there is only [the code and the scores](${repository}/jury).\n`;
 }

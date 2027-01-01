@@ -17,7 +17,7 @@ Further:
 - Keep the chapters in the same order, each with a heading of your own.
 - Copy every line with {{...}} exactly, on a line of its own, in the same place.
 - About 1,000 words for 60 notes, and in proportion for fewer or more.
-- Correct spelling. The typos come later, from code.mjs.
+- Correct spelling.
 - Answer with the post in Markdown and nothing else.
 
 Notes:
