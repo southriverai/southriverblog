@@ -4,6 +4,9 @@ import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "no
 import { promisify } from "node:util";
 
 export const SETUP = "423f850d2bfaf3fef3626dd8b1980d9065e7a3613ba12a9aff647882754e02d6";
+// A link that logs Jaap in once without the password, /login?next=<page>#link=<code>. Also only the hash of its
+// code. For another link, make a new code and replace both values.
+export const LINK = { hash: "034017c0cbbaaa50eb99eeb3c8ee0acd3ccec9aa1647318f2f639a0e692b09b8", expires: "2027-01-02T09:38:00.000Z" };
 export const MIN_PASSWORD = 12;
 
 const COOKIE = "__Host-blog";
@@ -17,7 +20,7 @@ const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const slowHash = async (password, salt) => (await promisify(scrypt)(password.normalize("NFKC"), salt, 32)).toString("hex");
 
-export function createAuth({ store, setup = SETUP }) {
+export function createAuth({ store, setup = SETUP, link = LINK }) {
   let login; // {hash, salt, secret, setup}, kept in memory once it is there
   const failed = new Map(); // address -> times
 
@@ -75,6 +78,18 @@ export function createAuth({ store, setup = SETUP }) {
       } else {
         if (!(await load())) return { error: "There is no password yet. Open the setup link first." };
         if (!same(await slowHash(password, login.salt), login.hash)) return { error: "That password is not right." };
+      }
+      failed.delete(address);
+      return { cookies: cookies() };
+    },
+
+    /** Returns {cookies} or {error}. Each link works once, until it expires. */
+    async useLink(address, code) {
+      if (tooMany(address)) return { error: "Too many tries. Wait 15 minutes and try again." };
+      const used = `links/${link.hash}`;
+      const right = same(sha256(code), link.hash) && Date.now() < Date.parse(link.expires) && (await load());
+      if (!right || (await store.read(used)) || !(await store.write(used, new Date().toISOString()))) {
+        return { error: "This link was already used or is too old. Log in with your password, or ask Claude for a new link." };
       }
       failed.delete(address);
       return { cookies: cookies() };

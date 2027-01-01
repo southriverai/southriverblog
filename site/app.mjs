@@ -21,7 +21,7 @@ const go = (location, cookies = []) => {
   for (const c of cookies) headers.append("set-cookie", c);
   return new Response(null, { status: 303, headers });
 };
-const safeNext = (next) => (/^\/(posts\/[a-z0-9-]+)?$/.test(next ?? "") ? next : "/");
+const safeNext = (next) => (/^\/(posts\/[a-z0-9-]+(#version=[a-z0-9-]+)?)?$/.test(next ?? "") ? next : "/");
 
 /** The text with one block replaced, or with `place` ("above" or "below") with a new one next to it. No text takes the block away. */
 function changeBlock(body, number, text, place) {
@@ -55,8 +55,8 @@ function forEditor(post) {
 /** Whether the address has the secret of a draft's link (?key=). The manifest holds only its SHA-256 hash, because the repository is public. */
 const hasKey = (post, url) => Boolean(post.link) && createHash("sha256").update(url.searchParams.get("key") ?? "").digest("hex") === post.link;
 
-export function createApp({ store, purge = async () => {}, files, setup }) {
-  const auth = createAuth({ store, setup });
+export function createApp({ store, purge = async () => {}, files, setup, link }) {
+  const auth = createAuth({ store, setup, link });
   const posts = createPosts({ store, files });
 
   // If the store is away, readers get the posts as they are in the repository, and the page is not kept.
@@ -159,7 +159,9 @@ export function createApp({ store, purge = async () => {}, files, setup }) {
       const form = new URLSearchParams(await request.text());
       const next = safeNext(form.get("next"));
       const code = form.get("code") ?? "";
-      const result = await auth.signIn(request.headers.get("x-real-ip") ?? "unknown", (form.get("password") ?? "").slice(0, 1000), code);
+      const address = request.headers.get("x-real-ip") ?? "unknown";
+      const link = form.get("link");
+      const result = link ? await auth.useLink(address, link) : await auth.signIn(address, (form.get("password") ?? "").slice(0, 1000), code);
       return result.error ? html(loginPage({ next, code, error: result.error, min: MIN_PASSWORD, setup: await auth.needsSetup() }), 401) : go(next, result.cookies);
     }
     if (request.method === "POST" && path === "/logout") return go("/", auth.signOut());
