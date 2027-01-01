@@ -6,7 +6,7 @@ import { paragraphsOf, passagesOf, wordsOf } from "../lib/features.js";
 import { commas, models } from "../lib/models.js";
 
 const all = samples();
-const shown = models.filter((m) => ["commas", "meaning", "style"].includes(m.id)).map((m) => ({ id: m.id, score: m.fit(all) }));
+const shown = models.filter((m) => ["commas", "meaning", "style", "imitation"].includes(m.id)).map((m) => ({ id: m.id, score: m.fit(all) }));
 const RUNS = new URL("runs/", import.meta.url);
 const rows = readdirSync(RUNS, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort().flatMap((recipe) =>
   readdirSync(new URL(`${recipe}/`, RUNS)).filter((f) => f.endsWith(".md")).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).map((f) => {
