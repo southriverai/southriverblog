@@ -22,3 +22,9 @@ body:has(#style-detector textarea:focus) .vs { display: none; }
   .vs-pick { padding-left: 10px; padding-right: 26px; }
 }
 @media print { .vs { display: none; } }
+
+/* Five columns just fit on a phone. */
+@media (max-width: 560px) {
+  .version th, .version td { padding-right: 8px; }
+  .version th:last-child, .version td:last-child { padding-right: 0; }
+}
