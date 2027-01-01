@@ -36,6 +36,12 @@ files and sets it. For the slop post, also put them in its sources in `style-det
    an existing post, change its `updated_at`.
 3. Run `npm run build` and check the result.
 
+A post with `"draft": true` in the manifest is there only for Jaap, at its own address after logging in. It is not on the
+home page, and visitors get a 404 for it and for its images in `images/<its name>/`. Put that folder in `_config.yml` too, or
+the old GitHub Pages address shows the images. Everybody can still read a draft in this repository, which is public. To
+publish it, take `draft` out and set its dates. Jaap's edits to a draft count on the blog, also after publishing, but
+`npm run pull` brings them here only once it is published.
+
 A formula that cannot be rendered, a missing image, or a post that is not in `manifest.json` stops
 the build.
 
@@ -57,4 +63,4 @@ copies its paste-your-own-text box to `/style-detector/`. See [its README](style
 ## The old GitHub Pages address
 
 `index.html` and `post.html` in the root only send visitors of
-https://southriverai.github.io/southriverblog/ to the new site. The Vercel build does not use them.
+https://southriverai.github.io/southriverblog/ to the new site. The Vercel build does not use them. `_config.yml` keeps the posts off that address.

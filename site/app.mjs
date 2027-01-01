@@ -1,7 +1,7 @@
 // Answers the requests that are not for a plain file: the home page, the posts, and Jaap's login and edits.
 import { createAuth, MIN_PASSWORD } from "./auth.mjs";
 import { article, homePage, loginPage, notFoundPage, postPage, versionPage } from "./page.mjs";
-import { createPosts, textId } from "./posts.mjs";
+import { createPosts, readImage, textId } from "./posts.mjs";
 import { renderPost } from "./render.mjs";
 
 const MAX_TEXT = 200_000;
@@ -118,15 +118,24 @@ export function createApp({ store, purge = async () => {}, files, setup }) {
     const path = url.pathname.replace(/(.)\/$/, "$1");
     const reading = request.method === "GET" || request.method === "HEAD";
 
-    if (reading && path === "/") return forReaders(homePage);
+    if (reading && path === "/") return forReaders((all) => homePage(all.filter((p) => !p.draft)));
+    const [, folder, image] = path.match(/^\/images\/([a-z0-9-]+)\/([^/]+)$/) ?? [];
+    if (reading && posts.files.some((p) => p.slug === folder && p.draft)) {
+      const found = (await auth.signedIn(request)) && readImage(folder, image);
+      return found ? new Response(found.bytes, { headers: { ...PRIVATE, "content-type": found.type } }) : html(notFoundPage(), 404);
+    }
     const [, slug, markdown] = path.match(/^\/posts\/([a-z0-9-]+)(\.md)?$/) ?? [];
     if (reading && posts.files.some((p) => p.slug === slug)) {
+      // A draft is there only for Jaap, and is never kept by Vercel.
+      const draft = posts.files.find((p) => p.slug === slug).draft;
+      if (draft && !(await auth.signedIn(request))) return html(notFoundPage(), 404);
       const find = (all) => all.find((p) => p.slug === slug);
       // The text that is live now, for bringing the repository up to date (npm run pull).
       if (markdown) {
         const post = await posts.find(slug);
         return new Response(post.body, { headers: { "content-type": "text/markdown; charset=utf-8", "x-edit-id": post.edit ?? "", "cache-control": "no-store" } });
       }
+      if (draft) return html(postPage(await posts.find(slug)));
       return forReaders((all) => postPage(find(all)));
     }
     if (reading && path === "/login") return html(loginPage({ next: safeNext(url.searchParams.get("next")), min: MIN_PASSWORD, setup: await auth.needsSetup() }));

@@ -35,7 +35,7 @@
   ],
   "functions": {
     "api/index.mjs": {
-      "includeFiles": "post_markdown/**"
+      "includeFiles": "{post_markdown,images}/**"
     }
   },
   "rewrites": [
@@ -45,6 +45,10 @@
     },
     {
       "source": "/posts/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/images/(.*)",
       "destination": "/api"
     },
     {

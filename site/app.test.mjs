@@ -156,3 +156,30 @@ test("readers still get the posts when the store is away, without keeping that p
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal(response.headers.get("vercel-cdn-cache-control"), null);
 });
+
+test("a draft and its images are there only for Jaap, and never on the home page", async () => {
+  const slug = "ccc-wings-are-dumb";
+  files.push({ ...post, slug, body: "# Secret title\n\nHidden words.\n", draft: true });
+  const cookie = await enter();
+  const paths = [`/posts/${slug}`, `/posts/${slug}/`, `/posts/${slug}.md`, `/images/${slug}/gain-by-ranking.png`];
+  for (const nobody of ["", "editor=1", `__Host-blog=9999999999999.${"0".repeat(64)}`]) {
+    for (const path of paths) {
+      const response = await get(path, nobody);
+      assert.equal(response.status, 404, path);
+      assert.equal(response.headers.get("cache-control"), "no-store");
+      assert.doesNotMatch(await response.text(), /Secret|Hidden/);
+    }
+    assert.equal((await get(`/edit/${slug}`, nobody)).status, 401);
+  }
+  assert.doesNotMatch(await (await get("/")).text(), /Secret|Hidden|ccc-wings/);
+  assert.doesNotMatch(await (await get("/", cookie)).text(), /Secret|Hidden|ccc-wings/);
+  for (const path of paths) {
+    const response = await get(path, cookie);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(response.headers.get("vercel-cdn-cache-control"), null);
+  }
+  assert.match(await (await get(paths[0], cookie)).text(), /Draft, only you can see it/);
+  assert.equal((await get(paths[3], cookie)).headers.get("content-type"), "image/png");
+  assert.equal((await get(`/images/${slug}/..%2F..%2Fpackage.json`, cookie)).status, 404);
+});
