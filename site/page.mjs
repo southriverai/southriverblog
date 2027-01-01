@@ -80,6 +80,23 @@ export function homePage(posts) {
   return page({ ...home, url: "/", body: `<ul class="posts">\n${list}\n</ul>` });
 }
 
+/** Jaap's drafts, and a box for a new one. */
+export const draftsPage = ({ drafts, text = "", error = "" }) =>
+  page({
+    ...home,
+    title: "Drafts | South River Blog",
+    head: '<meta name="robots" content="noindex">\n<link rel="stylesheet" href="/edit.css">\n',
+    body: `<h1>Drafts</h1>
+<ul>
+${drafts.map((p) => `<li><a href="/posts/${p.slug}">${escapeHtml(renderPost(p.body).title)}</a></li>`).join("\n")}
+</ul>
+<form class="login new-draft" method="post" action="/drafts">
+<label for="text">New draft, starting with a line "# Title"</label>
+<textarea id="text" name="text" rows="12" required>\n${escapeHtml(text)}</textarea>
+${error ? `<p class="error" role="alert">${escapeHtml(error)}</p>\n` : ""}<button>Save draft</button>
+</form>`,
+  });
+
 export const notFoundPage = () =>
   page({ ...home, title: "Page not found | South River Blog", body: '<h1>Page not found</h1>\n<p>That page does not exist. <a href="/">See all posts</a>.</p>' });
 
