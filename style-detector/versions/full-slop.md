@@ -30,14 +30,6 @@ Let that sink in. The style network takes the crown, with a remarkable 132 of 13
 
 The numbers speak for themselves. I use around two commas per hundred words, while Claude uses almost six. Even more striking, Claude places a comma right before *and* or *or* ten times as often as I do. It's not a quirk — it's a fingerprint.
 
-{{at:outside}}
-
-## Into the wild
-
-But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md), written by Claude. The style network catches 32 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
-
-And what about humanizers, the tools that promise to make text sound less like AI? We put one to the test, rewriting the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). The style network caught 35 of 43 passages before, and 36 of 45 after. The mask didn't slip — it was never on.
-
 {{at:caution}}
 
 ## A cautionary tale
@@ -54,7 +46,7 @@ Now for the twist: this post was written by Claude, too. Not once, but four time
 
 {{versions}}
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI, sails right past the comma counter. The style network? Not so easily fooled: it still catches 3 of its 4 passages. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 {{at:match}}
 

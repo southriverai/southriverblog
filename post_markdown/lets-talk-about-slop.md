@@ -2,7 +2,7 @@
 
 *Written by Claude, in four versions. Flip between them with the bar at the bottom. [Code and results](https://github.com/southriverai/southriverblog/tree/main/style-detector).*
 
-<div class="version" data-version="jaap" data-order="3" data-name="Claude pretending to be Jaap" data-note="The style network calls 0 of 6 passages AI">
+<div class="version" data-version="jaap" data-order="3" data-name="Claude pretending to be Jaap" data-note="The style network calls 0 of 5 passages AI">
 
 ## Why is slop so hard to read?
 
@@ -40,26 +40,16 @@ The style network won and gets 132 out of 135 passages right. The network that k
 
 <div data-at="chart-start"></div>
 
-<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude imitating Jaap 4.4, Claude, the same six topics 5.7, CCC wings are dumb 6.0.">
+<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude, the same six topics 5.7.">
 <style>.bars{margin:28px 0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.bars figcaption{font-weight:600;margin-bottom:12px}.bars div{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:10px}.bars span{display:flex;align-items:center;gap:8px}.bars i{height:18px;border-radius:0 4px 4px 0;background:#f47230}.bars .me i{background:#257de0}@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr)}}</style>
 <figcaption>Commas per 100 words</figcaption>
 <div class="me">Jaap, six posts<span><i style="width:29.9%"></i>2.1</span></div>
-<div>Claude imitating Jaap<span><i style="width:62.8%"></i>4.4</span></div>
 <div>Claude, the same six topics<span><i style="width:82.0%"></i>5.7</span></div>
-<div>CCC wings are dumb<span><i style="width:86.1%"></i>6.0</span></div>
 </figure>
 
 <div data-at="chart-end"></div>
 
 I use about two commas per hundred words and Claude uses almost six. It especially likes to put one right before *and* or *or* which it does ten times as often as I do.
-
-<div data-at="outside"></div>
-
-## Out of the lab
-
-Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) was written by Claude and the style network catches 32 of its 43 passages. The comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13. So the best model in the lab is easy to fool with a fake mustache.
-
-There are also tools that should make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and the style network went from 35 out of 43 passages to 36 out of 45. Great success!
 
 <div data-at="caution"></div>
 
@@ -79,14 +69,14 @@ This post was also written by Claude. It did so four times with the same facts a
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 2/6 | 6/6 |
-| Claude without instructions | 6/6 | 2/6 | 5/6 |
-| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
+| Claude at full slop | 5/5 | 2/5 | 5/5 |
+| Claude without instructions | 5/5 | 2/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/4 | 1/4 | 3/4 |
+| Claude pretending to be Jaap | 0/5 | 1/5 | 0/5 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help and the style network only catches 2 of its 5 passages. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules that should make a text sound less like AI. It does fool the comma counter but the style network still catches 3 of its 4 passages. What really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -96,7 +86,7 @@ So now I had a machine that writes like me and a machine that catches it and the
 
 </div>
 
-<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style network calls 6 of 6 passages AI" hidden>
+<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style network calls 5 of 5 passages AI" hidden>
 
 ## The hidden cost of slop
 
@@ -134,25 +124,15 @@ Let that sink in. The style network takes the crown, with a remarkable 132 of 13
 
 <div data-at="chart-start"></div>
 
-<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude imitating Jaap 4.4, Claude, the same six topics 5.7, CCC wings are dumb 6.0.">
+<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude, the same six topics 5.7.">
 <figcaption>Commas per 100 words</figcaption>
 <div class="me">Jaap, six posts<span><i style="width:29.9%"></i>2.1</span></div>
-<div>Claude imitating Jaap<span><i style="width:62.8%"></i>4.4</span></div>
 <div>Claude, the same six topics<span><i style="width:82.0%"></i>5.7</span></div>
-<div>CCC wings are dumb<span><i style="width:86.1%"></i>6.0</span></div>
 </figure>
 
 <div data-at="chart-end"></div>
 
 The numbers speak for themselves. I use around two commas per hundred words, while Claude uses almost six. Even more striking, Claude places a comma right before *and* or *or* ten times as often as I do. It's not a quirk — it's a fingerprint.
-
-<div data-at="outside"></div>
-
-## Into the wild
-
-But six topics can only take you so far, and the lab is not the real world. So we unleashed our models on two posts they had never trained on. First up: [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md), written by Claude. The style network catches 32 of its 43 passages, while the comma counter catches an impressive 38. Then came the real test: [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), where Claude was actively trying to sound like me. The style network? Just 5 of 13. The champion of the lab, defeated by a disguise.
-
-And what about humanizers, the tools that promise to make text sound less like AI? We put one to the test, rewriting the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). The style network caught 35 of 43 passages before, and 36 of 45 after. The mask didn't slip — it was never on.
 
 <div data-at="caution"></div>
 
@@ -172,14 +152,14 @@ Now for the twist: this post was written by Claude, too. Not once, but four time
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 2/6 | 6/6 |
-| Claude without instructions | 6/6 | 2/6 | 5/6 |
-| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
+| Claude at full slop | 5/5 | 2/5 | 5/5 |
+| Claude without instructions | 5/5 | 2/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/4 | 1/4 | 3/4 |
+| Claude pretending to be Jaap | 0/5 | 1/5 | 0/5 |
 
 <div data-at="versions-end"></div>
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI, sails right past the comma counter. The style network? Not so easily fooled: it still catches 3 of its 4 passages. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -189,7 +169,7 @@ Which raises a tantalizing question: can Claude learn to be me? On one side, a m
 
 </div>
 
-<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="The style network calls 5 of 6 passages AI" hidden>
+<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="The style network calls 4 of 5 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -227,25 +207,15 @@ The style network wins, with 132 of 135 passages right. The meaning network is b
 
 <div data-at="chart-start"></div>
 
-<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude imitating Jaap 4.4, Claude, the same six topics 5.7, CCC wings are dumb 6.0.">
+<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude, the same six topics 5.7.">
 <figcaption>Commas per 100 words</figcaption>
 <div class="me">Jaap, six posts<span><i style="width:29.9%"></i>2.1</span></div>
-<div>Claude imitating Jaap<span><i style="width:62.8%"></i>4.4</span></div>
 <div>Claude, the same six topics<span><i style="width:82.0%"></i>5.7</span></div>
-<div>CCC wings are dumb<span><i style="width:86.1%"></i>6.0</span></div>
 </figure>
 
 <div data-at="chart-end"></div>
 
 I use about two commas per hundred words, and Claude uses almost six. It's especially fond of a comma right before *and* or *or*, which it uses ten times as often as I do.
-
-<div data-at="outside"></div>
-
-## Outside the lab
-
-Six topics isn't much evidence, so we also tried two posts that no model had trained on. [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) was written by Claude. The style network catches 32 of its 43 passages, and the comma counter catches 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude, but there it was trying to sound like me, and the style network catches only 5 of 13. The best model in the lab turns out to be easy to fool with a disguise.
-
-There are also tools that promise to make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), and it didn't help: the style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 
 <div data-at="caution"></div>
 
@@ -265,14 +235,14 @@ This post was also written by Claude. It was written four times, with the same f
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 2/6 | 6/6 |
-| Claude without instructions | 6/6 | 2/6 | 5/6 |
-| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
+| Claude at full slop | 5/5 | 2/5 | 5/5 |
+| Claude without instructions | 5/5 | 2/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/4 | 1/4 | 3/4 |
+| Claude pretending to be Jaap | 0/5 | 1/5 | 0/5 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help: the style network catches only 2 of its 5 passages. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
+The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules that should make a text sound less like AI. It fools the comma counter, but the style network still catches 3 of its 4 passages. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -282,7 +252,7 @@ At this point I had a machine that writes like me and a machine that catches it,
 
 </div>
 
-<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style network calls 2 of 5 passages AI" hidden>
+<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style network calls 3 of 4 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -320,25 +290,15 @@ The style network won. It gets 132 of 135 passages right. The meaning network is
 
 <div data-at="chart-start"></div>
 
-<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude imitating Jaap 4.4, Claude, the same six topics 5.7, CCC wings are dumb 6.0.">
+<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude, the same six topics 5.7.">
 <figcaption>Commas per 100 words</figcaption>
 <div class="me">Jaap, six posts<span><i style="width:29.9%"></i>2.1</span></div>
-<div>Claude imitating Jaap<span><i style="width:62.8%"></i>4.4</span></div>
 <div>Claude, the same six topics<span><i style="width:82.0%"></i>5.7</span></div>
-<div>CCC wings are dumb<span><i style="width:86.1%"></i>6.0</span></div>
 </figure>
 
 <div data-at="chart-end"></div>
 
 I use about two commas per hundred words. Claude uses almost six. Claude also puts a comma before *and* or *or* ten times as often as I do.
-
-<div data-at="outside"></div>
-
-## Posts from outside the test
-
-Six topics is a small test. We also used two posts that no model had trained on. Claude wrote [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md). The style network catches 32 of its 43 passages, and the comma counter catches 38. Claude also wrote [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), but there it tried to sound like me. The style network catches only 5 of those 13 passages. A disguise can fool the model that won the test.
-
-Some tools make a text sound less like AI. The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules for this. We rewrote the CCC post with those rules, but they did not help. The style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
 
 <div data-at="caution"></div>
 
@@ -358,14 +318,14 @@ Claude also wrote this post. It wrote the post four times, with the same facts e
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 2/6 | 6/6 |
-| Claude without instructions | 6/6 | 2/6 | 5/6 |
-| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
-| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
+| Claude at full slop | 5/5 | 2/5 | 5/5 |
+| Claude without instructions | 5/5 | 2/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/4 | 1/4 | 3/4 |
+| Claude pretending to be Jaap | 0/5 | 1/5 | 0/5 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer helped. The style network catches only 2 of its 5 passages. The version that imitates me does better. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
+The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules to make a text sound less like AI. The rules fool the comma counter. But the style network still catches 3 of the 4 passages. The version that imitates me does better. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
 
 <div data-at="match"></div>
 
