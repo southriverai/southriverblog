@@ -60,6 +60,10 @@
       "destination": "/api"
     },
     {
+      "source": "/drafts",
+      "destination": "/api"
+    },
+    {
       "source": "/edit/(.*)",
       "destination": "/api"
     }

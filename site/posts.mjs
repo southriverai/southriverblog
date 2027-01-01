@@ -32,14 +32,23 @@ export function createPosts({ store, files = readFiles() }) {
   // edits.json: {slug: {id, body}}. A file here takes over from an edit only when the manifest says that it
   // includes that edit (includes_edit), so that work in the repository can never undo Jaap's by accident.
   async function load() {
-    const file = await store.read("edits.json");
+    const [file, hidden] = await Promise.all([store.read("edits.json"), drafts()]);
     const edits = file ? JSON.parse(file.text) : {};
-    const posts = files.map((post) => {
+    const posts = [...files, ...hidden.list].map((post) => {
       const edit = edits[post.slug];
       const live = edit && post.includes_edit !== edit.id ? { body: edit.body, edit: edit.id, updated_at: new Date(Number(edit.id)).toISOString() } : {};
       return { ...post, ...live, id: textId(live.body ?? post.body) };
     });
     return { posts, edits, etag: file?.etag };
+  }
+  // drafts.json: {slug: {body, created_at}}, the posts that are not in this public repository. A file here with the same name takes over.
+  async function drafts() {
+    const file = await store.read("drafts.json");
+    const saved = file ? JSON.parse(file.text) : {};
+    const list = Object.entries(saved)
+      .filter(([slug]) => !files.some((p) => p.slug === slug))
+      .map(([slug, draft]) => ({ slug, updated_at: draft.created_at, ...draft, draft: true }));
+    return { list, saved, etag: file?.etag };
   }
   const history = (slug) => `history/${slug}/`;
 
@@ -47,6 +56,26 @@ export function createPosts({ store, files = readFiles() }) {
     files,
     all: async () => (await load()).posts,
     find: async (slug) => (await load()).posts.find((p) => p.slug === slug),
+
+    /** The post as it was first written, without edits. Asks the store only for a name that is not here. */
+    original: async (slug) => files.find((p) => p.slug === slug) ?? (await drafts()).list.find((p) => p.slug === slug),
+
+    /** Keeps a new draft, away from this repository. Returns {slug} or {error, status}. */
+    async addDraft(body) {
+      let title;
+      try {
+        ({ title } = renderPost(body));
+      } catch (e) {
+        return { error: e.message, status: 400 };
+      }
+      const slug = title.normalize("NFKD").replace(/[\u0300-\u036f'’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (!slug) return { error: "The title needs letters or numbers.", status: 400 };
+      const { saved, etag } = await drafts();
+      if (files.some((p) => p.slug === slug) || Object.hasOwn(saved, slug)) return { error: "There is already a post with this title.", status: 409 };
+      const draft = { body, created_at: new Date().toISOString() };
+      if (!(await store.write("drafts.json", JSON.stringify({ ...saved, [slug]: draft }), etag))) return { error: "Another change came first. Try again.", status: 409 };
+      return { slug };
+    },
 
     /**
      * Replaces the text with id `id` by what `change` makes of it. Returns {post, kept}, where `kept` is the

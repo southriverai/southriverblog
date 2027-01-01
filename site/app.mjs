@@ -1,7 +1,7 @@
 // Answers the requests that are not for a plain file: the home page, the posts, and Jaap's login and edits.
 import { createHash } from "node:crypto";
 import { createAuth, MIN_PASSWORD } from "./auth.mjs";
-import { article, homePage, loginPage, notFoundPage, postPage, versionPage } from "./page.mjs";
+import { article, draftsPage, homePage, loginPage, notFoundPage, postPage, versionPage } from "./page.mjs";
 import { createPosts, readImage, textId } from "./posts.mjs";
 import { renderPost } from "./render.mjs";
 
@@ -21,7 +21,7 @@ const go = (location, cookies = []) => {
   for (const c of cookies) headers.append("set-cookie", c);
   return new Response(null, { status: 303, headers });
 };
-const safeNext = (next) => (/^\/(posts\/[a-z0-9-]+(#version=[a-z0-9-]+)?)?$/.test(next ?? "") ? next : "/");
+const safeNext = (next) => (/^\/(drafts|posts\/[a-z0-9-]+(#version=[a-z0-9-]+)?)?$/.test(next ?? "") ? next : "/");
 
 /** The text with one block replaced, or with `place` ("above" or "below") with a new one next to it. No text takes the block away. */
 function changeBlock(body, number, text, place) {
@@ -130,9 +130,9 @@ export function createApp({ store, purge = async () => {}, files, setup, link })
       return found ? new Response(found.bytes, { headers: { ...PRIVATE, "content-type": found.type } }) : html(notFoundPage(), 404);
     }
     const [, slug, markdown] = path.match(/^\/posts\/([a-z0-9-]+)(\.md)?$/) ?? [];
-    if (reading && posts.files.some((p) => p.slug === slug)) {
+    const file = reading && slug && (await posts.original(slug));
+    if (file) {
       // A draft is there only for Jaap and whoever has its link, and is never kept by Vercel.
-      const file = posts.files.find((p) => p.slug === slug);
       const { draft } = file;
       const linked = draft && !markdown && hasKey(file, url);
       if (draft && !linked && !(await auth.signedIn(request))) return html(notFoundPage(), 404);
@@ -152,6 +152,11 @@ export function createApp({ store, purge = async () => {}, files, setup, link })
     }
     if (reading && path === "/login") return html(loginPage({ next: safeNext(url.searchParams.get("next")), min: MIN_PASSWORD, setup: await auth.needsSetup() }));
 
+    if (reading && path === "/drafts") {
+      if (!(await auth.signedIn(request))) return go("/login?next=/drafts");
+      return html(draftsPage({ drafts: (await posts.all()).filter((p) => p.draft) }));
+    }
+
     // Everything below acts for Jaap, so another site must not be able to send it.
     const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? url.host;
     if (!reading && URL.parse(request.headers.get("origin"))?.host !== host) return json({ error: "That request came from another site." }, 403);
@@ -166,8 +171,14 @@ export function createApp({ store, purge = async () => {}, files, setup, link })
     }
     if (request.method === "POST" && path === "/logout") return go("/", auth.signOut());
     const [, editing, action, version] = path.match(/^\/edit\/([a-z0-9-]+)(?:\/([a-z]+)(?:\/(\d+))?)?$/) ?? [];
-    if (posts.files.some((p) => p.slug === editing)) {
-      return (await auth.signedIn(request)) ? edit(request, editing, action, version) : json({ error: "You are logged out." }, 401);
+    if (editing || (request.method === "POST" && path === "/drafts")) {
+      // The same answer whether or not there is such a post, so that nobody can find a draft by guessing.
+      if (!(await auth.signedIn(request))) return editing ? json({ error: "You are logged out." }, 401) : go("/login?next=/drafts");
+      if (editing) return (await posts.original(editing)) ? edit(request, editing, action, version) : html(notFoundPage(), 404);
+      const text = (new URLSearchParams(await request.text()).get("text") ?? "").replace(/\r\n/g, "\n").trim();
+      const result = text.length > MAX_TEXT ? { error: "That text is too long.", status: 400 } : await posts.addDraft(`${text}\n`);
+      if (result.error) return html(draftsPage({ drafts: (await posts.all()).filter((p) => p.draft), text, error: result.error }), result.status);
+      return go(`/posts/${result.slug}`);
     }
     return html(notFoundPage(), 404);
   }
