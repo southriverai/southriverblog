@@ -1,21 +1,18 @@
-# Jekyll configuration for GitHub Pages
-# Exclude post_markdown directory from Jekyll processing
-# since it's handled by JavaScript
-
+# For the old GitHub Pages address, which only sends visitors on to the new site (index.html and post.html).
+# Everything in main would be on that website too, so the posts and the images of drafts are left out.
 exclude:
-  - post_markdown/
-  - post_markdown/**
-  - __pycache__/
-  - script/
-  - soutriverblog/
-  - poetry.lock
-  - pyproject.toml
-  - README_chart_extraction.md
   - README.md
-
-# Disable Jekyll processing of markdown files
-# We handle markdown rendering in JavaScript
-markdown: kramdown
-kramdown:
-  input: GFM
-
+  - api/
+  - ccc-wings/
+  - package.json
+  - package-lock.json
+  - poetry.lock
+  - poetry.toml
+  - post_markdown/
+  - pyproject.toml
+  - scripts/
+  - site/
+  - style-detector/
+  - vercel.json
+  # Drafts
+  - images/good-pilots-dont-core-faster/

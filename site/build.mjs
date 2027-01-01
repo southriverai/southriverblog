@@ -37,7 +37,9 @@ async function main() {
       if (!existsSync(path.join(root, src))) throw new Error(`${slug} uses a missing image: ${src}`);
     }
   }
-  await cp(path.join(root, "images"), path.join(dist, "images"), { recursive: true });
+  // A draft's images are not plain files: app.mjs gives them only to Jaap.
+  const hidden = new Set(posts.filter((p) => p.draft).map((p) => path.join(root, "images", p.slug)));
+  await cp(path.join(root, "images"), path.join(dist, "images"), { recursive: true, filter: (from) => !hidden.has(from) });
   await writeFile(path.join(dist, "404.html"), notFoundPage());
   await cp(path.join(root, "site/public"), dist, { recursive: true });
   await copyStyleDetector();
