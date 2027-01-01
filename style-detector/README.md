@@ -57,6 +57,9 @@ Further tests, on texts it never saw. The first two rows use private texts, so o
 | `recipes/runs/jaap/` | 0 of 21 | 12 of 21 |
 | "CCC wings are dumb", ordinary Claude | 32 of 43 | 12 of 43 |
 
+The imitations come in two kinds. With hardly any commas (`*-1.md`) it catches 15 of 17 passages on hidden topics,
+and with commas and a more formal tone (`*-2.md`) 7 of 15.
+
 So it is better at imitations, but still misses most of the ones from the match, and it is worse than detector 6
 at ordinary Claude on a new subject. Six more files of imitations on other subjects made no difference, so they
 are not used. Claude wrote all the imitations and knew what they were for. Other forgers were not tested.

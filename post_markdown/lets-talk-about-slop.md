@@ -71,7 +71,7 @@ Claude also wrote this post. It did so with four generators that all got the sam
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| Generator | Commas | Meaning | Style | Imitations |
 | :---- | :---- | :---- | :---- | :---- |
 | Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
 | Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
@@ -158,7 +158,7 @@ Now for the twist: this post was written by Claude, too. Not by one generator, b
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| Generator | Commas | Meaning | Style | Imitations |
 | :---- | :---- | :---- | :---- | :---- |
 | Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
 | Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
@@ -245,7 +245,7 @@ This post was also written by Claude. Four generators each wrote it with the sam
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| Generator | Commas | Meaning | Style | Imitations |
 | :---- | :---- | :---- | :---- | :---- |
 | Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
 | Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
@@ -332,7 +332,7 @@ Claude also wrote this post. It used four generators, and each got the same fact
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| Generator | Commas | Meaning | Style | Imitations |
 | :---- | :---- | :---- | :---- | :---- |
 | Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
 | Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
