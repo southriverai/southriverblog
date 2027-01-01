@@ -16,15 +16,13 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, ren
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { noCommas } from "./code.mjs";
 import { RULES, RULES_COMMIT, prompt } from "./prompt.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
 const CACHE = path.join(ROOT, ".cache");
-// In this order, because the last two start from the text without instructions.
-export const WAYS = ["full-slop", "jaap", "plain", "humanizer", "no-commas"];
-const FROM_PLAIN = ["humanizer", "no-commas"];
+// In this order, because the last one starts from the text without instructions.
+export const WAYS = ["full-slop", "jaap", "plain", "humanizer"];
 const MAX_TOKENS = 32000;
 const PRICE = { "claude-opus-5-6": [4, 20] }; // dollars per million tokens in and out, January 2027
 
@@ -63,12 +61,11 @@ export async function writeSet(client, { ways, notes, name, number, model, effor
   if (ways.includes("plain")) plain = await call("plain", notes);
   await Promise.all(["full-slop", "jaap"].filter((w) => ways.includes(w)).map((w) => call(w, notes)));
   if (ways.includes("humanizer")) await call("humanizer", plain);
-  if (ways.includes("no-commas")) save("no-commas", noCommas(plain), { clean: true, made_by: "code.mjs", from: `plain/${name}-${number}.md` });
   return used;
 }
 
-/** The ways to run for --only. Two of them need the text without instructions first. */
-export const waysFor = (only) => (only ? WAYS.filter((w) => w === only || (w === "plain" && FROM_PLAIN.includes(only))) : WAYS);
+/** The ways to run for --only. The humanizer needs the text without instructions first. */
+export const waysFor = (only) => (only ? WAYS.filter((w) => w === only || (w === "plain" && only === "humanizer")) : WAYS);
 
 export const nextNumber = (folder, name) =>
   1 + Math.max(0, ...WAYS.flatMap((w) => (existsSync(path.join(folder, w)) ? readdirSync(path.join(folder, w)) : []))
@@ -134,11 +131,10 @@ async function main() {
     const rules = ways.includes("humanizer") ? await getRules() : undefined;
     const price = PRICE[o.model];
     if (o["dry-run"]) {
-      const calls = ways.filter((w) => w !== "no-commas");
       // About 3.5 characters a token. Thinking is the unknown: 1,000 to 6,000 tokens out for each text.
-      const input = calls.reduce((a, w) => a + prompt(w, notes, rules).length / 3.5, 0);
-      console.log(`${runs} x ${ways.join(", ")} with ${o.model}, effort ${o.effort}: ${runs * calls.length} calls, about ${Math.round(input)} tokens in per set.`);
-      if (price) console.log(`Roughly $${[1000, 6000].map((out) => ((runs * (input * price[0] + calls.length * (1500 + out) * price[1])) / 1e6).toFixed(2)).join(" to $")}.`);
+      const input = ways.reduce((a, w) => a + prompt(w, notes, rules).length / 3.5, 0);
+      console.log(`${runs} x ${ways.join(", ")} with ${o.model}, effort ${o.effort}: ${runs * ways.length} calls, about ${Math.round(input)} tokens in per set.`);
+      if (price) console.log(`Roughly $${[1000, 6000].map((out) => ((runs * (input * price[0] + ways.length * (1500 + out) * price[1])) / 1e6).toFixed(2)).join(" to $")}.`);
       return;
     }
     const apiKey = process.env.RECIPES_API_KEY;

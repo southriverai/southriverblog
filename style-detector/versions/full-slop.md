@@ -48,13 +48,13 @@ And that points to a deeper truth, one that likely extends to other AI detectors
 
 {{at:versions}}
 
-## One post, five voices
+## One post, four voices
 
-Now for the twist: this post was written by Claude, too. Not once, but five times — same facts, different voices, all just a tap away in the bar at the bottom. Here's how many passages of each version the models call AI:
+Now for the twist: this post was written by Claude, too. Not once, but four times — same facts, different voices, all just a tap away in the bar at the bottom. Here's how many passages of each version the models call AI:
 
 {{versions}}
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. Taking out the commas? Nearly as effective. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 {{at:match}}
 

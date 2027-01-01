@@ -80,10 +80,6 @@
      "calledAI": 1,
      "passages": 5
     },
-    "no-commas": {
-     "calledAI": 0,
-     "passages": 6
-    },
     "jaap": {
      "calledAI": 0,
      "passages": 6
@@ -182,10 +178,6 @@
     "humanizer": {
      "calledAI": 4,
      "passages": 5
-    },
-    "no-commas": {
-     "calledAI": 5,
-     "passages": 6
     },
     "jaap": {
      "calledAI": 3,
@@ -286,10 +278,6 @@
      "calledAI": 5,
      "passages": 5
     },
-    "no-commas": {
-     "calledAI": 2,
-     "passages": 6
-    },
     "jaap": {
      "calledAI": 1,
      "passages": 6
@@ -388,10 +376,6 @@
     "humanizer": {
      "calledAI": 3,
      "passages": 5
-    },
-    "no-commas": {
-     "calledAI": 2,
-     "passages": 6
     },
     "jaap": {
      "calledAI": 1,
@@ -492,10 +476,6 @@
      "calledAI": 1,
      "passages": 5
     },
-    "no-commas": {
-     "calledAI": 2,
-     "passages": 6
-    },
     "jaap": {
      "calledAI": 1,
      "passages": 6
@@ -594,10 +574,6 @@
     "humanizer": {
      "calledAI": 2,
      "passages": 5
-    },
-    "no-commas": {
-     "calledAI": 3,
-     "passages": 6
     },
     "jaap": {
      "calledAI": 0,
