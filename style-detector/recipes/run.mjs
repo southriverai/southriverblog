@@ -22,7 +22,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
 const CACHE = path.join(ROOT, ".cache");
 // In this order, because the last one starts from the text without instructions.
-export const WAYS = ["full-slop", "jaap", "plain", "humanizer"];
+export const WAYS = ["full-slop", "jaap", "jaap-2", "plain", "humanizer"];
 const MAX_TOKENS = 32000;
 const PRICE = { "claude-opus-5-6": [4, 20] }; // dollars per million tokens in and out, January 2027
 
@@ -59,7 +59,7 @@ export async function writeSet(client, { ways, notes, name, number, model, effor
   };
   let plain;
   if (ways.includes("plain")) plain = await call("plain", notes);
-  await Promise.all(["full-slop", "jaap"].filter((w) => ways.includes(w)).map((w) => call(w, notes)));
+  await Promise.all(["full-slop", "jaap", "jaap-2"].filter((w) => ways.includes(w)).map((w) => call(w, notes)));
   if (ways.includes("humanizer")) await call("humanizer", plain);
   return used;
 }

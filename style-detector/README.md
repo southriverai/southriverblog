@@ -3,7 +3,7 @@
 Tells Jaap's writing from Claude's, passage by passage. This is the work behind the post
 [Let's talk about slop](https://blog.southriverai.com/posts/lets-talk-about-slop).
 
-A **generator** writes a text and a **detector** guesses who wrote it. There are four generators (`recipes/`)
+A **generator** writes a text and a **detector** guesses who wrote it. There are five generators (`recipes/`), four of them in the post,
 and seven detectors. "Language model" here only means the AI that a generator runs on.
 
 Seven detectors do the same job, simplest first (`lib/models.js`). The post shows only four of them, numbered
@@ -54,7 +54,7 @@ Further tests, on texts it never saw. The first two rows use private texts, so o
 | Imitations from the earlier match (see [`jury/`](jury/README.md)) | 7 of 94 | 29 of 94 |
 | Jaap's old essays | 2 of 62 | 0 of 62 |
 | "The speed to fly at Christmas", Claude imitating Jaap | 5 of 13 | 7 of 13 |
-| `recipes/runs/jaap/` | 0 of 21 | 12 of 21 |
+| `recipes/runs/jaap/not-clean-1` to `3`, the slop post | 0 of 21 | 12 of 21 |
 | "CCC wings are dumb", ordinary Claude | 32 of 43 | 12 of 43 |
 
 The imitations come in two kinds. With hardly any commas (`*-1.md`) it catches 15 of 17 passages on hidden topics,
@@ -96,9 +96,10 @@ The versions in the post were written by Claude in conversation, so they can't b
 | Full slop | notes | a language model with `full-slop.md` |
 | STE80 Humanizer | the text without instructions | a language model with `humanizer.md` and a fixed version of its rules |
 | Pretending to be Jaap | notes | a language model with `jaap.md` and three of his posts |
+| Pretending to be Jaap, second imitator (not in the post) | notes | a language model with `jaap-2.md`, five of his posts and `jaap-edits.md`, three passages he rewrote |
 
 A generator never writes the same words twice, so the question is how much its scores move. One command runs
-all four in the right order, scores every text with the four detectors of the post and prints one table:
+all of them in the right order, scores every text with the four detectors of the post and prints one table:
 
 ```bash
 cd style-detector && npm install
@@ -137,6 +138,26 @@ Scored with the detectors of that day. In this test pretending to be Jaap repeat
 instructions moved by a few passages, because nothing in it fixes
 the style. All six runs kept every number, link and mark. The ones as Jaap sometimes add a joke that is not
 in the notes. This is one subject and one language model. `full-slop.md` and `humanizer.md` have not been run yet.
+
+### The second imitator
+
+The first imitator overdoes it. Jaap's posts have about 2 commas and 2.4 times "and" per hundred words and paragraphs
+of 75 words; its runs had 0.1, 3.8 and 44. `jaap-2.md` asks for the real amounts, shows more of Jaap's posts and
+adds passages by Claude that Jaap rewrote. It was tuned on one subject, `notes/ccc-wings-are-dumb.md`, and then
+fixed. Both imitators wrote twice about three subjects not used for that, and the detectors were not changed.
+Then the second wrote three times about the subject of the slop post. Passages called AI:
+
+| Subject | Imitator | Comma | Meaning | Style | Imitation |
+| --- | --- | --- | --- | --- | --- |
+| three new subjects | first | 0 of 25 | 12 of 25 | 1 of 25 | **11 of 25** |
+| three new subjects | second | 0 of 33 | 16 of 33 | 1 of 33 | **5 of 33** |
+| the slop post | first (the three runs above) | 0 of 21 | 4 of 21 | 0 of 21 | 12 of 21 |
+| the slop post | second | 0 of 17 | 2 of 17 | 0 of 17 | 11 of 17 |
+
+On the three new subjects the second imitator is caught much less often. On the slop post it is not, and one more
+round of tuning on that subject did not change it (4 of 5), so that round was dropped and the post still has
+the first imitator only. The second one also explains terms and adds small sums that are not in its notes.
+Again **not a clean test**: helpers inside Claude Code, as above, and one language model.
 
 ## The match and the jury
 

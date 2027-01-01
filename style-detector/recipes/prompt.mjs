@@ -9,6 +9,8 @@ import { pathToFileURL } from "node:url";
 import { read } from "../lib/corpus.js";
 
 const EXAMPLES = ["the-speed-to-fly-in-2026", "the-equality-pulse", "why-i-canceled-my-economist-subscription-after-20-years-of-reading-weekly"];
+// The second imitator reads all of Jaap's posts except the short story, and passages Jaap rewrote.
+const MORE = [...EXAMPLES, "the-insane-engineering-of-paragliding", "a-slightly-more-advanced-model-for-paragliding-atmospherics"];
 export const RULES_COMMIT = "0243b2a592c3c84a87cde3f99900db06b0a44552";
 export const RULES = [
   ["SKILL.md", "d332cfd96680ebdc3e805a297e705d49a0a515903aea42231eeda96db81d50c7"],
@@ -25,7 +27,9 @@ export function prompt(name, input, rules) {
     });
     return `${ask}\n${texts.join("\n\n")}\n\nText:\n\n${input}`;
   }
-  const examples = name === "jaap" ? `\n\nJaap's own posts:\n\n${EXAMPLES.map((e) => read(`spelling/${e}.md`)).join("\n\n---\n\n")}` : "";
+  const edits = name === "jaap-2" ? `\n\n${readFileSync(new URL("jaap-edits.md", import.meta.url), "utf8")}` : "";
+  const posts = { jaap: EXAMPLES, "jaap-2": MORE }[name];
+  const examples = posts ? `${edits}\n\nJaap's own posts:\n\n${posts.map((e) => read(`spelling/${e}.md`)).join("\n\n---\n\n")}` : "";
   return `${ask}\n${input}${examples}`;
 }
 
