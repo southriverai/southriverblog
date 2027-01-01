@@ -244,3 +244,19 @@ test("a draft kept in the store is there only for Jaap, who can add and edit it"
   assert.match(await (await get(path)).text(), /Better words/);
   assert.equal((await (await get("/")).text()).match(/my-hidden-idea/g).length, 1);
 });
+
+test("the images of a draft kept in the store need the login or its link", async () => {
+  const link = createHash("sha256").update("key").digest("hex");
+  const image = "/images/my-hidden-idea/chart.png";
+  await store.write("drafts.json", JSON.stringify({ "my-hidden-idea": { body: `# My hidden idea\n\n![Chart](${image})\n`, created_at: post.created_at, link } }));
+  await store.write("draft-images/my-hidden-idea/chart.png", Buffer.from("picture").toString("base64"));
+  const cookie = await enter();
+  for (const address of ["", "?key=", "?key=wrong"]) for (const path of [image, "/posts/my-hidden-idea"]) assert.equal((await get(path + address)).status, 404);
+  assert.ok((await (await get("/posts/my-hidden-idea?key=key")).text()).includes(`src="${image}?key=key"`));
+  for (const response of [await get(`${image}?key=key`), await get(image, cookie)]) {
+    assert.equal(response.headers.get("content-type"), "image/png");
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(await response.text(), "picture");
+  }
+  assert.equal((await get("/images/my-hidden-idea/other.png", cookie)).status, 404);
+});

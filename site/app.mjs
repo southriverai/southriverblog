@@ -124,9 +124,9 @@ export function createApp({ store, purge = async () => {}, files, setup, link })
 
     if (reading && path === "/") return forReaders((all) => homePage(all.filter((p) => !p.draft)));
     const [, folder, image] = path.match(/^\/images\/([a-z0-9-]+)\/([^/]+)$/) ?? [];
-    const hidden = posts.files.find((p) => p.slug === folder && p.draft);
-    if (reading && hidden) {
-      const found = (hasKey(hidden, url) || (await auth.signedIn(request))) && readImage(folder, image);
+    const hidden = reading && folder && (await posts.original(folder));
+    if (hidden?.draft) {
+      const found = (hasKey(hidden, url) || (await auth.signedIn(request))) && (readImage(folder, image) ?? (await posts.draftImage(folder, image)));
       return found ? new Response(found.bytes, { headers: { ...PRIVATE, "content-type": found.type } }) : html(notFoundPage(), 404);
     }
     const [, slug, markdown] = path.match(/^\/posts\/([a-z0-9-]+)(\.md)?$/) ?? [];
