@@ -2,7 +2,7 @@
 // post. Writes results.json and model.json.
 import { readdirSync, writeFileSync } from "node:fs";
 import { featureNames, paragraphsOf, passagesOf } from "./lib/features.js";
-import { MIN_WORDS, read, samples, topics, versions, versionText } from "./lib/corpus.js";
+import { MIN_WORDS, imitations, read, samples, topics, versions, versionText } from "./lib/corpus.js";
 import { commas, models } from "./lib/models.js";
 import { score, train } from "./lib/model.js";
 
@@ -16,12 +16,19 @@ const passages = (path) => passagesOf(read(path), MIN_WORDS).map((text) => ({ te
 const all = samples();
 const names = topics.map((t) => t.topic);
 
-// Leave one topic out: both texts on a topic are hidden while the detector for that topic trains.
-const heldOut = (fit) =>
-  names.flatMap((t) => {
+// Leave one topic out: all texts on a topic are hidden while the detector for that topic trains.
+const fakes = imitations();
+const heldOut = (fit) => {
+  const rows = [];
+  const fooled = [];
+  for (const t of names) {
     const f = fit(all.filter((s) => s.topic !== t));
-    return all.filter((s) => s.topic === t).map((s) => ({ topic: t, ai: s.ai, z: f(s) }));
-  });
+    const go = (texts) => texts.filter((s) => s.topic === t).map((s) => ({ topic: t, ai: s.ai, z: f(s) }));
+    rows.push(...go(all));
+    fooled.push(...go(fakes));
+  }
+  return { rows, fooled };
+};
 
 // The two writers count equally here, because there is far more text by Jaap.
 const balanced = (rows) => {
@@ -47,7 +54,7 @@ const range = (xs) => {
 
 let baseline;
 const comparison = models.map(({ id, name, fit }, i) => {
-  const rows = heldOut(fit);
+  const { rows, fooled } = heldOut(fit);
   const drawn = redraw(rows);
   baseline ??= drawn;
   const right = (test) => rows.filter((r) => test(r) && r.z > 0 === r.ai).length;
@@ -62,6 +69,7 @@ const comparison = models.map(({ id, name, fit }, i) => {
     number: i + 1, id, name,
     jaapRight: right((r) => !r.ai), jaapTotal: jaap.length,
     claudeRight: right((r) => r.ai), claudeTotal: ai.length,
+    imitationRight: fooled.filter((r) => r.z > 0).length, imitationTotal: fooled.length,
     right: right(() => true), total: rows.length,
     balanced: round(balanced(rows)), range: range(drawn),
     minusCommas: range(drawn.map((v, k) => v - baseline[k])),
@@ -107,6 +115,6 @@ writeFileSync(new URL("results.json", import.meta.url), JSON.stringify(results, 
 writeFileSync(new URL("model.json", import.meta.url), JSON.stringify({ ...model, features: featureNames }) + "\n");
 
 const show = (o) => Object.values(o).map((v) => `${v.calledAI}/${v.passages}`).join(" ");
-console.table(comparison.map((m) => ({ detector: `${m.number}. ${m.name}`, jaap: `${m.jaapRight}/${m.jaapTotal}`, claude: `${m.claudeRight}/${m.claudeTotal}`, right: m.right, balanced: m.balanced, range: m.range.join(" to "), "minus commas": m.minusCommas.join(" to "), auc: m.auc, "CCC, Christmas": show(m.unseen), "rewrite": show(m.rewrite), "Alice, Emma, Moby": show(m.others), desk: m.byTopic["The desk"].jaap })));
+console.table(comparison.map((m) => ({ detector: `${m.number}. ${m.name}`, jaap: `${m.jaapRight}/${m.jaapTotal}`, claude: `${m.claudeRight}/${m.claudeTotal}`, imitations: `${m.imitationRight}/${m.imitationTotal}`, right: m.right, balanced: m.balanced, range: m.range.join(" to "), "minus commas": m.minusCommas.join(" to "), auc: m.auc, "CCC, Christmas": show(m.unseen), "rewrite": show(m.rewrite), "Alice, Emma, Moby": show(m.others), desk: m.byTopic["The desk"].jaap })));
 console.table(Object.fromEntries(versions.map((v) => [v.name, { ...Object.fromEntries(comparison.map((m) => [m.id, `${m.versions[v.id].calledAI}/${m.versions[v.id].passages}`])), "commas per 100": round(commas(paragraphsOf(versionText(v.path)).join("\n"))) }])));
 console.log(JSON.stringify(box), results.commasPer100);

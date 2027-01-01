@@ -1,0 +1,11 @@
+# Hanging from a bag
+
+If you explain paragliding to an engineer who has never seen it he will tell you that it does not work. There is no frame in the wing and there is nothing stiff in it at all except for a few plastic rods at the front. It is a bag with holes in it and you hang seven meters below it in a chair. And still on a good day this bag will carry you over a mountain range at the speed of a moped and when you are done you can stuff it in a backpack and take the bus home.
+
+The trick is in the holes. At the front of the wing there are openings and as long as you move forward the air gets pushed in there and has nowhere else to go. So the wing is basically a balloon that keeps blowing itself up. The pressure inside is tiny and comes down to something like the weight of a few sheets of paper on every square meter but it is enough to keep the shape. When the wing stops moving forward for whatever reason the balloon goes soft and you will have a few interesting seconds.
+
+Then there are the lines. A beginner wing has a few hundred meters of them and most are about as thick as a shoelace for a doll. Each one can hold somewhere around a hundred kilos. I have been told this many times and I still look up at them every now and then just to check if they are all there. The reason they are so thin is that a round string is a terrible shape to pull through the air. On a modern competition wing the lines cause about as much drag as the pilot does and the pilot is not exactly shaped like a dolphin either.
+
+So engineers have been removing lines for thirty years. If you take one away the cloth between the others has to carry more and starts to sag, so you need a better cloth or a little plastic rod and then the wing gets a bit heavier and folds in a different way when it folds. Everything in this sport is connected to everything else and most of the improvements come from someone who made it slightly worse in one place to make it better in an other. I like that because it is also how I pack my bag.
+
+How far can this go? I honestly don't know. Every ten years somebody writes that the paraglider is now pretty much finished and then the next generation glides another point better. Perhaps one day there will be a wing without any lines but I suppose at that point you are just falling next to a blanket.

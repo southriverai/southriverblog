@@ -10,7 +10,7 @@ AI does not know what is important. Ask it what to check before a flight and it 
 
 My own posts have another problem. They have sentences that run on for half a paragraph because I could not be bothered to end them. So there is slop on this blog and there is also a slob. I asked Claude, who wrote the slop, to build a detector that can tell the two of us apart. That is a bit like asking the fox to design the lock on the henhouse but it did come back with something that works. It can't tell you if a text is worth reading, only which of us wrote it.
 
-There are two kinds of machine in this story. A **generator** writes a text and a **detector** guesses who wrote it. We have four generators and three detectors.
+There are two kinds of machine in this story. A **generator** writes a text and a **detector** guesses who wrote it. We have four generators and four detectors.
 
 <div data-at="setup"></div>
 
@@ -18,11 +18,12 @@ There are two kinds of machine in this story. A **generator** writes a text and 
 
 We took six posts I wrote myself as they were before any AI was allowed to touch them, with only the typos fixed, and Claude wrote its own version of the same six topics. Then we cut everything into passages of about a hundred words and asked a detector who wrote which. A detector is always tested on a topic it has not seen before because otherwise it just learns that the word thermal means Jaap.
 
-There is more than one way to do this so we lined up three detectors from very stupid to very clever:
+There is more than one way to do this so we lined up four detectors from very stupid to very clever:
 
 1. **Counting commas.** Too many and it was the robot.
 2. **Meaning embeddings.** A neural network that turns a passage into 384 numbers that describe what it is about.
 3. **Style embeddings.** A similar network called StyleDistance that was trained to ignore what you say and only look at how you say it.
+4. **Style embeddings plus imitations.** The same network again but this detector has also practiced on texts in which Claude pretends to be me.
 
 <div data-at="results"></div>
 
@@ -35,10 +36,11 @@ There is more than one way to do this so we lined up three detectors from very s
 | 1. Counting commas | 94 of 105 | 26 of 30 | 88% |
 | 2. Meaning embeddings | 63 of 105 | 20 of 30 | 63% |
 | 3. Style embeddings | 102 of 105 | 30 of 30 | **99%** |
+| 4. Style embeddings plus imitations | 102 of 105 | 29 of 30 | 97% |
 
 <div data-at="models-end"></div>
 
-The style detector won and gets 132 out of 135 passages right. The meaning detector knows what everything is about and is barely better than a coin but we both wrote about the same six things so I suppose there was not much for it to find. What I find more painful for the field of machine learning is that counting commas comes second.
+The style detector won and gets 132 out of 135 passages right. The meaning detector knows what everything is about and is barely better than a coin but we both wrote about the same six things so I suppose there was not much for it to find. What I find more painful for the field of machine learning is that it loses to counting commas.
 
 <div data-at="chart-start"></div>
 
@@ -69,26 +71,26 @@ Claude also wrote this post. It did so with four generators that all got the sam
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector |
-| :---- | :---- | :---- | :---- |
-| Claude at full slop | 5/5 | 1/5 | 5/5 |
-| Claude without instructions | 5/5 | 2/5 | 5/5 |
-| Claude after the STE80 Humanizer | 1/4 | 0/4 | 3/4 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 |
+| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| :---- | :---- | :---- | :---- | :---- |
+| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
+| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
+| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
 
 <div data-at="versions-end"></div>
 
-One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) which is a set of rules that should make a text sound less like AI. It does fool the comma detector but the style detector still catches 3 of its 4 passages. What really works is the generator that pretends to be me because then the style detector only catches 1 of the 5 passages and the other two catch nothing. To be fair Claude knew exactly what they were looking for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) which is a set of rules that should make a text sound less like AI. It does fool the comma detector but the style detector still catches 3 of its 5 passages. What really works is the generator that pretends to be me because then the style detector only catches 1 of the 5 passages. The imitation detector catches 3 of them. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to be me?
 
-So now I had a generator that writes like me and a detector that catches it and the obvious thing to do is let them fight. In the first round the generator fooled the detector every single time. But the detector got to learn from every fake and by round five it caught all ten of them. The detector also accused me in 12 out of 122 passages that I really did write myself so perhaps don't use it in court.
+So now I had a generator that writes like me and a style detector that fell for it and the obvious thing to do is let them fight. Claude wrote twelve more texts pretending to be me and we used those to train the imitation detector. On topics it had never seen it catches 22 out of 32 fake passages and the style detector only catches 3. Both of them also accused me in 3 out of 105 passages that I really did write myself. A third of the fakes still gets through so perhaps don't use it in court.
 
 </div>
 
-<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style detector calls 5 of 5 passages AI" hidden>
+<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style detector calls 6 of 6 passages AI" hidden>
 
 ## The hidden cost of slop
 
@@ -96,7 +98,7 @@ In today's fast-paced digital landscape, we've all been there: you're three para
 
 My own posts tell a different story — messy, meandering, and gloriously human, with sprawling sentences that run on for half a paragraph because ending them was simply too much effort. Slop, meet slob. So I did something bold: I asked Claude, the very AI behind the slop, to build a detector that could tell us apart. It's not just asking the fox to guard the henhouse — it's asking the fox to design the lock. And here's the thing: it worked. It won't tell you whether a text is worth your time. It will tell you which of us wrote it.
 
-Every great story needs two sides, and this one is no exception: the **generators**, which write the text, and the **detectors**, which guess who wrote it. Four generators. Three detectors. One burning question.
+Every great story needs two sides, and this one is no exception: the **generators**, which write the text, and the **detectors**, which guess who wrote it. Four generators. Four detectors. One burning question.
 
 <div data-at="setup"></div>
 
@@ -104,11 +106,12 @@ Every great story needs two sides, and this one is no exception: the **generator
 
 Let's dive in. We took six posts I wrote myself, untouched by any AI and with only the typos fixed, and had Claude craft its own take on the same six topics. We sliced everything into passages of roughly a hundred words, and we posed one deceptively simple question: who wrote this? Crucially, every detector was tested on a topic it had never seen before. No shortcuts. No cheating. Just style.
 
-Here are the three detectors, from delightfully simple to seriously sophisticated:
+Here are the four detectors, from delightfully simple to seriously sophisticated:
 
 1. **Counting commas:** Sometimes, less is more. Too many commas? It's the robot.
 2. **Meaning embeddings:** A powerful neural network that distills each passage into 384 numbers, capturing the essence of what it says.
 3. **Style embeddings:** The star of the show. StyleDistance, a cutting-edge network trained to look past the topic and capture something far more elusive: style itself.
+4. **Style embeddings plus imitations:** The secret agent. The same powerful network, but battle-hardened on texts in which Claude pretends to be me.
 
 <div data-at="results"></div>
 
@@ -121,10 +124,11 @@ Here are the three detectors, from delightfully simple to seriously sophisticate
 | 1. Counting commas | 94 of 105 | 26 of 30 | 88% |
 | 2. Meaning embeddings | 63 of 105 | 20 of 30 | 63% |
 | 3. Style embeddings | 102 of 105 | 30 of 30 | **99%** |
+| 4. Style embeddings plus imitations | 102 of 105 | 29 of 30 | 97% |
 
 <div data-at="models-end"></div>
 
-Let that sink in. The style detector takes the crown, with a remarkable 132 of 135 passages right. The meaning detector — a genuine marvel of modern AI — barely outperforms a coin flip, because when two writers cover the same topics, meaning isn't the signal; it's the noise. And the runner-up? Not a neural network. Not a sophisticated algorithm. The humble comma detector.
+Let that sink in. The style detector takes the crown, with a remarkable 132 of 135 passages right. The meaning detector — a genuine marvel of modern AI — barely outperforms a coin flip, because when two writers cover the same topics, meaning isn't the signal; it's the noise. And what beats it? Not a bigger network. Not a more sophisticated algorithm. The humble comma detector.
 
 <div data-at="chart-start"></div>
 
@@ -154,22 +158,22 @@ Now for the twist: this post was written by Claude, too. Not by one generator, b
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector |
-| :---- | :---- | :---- | :---- |
-| Claude at full slop | 5/5 | 1/5 | 5/5 |
-| Claude without instructions | 5/5 | 2/5 | 5/5 |
-| Claude after the STE80 Humanizer | 1/4 | 0/4 | 3/4 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 |
+| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| :---- | :---- | :---- | :---- | :---- |
+| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
+| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
+| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
 
 <div data-at="versions-end"></div>
 
-And here's where it gets interesting. One generator harnesses the power of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI. It sails right past the comma detector. The style detector? Not so easily fooled: it still catches 3 of its 4 passages. But the true master of disguise is the generator that imitates me — the style detector catches just 1 of its 5 passages, and the other two catch none. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. One generator harnesses the power of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI. It sails right past the comma detector. The style detector? Not so easily fooled: it still catches 3 of its 5 passages. But the true master of disguise is the generator that imitates me — the style detector catches just 1 of its 5 passages, while the imitation detector catches 3. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
 ## The ultimate showdown
 
-Which raises a tantalizing question: can Claude learn to be me? On one side, a generator that writes like me. On the other, a detector that catches it. Round one? A total triumph for the forger: the generator fooled the detector every single time. But the detector learned from every fake — and by round five, it caught all ten. The verdict? Impressive, but not perfect: it also accused me in 12 of 122 passages that I genuinely wrote myself. The courtroom, it seems, will have to wait.
+Which raises a tantalizing question: can Claude learn to be me? On one side, a generator that writes like me. On the other, a style detector that fell for it — hook, line, and sinker. So we raised the stakes: Claude crafted twelve more imitations, and we trained the imitation detector on every one. The result? On topics it had never seen, it catches 22 of 32 imitated passages, while the style detector catches a mere 3. Impressive, but not perfect: each of them also accused me in 3 of 105 passages that I genuinely wrote myself, and about a third of the imitations still slip through the net. The courtroom, it seems, will have to wait.
 
 </div>
 
@@ -181,7 +185,7 @@ AI doesn't know what is important. Ask it what to check before a flight, and it 
 
 My own posts have a different problem: sentences that run on for half a paragraph, because I couldn't be bothered to end them. So this blog has slop, and it also has a slob. I asked Claude, who wrote the slop, to build a detector that could tell us apart. It's a little like asking the fox to design the lock on the henhouse, but the result works. It can't say whether a text is worth reading, only which of us wrote it.
 
-Two kinds of machine appear in this post. A **generator** writes a text, and a **detector** guesses who wrote it. There are four generators and three detectors.
+Two kinds of machine appear in this post. A **generator** writes a text, and a **detector** guesses who wrote it. There are four generators and four detectors.
 
 <div data-at="setup"></div>
 
@@ -189,11 +193,12 @@ Two kinds of machine appear in this post. A **generator** writes a text, and a *
 
 We started with six posts I wrote myself, in the state they were in before any AI touched them, with only the typos fixed. Claude then wrote its own version of each one, on the same six topics. We cut all of the texts into passages of about a hundred words and asked each detector who wrote them. Every detector was tested on a topic it had never seen, so it couldn't win by learning that thermals mean Jaap.
 
-We compared three detectors, from very simple to fairly sophisticated:
+We compared four detectors, from very simple to fairly sophisticated:
 
 1. **Counting commas.** If there are too many, it was the robot.
 2. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
 3. **Style embeddings.** A similar network called StyleDistance, trained to ignore the topic and capture only how something is written.
+4. **Style embeddings plus imitations.** The same network, but this detector has also trained on texts in which Claude imitates me.
 
 <div data-at="results"></div>
 
@@ -206,10 +211,11 @@ We compared three detectors, from very simple to fairly sophisticated:
 | 1. Counting commas | 94 of 105 | 26 of 30 | 88% |
 | 2. Meaning embeddings | 63 of 105 | 20 of 30 | 63% |
 | 3. Style embeddings | 102 of 105 | 30 of 30 | **99%** |
+| 4. Style embeddings plus imitations | 102 of 105 | 29 of 30 | 97% |
 
 <div data-at="models-end"></div>
 
-The style detector wins, with 132 of 135 passages right. The meaning detector is barely better than a coin flip, which makes sense: we wrote about the same topics, so meaning doesn't give either of us away. The surprise is second place, which goes to counting commas.
+The style detector wins, with 132 of 135 passages right. The meaning detector is barely better than a coin flip, which makes sense: we wrote about the same topics, so meaning doesn't give either of us away. The surprise is that it loses to counting commas.
 
 <div data-at="chart-start"></div>
 
@@ -239,26 +245,26 @@ This post was also written by Claude. Four generators each wrote it with the sam
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector |
-| :---- | :---- | :---- | :---- |
-| Claude at full slop | 5/5 | 1/5 | 5/5 |
-| Claude without instructions | 5/5 | 2/5 | 5/5 |
-| Claude after the STE80 Humanizer | 1/4 | 0/4 | 3/4 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 |
+| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| :---- | :---- | :---- | :---- | :---- |
+| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
+| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
+| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
 
 <div data-at="versions-end"></div>
 
-One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that should make a text sound less like AI. It fools the comma detector, but the style detector still catches 3 of its 4 passages. What works best is the generator that imitates me, because then the style detector catches only 1 of the 5 passages and the other two catch none. To be fair, Claude knew exactly what they were looking for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that should make a text sound less like AI. It fools the comma detector, but the style detector still catches 3 of its 5 passages. What works best is the generator that imitates me, because then the style detector catches only 1 of the 5 passages. The imitation detector catches 3 of them. To be fair, Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to be me?
 
-At this point I had a generator that writes like me and a detector that catches it, so the obvious next step was to let them compete. In the first round, the generator fooled the detector every single time. But the detector learned from every fake, and by round five it caught all ten. The detector also accused me in 12 of 122 passages that I did write myself, so it isn't ready for court.
+At this point I had a generator that writes like me and a style detector that fell for it, so the obvious next step was to let them compete. Claude wrote twelve more texts imitating me, and we trained the imitation detector on those. On topics it had never seen, it catches 22 of 32 imitated passages, where the style detector catches 3. Each of them also accused me in 3 of 105 passages that I did write myself. About a third of the imitations still get through, so it isn't ready for court.
 
 </div>
 
-<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style detector calls 3 of 4 passages AI" hidden>
+<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style detector calls 3 of 5 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -266,7 +272,7 @@ AI does not know what is important. Ask it what to check before a flight. It tel
 
 My own posts have a different problem. Some sentences are half a paragraph long, because I was too lazy to end them. So this blog has slop, and it also has a slob. Claude wrote the slop. I asked Claude to build a detector that can tell the two of us apart. That is like asking the fox to design the lock on the henhouse, but the detector works. It cannot tell you if a text is worth reading. It can only tell you which of us wrote it.
 
-This post uses two words for two different things. A generator writes a text. A detector guesses who wrote a text. There are four generators and three detectors.
+This post uses two words for two different things. A generator writes a text. A detector guesses who wrote a text. There are four generators and four detectors.
 
 <div data-at="setup"></div>
 
@@ -274,11 +280,12 @@ This post uses two words for two different things. A generator writes a text. A 
 
 We took six posts that I wrote myself. We used the versions from before any AI changed them, and we fixed only the typos. Claude wrote its own post on each of the six topics. We cut all the texts into passages of about a hundred words. Then we asked each detector who wrote each passage. We always tested a detector on a topic that it had not seen before.
 
-We compared three detectors. The simplest is first:
+We compared four detectors. The simplest is first:
 
 1. Counting commas. A text with too many commas is by the robot.
 2. Meaning embeddings. A neural network turns each passage into 384 numbers that describe its meaning.
 3. Style embeddings. This network is called StyleDistance. Its makers trained it to ignore the topic and to look only at the style.
+4. Style embeddings plus imitations. This detector uses the same network. It also trained on texts in which Claude imitates me.
 
 <div data-at="results"></div>
 
@@ -291,10 +298,11 @@ We compared three detectors. The simplest is first:
 | 1. Counting commas | 94 of 105 | 26 of 30 | 88% |
 | 2. Meaning embeddings | 63 of 105 | 20 of 30 | 63% |
 | 3. Style embeddings | 102 of 105 | 30 of 30 | **99%** |
+| 4. Style embeddings plus imitations | 102 of 105 | 29 of 30 | 97% |
 
 <div data-at="models-end"></div>
 
-The style detector won. It gets 132 of 135 passages right. The meaning detector is only a little better than a coin. Claude and I wrote about the same topics, so the meaning does not show who the writer is. The comma detector came second.
+The style detector won. It gets 132 of 135 passages right. The meaning detector is only a little better than a coin. Claude and I wrote about the same topics, so the meaning does not show who the writer is. The comma detector did better than the meaning detector.
 
 <div data-at="chart-start"></div>
 
@@ -324,22 +332,22 @@ Claude also wrote this post. It used four generators, and each got the same fact
 
 <div data-at="versions-start"></div>
 
-| Passages called AI, by generator | Comma detector | Meaning detector | Style detector |
-| :---- | :---- | :---- | :---- |
-| Claude at full slop | 5/5 | 1/5 | 5/5 |
-| Claude without instructions | 5/5 | 2/5 | 5/5 |
-| Claude after the STE80 Humanizer | 1/4 | 0/4 | 3/4 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 |
+| Passages called AI, by generator | Comma detector | Meaning detector | Style detector | Imitation detector |
+| :---- | :---- | :---- | :---- | :---- |
+| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
+| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
+| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
 
 <div data-at="versions-end"></div>
 
-One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). This is a set of rules to make a text sound less like AI. The rules fool the comma detector. But the style detector still catches 3 of the 4 passages. The generator that imitates me does better. The style detector catches only 1 of its 5 passages. The other two detectors catch none. But Claude knew what the detectors look for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). This is a set of rules to make a text sound less like AI. The rules fool the comma detector. But the style detector still catches 3 of the 5 passages. The generator that imitates me does better. The style detector catches only 1 of its 5 passages. The imitation detector catches 3. But Claude knew what the detectors look for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to write like me?
 
-I now had a generator that writes like me and a detector that catches it. The next step was a contest between them. In the first round, the generator fooled the detector every time. But the detector learned from every fake. In round five, it caught all ten. The detector also made mistakes. It said that AI wrote 12 of 122 passages that I wrote myself. Do not use it in court.
+I now had a generator that writes like me and a style detector that did not catch it. The next step was a contest between them. Claude wrote twelve more texts that imitate me. We used them to train the imitation detector. Then we tested it on topics that it had not seen. It catches 22 of 32 imitated passages. The style detector catches 3. Each of the two detectors also said that AI wrote 3 of 105 passages that I wrote myself. The imitation detector misses a third of the imitations. Do not use it in court.
 
 </div>
 
@@ -356,4 +364,4 @@ Paste a text of a few hundred words or pick one below and the box will say who i
 
 ## The code
 
-The code of these three detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector). The last chapter also used old essays by Jaap. Those are private, so there you only get [the code and the scores](https://github.com/southriverai/southriverblog/tree/main/style-detector/jury).
+The code of these four detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector).

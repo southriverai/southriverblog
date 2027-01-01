@@ -1,14 +1,12 @@
 # The match and the jury
 
-The work behind the post's final chapter, "Can Claude learn to be me?". Claude wrote passages in Jaap's
+An earlier version of the post's final chapter was about this work. The post now tells of the imitation
+detector instead (see `../README.md`). Claude wrote passages in Jaap's
 voice, saw its scores and rewrote what got caught, while the detector was trained again after each round.
 
 Both sides also learned from old essays out of Jaap's own archive. Those are private, so neither the
 essays nor the passages are here, and you can't repeat the numbers below. The code runs on any passages
 in the format that `jury.py` describes.
-
-The post only tells the first match, and how often the style detector alone accused Jaap after both matches
-(12 of 122).
 
 ## First match
 
