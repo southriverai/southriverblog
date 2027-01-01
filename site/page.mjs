@@ -92,7 +92,7 @@ export const loginPage = ({ next, error = "", code = "", min, setup }) =>
     body: `<form class="login" method="post" action="/login">
 <h1>Log in</h1>
 <p id="setup-hint" hidden>Choose a password for editing your blog, at least ${min} characters. Your browser can remember it.</p>
-<input type="hidden" name="next" value="${escapeHtml(next)}"><input type="hidden" name="code" value="${escapeHtml(code)}">
+<input type="hidden" name="next" value="${escapeHtml(next)}"><input type="hidden" name="code" value="${escapeHtml(code)}"><input type="hidden" name="link">
 <input type="text" name="username" value="jaap" autocomplete="username" hidden>
 <label for="password">Password</label>
 <input id="password" name="password" type="password" autocomplete="current-password" required>
@@ -108,6 +108,12 @@ if (${setup} && form.code.value) {
   document.getElementById("setup-hint").hidden = false;
   form.password.autocomplete = "new-password";
   form.password.minLength = ${min};
+}
+// With /login#link=<code> there is only the button. Opening the page alone, as link previews do, doesn't use the link up.
+const link = location.hash.match(/^#link=([\\w-]+)$/)?.[1];
+if (link) {
+  form.link.value = link;
+  form.password.disabled = form.password.hidden = form.querySelector("label").hidden = true;
 }
 form.onsubmit = () => { form.querySelector("button").disabled = true; };
 onpageshow = () => { form.querySelector("button").disabled = false; };
