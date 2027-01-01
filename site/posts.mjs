@@ -21,9 +21,11 @@ export const textId = (body) => createHash("sha256").update(body).digest("hex").
 
 const IMAGE_TYPES = { png: "image/png", jpg: "image/jpeg", svg: "image/svg+xml" };
 
+const imageType = (name) => IMAGE_TYPES[name.match(/^[\w-]+\.([a-z]+)$/)?.[1]];
+
 /** {bytes, type} of an image in images/<slug>/, or nothing. */
 export function readImage(slug, name) {
-  const type = IMAGE_TYPES[name.match(/^[\w-]+\.([a-z]+)$/)?.[1]];
+  const type = imageType(name);
   const file = new URL(`../images/${slug}/${name}`, import.meta.url);
   return type && existsSync(file) ? { bytes: readFileSync(file), type } : undefined;
 }
@@ -59,6 +61,13 @@ export function createPosts({ store, files = readFiles() }) {
 
     /** The post as it was first written, without edits. Asks the store only for a name that is not here. */
     original: async (slug) => files.find((p) => p.slug === slug) ?? (await drafts()).list.find((p) => p.slug === slug),
+
+    /** {bytes, type} of an image of a draft in the store, or nothing. They are kept there as base64 text. */
+    async draftImage(slug, name) {
+      const type = imageType(name);
+      const file = type && (await store.read(`draft-images/${slug}/${name}`));
+      return file ? { bytes: Buffer.from(file.text, "base64"), type } : undefined;
+    },
 
     /** Keeps a new draft, away from this repository. Returns {slug} or {error, status}. */
     async addDraft(body) {
