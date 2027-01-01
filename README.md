@@ -21,7 +21,7 @@ npm run dev
 is live immediately. "Versions" shows every text the post had before, and can make one live again.
 
 The edits are in a private Vercel Blob store: `edits.json` has the live text of each edited post,
-`history/` every text that was replaced, and `login.json` the hash of the password. For a new password,
+`history/` every text that was replaced, `drafts.json` the drafts, and `login.json` the hash of the password. For a new password,
 see `site/auth.mjs`.
 
 ## Change a post in this repository
@@ -36,13 +36,20 @@ files and sets it. For the slop post, also put them in its sources in `style-det
    an existing post, change its `updated_at`.
 3. Run `npm run build` and check the result.
 
-A post with `"draft": true` in the manifest is there only for Jaap, at its own address after logging in. It is not on the
-home page, and visitors get a 404 for it and for its images in `images/<its name>/`. Put that folder in `_config.yml` too, or
-the old GitHub Pages address shows the images. To let
-somebody read a draft without logging in, make a long random key, put its SHA-256 hash in the manifest as `link`, and send
-them `/posts/<name>?key=<key>`; take `link` out to stop that. Never commit the key itself. Everybody can still read a draft in this repository, which is public. To
-publish it, take `draft` out and set its dates. Jaap's edits to a draft count on the blog, also after publishing, but
-`npm run pull` brings them here only once it is published.
+## Drafts
+
+**Drafts don't go in this repository.** It is public, and so are its history and pull requests. Log in and go to
+https://blog.southriverai.com/drafts, or press "Drafts" above any post, to paste a new one or open the ones there are. They are in
+`drafts.json` in the private Blob store. A draft is there only for Jaap, at its own address after logging in, and can be edited
+like any post. It is not on the home page, and visitors get a 404. Keep its title and name out of commit messages and pull requests too.
+
+To publish a draft, add it here as a new post with the same name. Jaap's edits to it count from then on as well, and
+`npm run pull` brings them here once it is live.
+
+A draft that doesn't have to be secret can be in this repository, with `"draft": true` in the manifest. Visitors get a 404 for it
+and for its images in `images/<its name>/`. Put that folder in `_config.yml` too, or the old GitHub Pages address shows the images. To
+let somebody read it without logging in, make a long random key, put its SHA-256 hash in the manifest as `link`, and send
+them `/posts/<name>?key=<key>`; take `link` out to stop that. Never commit the key itself. To publish it, take `draft` out and set its dates.
 
 A formula that cannot be rendered, a missing image, or a post that is not in `manifest.json` stops
 the build.

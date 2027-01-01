@@ -6,6 +6,8 @@
   width: 100%; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 6px;
   background: var(--bg); color: var(--text); font: inherit; font-size: max(16px, 1em);
 }
+.login.new-draft { max-width: none; margin-top: 32px; }
+.new-draft textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid var(--muted); border-radius: 6px; font: inherit; background: var(--bg); color: var(--text); }
 .login button { margin-top: 16px; }
 .login button, .edit-block button, .edit-strip button {
   min-height: 40px; padding: 6px 14px; border: 1px solid var(--muted); border-radius: 6px;

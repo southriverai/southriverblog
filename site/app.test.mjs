@@ -214,3 +214,33 @@ test("a draft's link opens that post and its images, and nothing else", async ()
   for (const path of [`/posts/${slug}`, `/posts/${slug}?key=`, `/posts/${slug}?key=wrong`, `${image}?key=wrong`, `/posts/${slug}.md?key=key`, "/posts/other?key=key", "/posts/other?key="]) assert.equal((await get(path)).status, 404, path);
   assert.equal((await get(`/edit/${slug}?key=key`)).status, 401);
 });
+
+test("a draft kept in the store is there only for Jaap, who can add and edit it", async () => {
+  const text = "# My hidden idea\n\nSecret words.";
+  const add = (cookie, text) => send("/drafts", String(new URLSearchParams({ text })), { cookie });
+  assert.equal((await add("", text)).headers.get("location"), "/login?next=/drafts");
+  assert.equal((await get("/drafts")).headers.get("location"), "/login?next=/drafts");
+  const cookie = await enter();
+  const path = "/posts/my-hidden-idea";
+  assert.equal((await add(cookie, text)).headers.get("location"), path);
+  assert.equal((await add(cookie, text)).status, 409);
+  assert.equal((await add(cookie, "No title")).status, 400);
+  for (const address of [path, `${path}.md`, `${path}?key=`]) {
+    const response = await get(address);
+    assert.equal(response.status, 404, address);
+    assert.equal(await response.text(), await (await get("/posts/nothing")).text());
+  }
+  for (const name of ["my-hidden-idea", "nothing"]) assert.equal((await get(`/edit/${name}`)).status, 401);
+  for (const c of ["", cookie]) assert.doesNotMatch(await (await get("/", c)).text(), /hidden/);
+  assert.match(await (await get("/drafts", cookie)).text(), /href="\/posts\/my-hidden-idea">My hidden idea</);
+  const page = await get(path, cookie);
+  assert.match(await page.text(), /Draft, not public[^]*Secret words/);
+  assert.equal(page.headers.get("cache-control"), "no-store");
+  const { id } = await (await get("/edit/my-hidden-idea", cookie)).json();
+  assert.equal((await send("/edit/my-hidden-idea", { id, block: 1, text: "Better words." }, { cookie })).status, 200);
+  assert.match(await (await get(path, cookie)).text(), /Better words/);
+  // Published: a file with the same name, and the edit still counts.
+  files.push({ ...post, slug: "my-hidden-idea", body: text });
+  assert.match(await (await get(path)).text(), /Better words/);
+  assert.equal((await (await get("/")).text()).match(/my-hidden-idea/g).length, 1);
+});

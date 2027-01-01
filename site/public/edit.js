@@ -48,6 +48,7 @@ function showStrip(text = "Click text to edit it", ...buttons) {
     el("span", {}, text),
     ...buttons,
     button("Versions", showVersions),
+    button("Drafts", () => location.assign("/drafts")),
     el("form", { method: "post", action: "/logout" }, el("button", {}, "Log out")),
   );
 }
