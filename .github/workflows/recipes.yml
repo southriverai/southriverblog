@@ -12,7 +12,7 @@ on:
         description: Which way of writing
         type: choice
         default: all
-        options: [all, full-slop, jaap, plain, humanizer, no-commas]
+        options: [all, full-slop, jaap, plain, humanizer]
 permissions:
   contents: read
 concurrency: recipes

@@ -11,7 +11,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { prompt } from "./recipes/prompt.mjs";
 import { ask, nextNumber, waysFor, writeSet } from "./recipes/run.mjs";
-import { noCommas } from "./recipes/code.mjs";
 import { score, train } from "./lib/model.js";
 
 test("every feature has a name and a number", () => {
@@ -73,22 +72,18 @@ test("comma counting separates the two writers on a topic it has not seen", () =
   const held = all.filter((s) => s.topic === "Economist");
   assert.ok(held.filter((s) => f(s) > 0 === s.ai).length >= held.length - 2);
 });
-test("taking out the commas leaves links, numbers and marks alone", () => {
-  const text = "# A, b\n\nIt flew high, low, and [far, far](http://x.y/a,b), which were 2,000 meters. It was nice.\n\n{{at:x}}\n";
-  assert.equal(noCommas(text), "# A, b\n\nIt flew high and low and [far far](http://x.y/a,b) which were 2,000 meters. It was nice.\n\n{{at:x}}\n");
-});
 const fakeClient = (answer, seen = []) => ({ messages: { stream: (request) => (seen.push(request), { finalMessage: async () => answer(request) }) } });
 const answered = (text) => ({ model: "m-1", stop_reason: "end_turn", content: [{ type: "thinking", thinking: "" }, { type: "text", text }], usage: { input_tokens: 10, output_tokens: 5 } });
 test("a recipe run sends only the prompt, and saves the text with its settings", async () => {
   const seen = [];
   const folder = mkdtempSync(path.join(tmpdir(), "runs-"));
   const notes = "- a note";
-  const used = await writeSet(fakeClient(() => answered("It flew high, low, and far."), seen), { ways: ["plain", "jaap", "no-commas"], notes, name: "n", number: nextNumber(folder, "n"), model: "m", effort: "medium", folder });
+  const used = await writeSet(fakeClient(() => answered("It flew high, low, and far."), seen), { ways: ["plain", "jaap"], notes, name: "n", number: nextNumber(folder, "n"), model: "m", effort: "medium", folder });
   assert.deepEqual(seen.map((r) => r.messages), ["plain", "jaap"].map((w) => [{ role: "user", content: prompt(w, notes) }]));
   for (const r of seen) assert.deepEqual(Object.keys(r).sort(), ["max_tokens", "messages", "model", "output_config"]);
   assert.deepEqual(used, { input_tokens: 20, output_tokens: 10 });
-  assert.deepEqual(readdirSync(folder).sort(), ["jaap", "no-commas", "plain"]);
-  assert.equal(readFileSync(path.join(folder, "no-commas/n-1.md"), "utf8"), "It flew high and low and far.\n");
+  assert.deepEqual(readdirSync(folder).sort(), ["jaap", "plain"]);
+  assert.equal(readFileSync(path.join(folder, "plain/n-1.md"), "utf8"), "It flew high, low, and far.\n");
   assert.equal(JSON.parse(readFileSync(path.join(folder, "plain/n-1.json"), "utf8")).served_by, "m-1");
   assert.equal(nextNumber(folder, "n"), 2);
   assert.deepEqual(waysFor("humanizer"), ["plain", "humanizer"]);

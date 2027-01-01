@@ -14,7 +14,6 @@ export const versions = [
   ["full-slop", "Claude at full slop"],
   ["plain", "Claude without instructions"],
   ["humanizer", "Claude after the STE80 Humanizer"],
-  ["no-commas", "Claude with the commas taken out"],
   ["jaap", "Claude pretending to be Jaap"],
 ].map(([id, name]) => ({ id, name, path: `../versions/${id}.md` }))
   .filter((v) => existsSync(new URL(v.path, DATA)));

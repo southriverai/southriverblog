@@ -29,25 +29,18 @@ First person: Jaap. "We" is Jaap and Claude.
 {{chart}}
 - commas per hundred words: Jaap about two, Claude almost six
 - comma before *and* / *or*: Claude ten times as often
-{{at:outside}}
-4. Outside the test
-- six topics is little evidence, so two posts no model trained on
-- [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md), by Claude: style network catches 32 of 43 passages, comma counter 38
-- [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas), by Claude trying to sound like Jaap: style network catches 5 of 13
-- so the best model is easy to fool with a disguise
-- tools exist that make text sound less like AI; CCC post rewritten with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer); no help: style network 35 of 43 before, 36 of 45 after
 {{at:caution}}
-5. Caution
+4. Caution
 - models know two writers and always pick one
 - opening chapters of *Alice in Wonderland*: comma counter calls every passage AI; Lewis Carroll died in 1898, decent alibi
 - other AI detectors probably have the same problem: they look for a style, and some human writes that way
 {{at:versions}}
-6. Five versions of this post
-- Claude wrote this post too, five times, same facts; switch with the bar at the bottom
+5. Four versions of this post
+- Claude wrote this post too, four times, same facts; switch with the bar at the bottom
 - lead-in to a table: passages of each version the models call AI
 {{versions}}
 {{at:match}}
-7. Can Claude learn to be Jaap
+6. Can Claude learn to be Jaap
 - a machine that writes like Jaap and one that catches it: let them compete
 - round one: Claude fooled the detector every time
 - detector learned from every fake; by round five it caught all ten

@@ -30,14 +30,6 @@ The style network wins, with 132 of 135 passages right. The meaning network is b
 
 I use about two commas per hundred words, and Claude uses almost six. It's especially fond of a comma right before *and* or *or*, which it uses ten times as often as I do.
 
-{{at:outside}}
-
-## Outside the lab
-
-Six topics isn't much evidence, so we also tried two posts that no model had trained on. [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) was written by Claude. The style network catches 32 of its 43 passages, and the comma counter catches 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude, but there it was trying to sound like me, and the style network catches only 5 of 13. The best model in the lab turns out to be easy to fool with a disguise.
-
-There are also tools that promise to make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), and it didn't help: the style network caught 35 of 43 passages before the rewrite and 36 of 45 after it.
-
 {{at:caution}}
 
 ## A word of caution
@@ -48,13 +40,13 @@ Other AI detectors probably share this problem. They recognize a style, and some
 
 {{at:versions}}
 
-## Five versions of this post
+## Four versions of this post
 
-This post was also written by Claude. It was written five times, with the same facts, and you can flip between the versions with the bar at the bottom. Here's how many passages of each version the models call AI:
+This post was also written by Claude. It was written four times, with the same facts, and you can flip between the versions with the bar at the bottom. Here's how many passages of each version the models call AI:
 
 {{versions}}
 
-This time the humanizer did help: the style network catches only 2 of its 5 passages. Taking out the commas works about as well. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
+The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules that should make a text sound less like AI. It fools the comma counter, but the style network still catches 3 of its 4 passages. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
 
 {{at:match}}
 
