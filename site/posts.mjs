@@ -1,6 +1,6 @@
 // The posts: the files in post_markdown/, with Jaap's edits from the blog itself on top.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { renderPost } from "./render.mjs";
 
 const folder = new URL("../post_markdown/", import.meta.url);
@@ -18,6 +18,15 @@ export function readFiles() {
 
 /** Names a text by its content, to notice when it has changed. */
 export const textId = (body) => createHash("sha256").update(body).digest("hex").slice(0, 16);
+
+const IMAGE_TYPES = { png: "image/png", jpg: "image/jpeg", svg: "image/svg+xml" };
+
+/** {bytes, type} of an image in images/<slug>/, or nothing. */
+export function readImage(slug, name) {
+  const type = IMAGE_TYPES[name.match(/^[\w-]+\.([a-z]+)$/)?.[1]];
+  const file = new URL(`../images/${slug}/${name}`, import.meta.url);
+  return type && existsSync(file) ? { bytes: readFileSync(file), type } : undefined;
+}
 
 export function createPosts({ store, files = readFiles() }) {
   // edits.json: {slug: {id, body}}. A file here takes over from an edit only when the manifest says that it
