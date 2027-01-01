@@ -54,14 +54,10 @@ Now for the twist: this post was written by Claude, too. Not once, but five time
 
 {{versions}}
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 6 passages. Taking out the commas? Nearly as effective. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. Taking out the commas? Nearly as effective. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 {{at:match}}
 
 ## The ultimate showdown
 
-Which raises a tantalizing question: can Claude learn to be me? On one side, a machine that writes like me. On the other, a machine that catches it. The stage was set for an epic duel, inspired by a powerful machine learning idea known as a GAN. In a real GAN, both sides learn. Here, Claude could only study its scores and try again, while the detector was retrained on every fake after every round. Both sides also received a treasure trove of my old essays — which will remain private, because some of them are, frankly, terrible.
-
-Each round, Claude crafted ten passages. Round one? A total triumph for the forger: the detector, which had never seen Claude imitate anyone, caught none of them. Undeterred, the detector learned. Claude tried being boring. It tried being chatty. It even tried typos. But by round five, all ten were caught — and rewriting them changed nothing.
-
-Then came the final exam: twelve brand-new passages, no scores, and a jury of four models — the style network, joined by three newcomers that aren't in the list above. The verdict? All twelve, caught. But no jury is perfect: it also accused me in 7 of 122 passages that I genuinely wrote myself. And because it has only ever trained against one forger, a different impostor might still slip through. The journey, it seems, is only just beginning.
+Which raises a tantalizing question: can Claude learn to be me? On one side, a machine that writes like me. On the other, a machine that catches it. Round one? A total triumph for the forger: Claude fooled the detector every single time. But the detector learned from every fake — and by round five, it caught all ten. The verdict? Impressive, but not perfect: it also accused me in 12 of 122 passages that I genuinely wrote myself. The courtroom, it seems, will have to wait.

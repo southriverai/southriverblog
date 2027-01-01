@@ -86,8 +86,8 @@ in the notes. This is one subject and one model. `full-slop.md` and `humanizer.m
 
 ## The match and the jury
 
-In the last chapter Claude tries to beat the detector, and the detector becomes a jury of four models. The
-code and the scores are in [`jury/`](jury/README.md).
+In the last chapter Claude tries to beat the style detector. The post tells it in one paragraph. The full story,
+with a second match and a jury of four models, is in [`jury/`](jury/README.md).
 
 ## The texts
 

@@ -7,6 +7,9 @@ Both sides also learned from old essays out of Jaap's own archive. Those are pri
 essays nor the passages are here, and you can't repeat the numbers below. The code runs on any passages
 in the format that `jury.py` describes.
 
+The post only tells the first match, and how often style embeddings alone accused Jaap after both matches
+(12 of 122).
+
 ## First match
 
 The detector is model 6 of `../lib/models.js`. Before round 1 it knew Claude's ordinary texts only. From

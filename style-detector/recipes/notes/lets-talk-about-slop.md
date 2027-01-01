@@ -48,11 +48,7 @@ First person: Jaap. "We" is Jaap and Claude.
 {{versions}}
 {{at:match}}
 7. Can Claude learn to be Jaap
-- a machine that writes like Jaap and one that catches it: let them compete; idea from machine learning called a GAN
-- in a real GAN both sides learn; here Claude only saw its scores and tried again, detector retrained on all fakes after every round
-- both got a pile of Jaap's old essays; private, because some are terrible
-- ten passages per round; round one: none caught, detector had never seen Claude imitate anyone
-- Claude tried boring, chatty, typos; by round five all ten caught, rewriting didn't help
-- final exam: jury of four models (style network plus three not in the list), twelve new passages, no scores shown; all twelve caught
-- jury also accused Jaap in 7 of 122 passages Jaap did write
-- only practiced on one forger; someone else might get through
+- a machine that writes like Jaap and one that catches it: let them compete
+- round one: Claude fooled the detector every time
+- detector learned from every fake; by round five it caught all ten
+- it also accused Jaap in 12 of 122 passages Jaap did write, so not ready for court
