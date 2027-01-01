@@ -7,12 +7,12 @@ Both sides also learned from old essays out of Jaap's own archive. Those are pri
 essays nor the passages are here, and you can't repeat the numbers below. The code runs on any passages
 in the format that `jury.py` describes.
 
-The post only tells the first match, and how often style embeddings alone accused Jaap after both matches
+The post only tells the first match, and how often the style detector alone accused Jaap after both matches
 (12 of 122).
 
 ## First match
 
-The detector is model 6 of `../lib/models.js`. Before round 1 it knew Claude's ordinary texts only. From
+The generator is Claude imitating Jaap. The detector is number 6 of `../lib/models.js`. Before round 1 it knew Claude's ordinary texts only. From
 round 2 on it trained on the imitations of all earlier rounds instead. Ten imitations a round:
 
 | Round | Caught, first try | Caught, after rewriting |
@@ -33,7 +33,7 @@ The exam was twelve new imitations without any feedback:
 
 ## Second match
 
-`jury.py` averages four models: style embeddings, the 174 grammar numbers, runs of three characters, and
+`jury.py` averages four detectors: style embeddings, the 174 grammar numbers, runs of three characters, and
 12 numbers on how predictable the words are to a small language model (`predictability.py`). Claude got two
 more rounds, then a second exam. Every passage by Jaap was judged by a detector that never saw the text it
 came from.
@@ -45,7 +45,7 @@ came from.
 
 ## What this doesn't show
 
-The jury trained on texts that still had their typos. It has no measure for typos, but one of its four models
+The jury trained on texts that still had their typos. It has no measure for typos, but one of its four detectors
 measures how predictable the words are, and a typo makes a word less predictable. So typos may have helped it
 recognise Jaap a little. We have not run it again without them.
 

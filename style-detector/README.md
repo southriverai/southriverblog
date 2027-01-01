@@ -3,17 +3,20 @@
 Tells Jaap's writing from Claude's, passage by passage. This is the work behind the post
 [Let's talk about slop](https://blog.southriverai.com/posts/lets-talk-about-slop).
 
-Six models do the same job, simplest first (`lib/models.js`). The post shows only three of them, numbered
+A **generator** writes a text and a **detector** guesses who wrote it. There are four generators (`recipes/`)
+and six detectors. "Language model" here only means the AI that a generator runs on.
+
+Six detectors do the same job, simplest first (`lib/models.js`). The post shows only three of them, numbered
 1 to 3: counting commas, meaning embeddings and style embeddings (`SHOWN` in `lib/post.js`). The numbers
 below are those of all six. They know two writers only, so for text
-by anyone else the answer means nothing: the comma counter calls all of *Alice in Wonderland* AI.
+by anyone else the answer means nothing: the comma detector calls all of *Alice in Wonderland* AI.
 
 ## Results
 
 Tested on topics hidden during training, in passages of about 100 words. "Average" counts both writers
 equally. The range redraws the six topics at random 2,000 times.
 
-| Model | Jaap right (105) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) |
+| Detector | Jaap right (105) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1. Counting commas | 94 | 26 | 88% | 84 to 93% | 38 | 8 |
 | 2. Burrows's Delta | 78 | 24 | 77% | 71 to 86% | 38 | 11 |
@@ -23,19 +26,19 @@ equally. The range redraws the six topics at random 2,000 times.
 | 6. Style embeddings (StyleDistance) | 102 | 30 | 99% | 98 to 100% | 32 | 5 |
 
 "CCC wings are dumb" and "The speed to fly at Christmas" were written by Claude, the second one in
-Jaap's voice. No model trained on them. Against the comma counter, only model 6 is clearly better and
-only model 5 clearly worse. Everything is in `results.json`.
+Jaap's voice. No detector trained on them. Against the comma detector, only detector 6 is clearly better and
+only detector 5 clearly worse. Everything is in `results.json`.
 
-Models 3 to 6 are logistic regressions on different numbers. How strongly each one is held back is
-chosen inside the training topics. Model 3 is the one in the box in the post, because it runs in a
+Detectors 3 to 6 are logistic regressions on different numbers. How strongly each one is held back is
+chosen inside the training topics. Detector 3 is the one in the box in the post, because it runs in a
 browser and can say why.
 
 ## The versions of the post
 
-`versions/` has the post in four settings with the same facts, from full slop to Claude pretending to be Jaap.
+`versions/` has the post by four generators with the same facts, from full slop to Claude pretending to be Jaap.
 `{{...}}` marks the tables and chart they share. The humanizer version follows the rules of the
 [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) (MIT), applied to the plain version.
-Claude knew what the models look for when it wrote all four.
+Claude knew what the detectors look for when it wrote all four.
 
 `node build-post.mjs` puts all of them in one markdown post, each in its own `<div class="version">`.
 The default one comes first and the others are hidden. `page/versions.js` adds the bar at the bottom of
@@ -51,21 +54,20 @@ scores and the table at the next `evaluate.mjs` (after `embed.py`).
 
 Every version is written whole, in one voice. To change a fact or a chapter, change it in all of them.
 
-## Recipes: writing a version again
+## Generators: writing a version again
 
 The versions in the post were written by Claude in conversation, so they can't be made again exactly.
-`recipes/` has each way of writing as a fixed recipe that also works on other subjects:
+`recipes/` has each generator as a fixed recipe that also works on other subjects:
 
-| Way of writing | Starts from | Made by |
+| Generator | Starts from | Made by |
 | --- | --- | --- |
-| Without instructions | notes | a model with `plain.md` |
-| Full slop | notes | a model with `full-slop.md` |
-| STE80 Humanizer | the text without instructions | a model with `humanizer.md` and a fixed version of its rules |
-| Pretending to be Jaap | notes | a model with `jaap.md` and three of his posts |
+| Without instructions | notes | a language model with `plain.md` |
+| Full slop | notes | a language model with `full-slop.md` |
+| STE80 Humanizer | the text without instructions | a language model with `humanizer.md` and a fixed version of its rules |
+| Pretending to be Jaap | notes | a language model with `jaap.md` and three of his posts |
 
-A model never writes the same words twice, so the question is how much the scores move. One command runs
-all four in the right order, scores every text with the three
-detectors of the post and prints one table:
+A generator never writes the same words twice, so the question is how much its scores move. One command runs
+all four in the right order, scores every text with the three detectors of the post and prints one table:
 
 ```bash
 cd style-detector && npm install
@@ -76,10 +78,10 @@ node recipes/run.mjs --runs 5 --only jaap
 node recipes/run.mjs --notes my-notes.md
 ```
 
-The model gets the recipe and nothing else: no system prompt, no tools, no earlier messages. Every text is
-saved in `recipes/runs/` with a `.json` that holds the model, the settings and a fingerprint of the prompt.
-Temperature and seed are not settings of this model, and it decides itself how long it thinks. The maker can
-still change what runs behind the same model name.
+The language model gets the recipe and nothing else: no system prompt, no tools, no earlier messages. Every text is
+saved in `recipes/runs/` with a `.json` that holds the language model, the settings and a fingerprint of the prompt.
+Temperature and seed are not settings of this language model, and it decides itself how long it thinks. The maker can
+still change what runs behind the same name.
 
 Scoring needs Python 3. The first time, the script downloads the two embedding models (about 330 MB) into
 `.cache/` and checks that they are the ones used here.
@@ -95,7 +97,7 @@ outside that setup can repeat it. We can't see whether those instructions includ
 they did, that helped the runs pretending to be Jaap and coloured the ones without instructions. The notes and
 Jaap's posts in the prompt also still had typos then. Passages called AI:
 
-| Recipe | Commas | Meaning | Style | Commas per 100 words |
+| Generator | Comma detector | Meaning detector | Style detector | Commas per 100 words |
 | --- | --- | --- | --- | --- |
 | Without instructions | 5/6, 4/7, 3/6 | 1/6, 1/7, 1/6 | 5/6, 3/7, 4/6 | 5.3, 4.4, 4.5 |
 | Pretending to be Jaap | 0/7, 0/7, 0/7 | 1/7, 1/7, 1/7 | 0/7, 0/7, 0/7 | 0, 0.2, 0 |
@@ -103,12 +105,12 @@ Jaap's posts in the prompt also still had typos then. Passages called AI:
 Scored with the detectors of that day. In this test pretending to be Jaap repeated well, and without
 instructions moved by a few passages, because nothing in it fixes
 the style. All six runs kept every number, link and mark. The ones as Jaap sometimes add a joke that is not
-in the notes. This is one subject and one model. `full-slop.md` and `humanizer.md` have not been run yet.
+in the notes. This is one subject and one language model. `full-slop.md` and `humanizer.md` have not been run yet.
 
 ## The match and the jury
 
 In the last chapter Claude tries to beat the style detector. The post tells it in one paragraph. The full story,
-with a second match and a jury of four models, is in [`jury/`](jury/README.md).
+with a second match and a jury of four detectors, is in [`jury/`](jury/README.md).
 
 ## The texts
 

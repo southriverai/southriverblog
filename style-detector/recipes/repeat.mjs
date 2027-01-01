@@ -1,5 +1,5 @@
 // One table with the scores of every text in runs/<recipe>/, so you can see how much they move between
-// runs of the same recipe. run.mjs calls this. In a GitHub workflow the table also goes in the summary.
+// runs of the same generator. run.mjs calls this. In a GitHub workflow the table also goes in the summary.
 import { appendFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { MIN_WORDS, samples, versionText } from "../lib/corpus.js";
 import { paragraphsOf, passagesOf, wordsOf } from "../lib/features.js";
@@ -15,11 +15,11 @@ const rows = readdirSync(RUNS, { withFileTypes: true }).filter((d) => d.isDirect
     const prose = paragraphsOf(text).join("\n");
     const about = new URL(`${recipe}/${f.replace(/md$/, "json")}`, RUNS);
     return {
-      recipe, run: f.replace(".md", ""),
+      generator: recipe, run: f.replace(".md", ""),
       made_by: existsSync(about) ? (({ served_by, made_by }) => served_by ?? made_by)(JSON.parse(readFileSync(about, "utf8"))) : "",
       words: wordsOf(prose).length,
       "commas per 100": commas(prose).toFixed(1),
-      ...Object.fromEntries(shown.map((m) => [m.id, `${passages.filter((t) => m.score({ text: t }) > 0).length}/${passages.length}`])),
+      ...Object.fromEntries(shown.map((m) => [`${m.id.replace("commas", "comma")} detector`, `${passages.filter((t) => m.score({ text: t }) > 0).length}/${passages.length}`])),
     };
   }));
 console.table(rows);

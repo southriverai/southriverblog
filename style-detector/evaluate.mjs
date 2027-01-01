@@ -1,4 +1,4 @@
-// Compares the detectors on posts they were not trained on, then trains model 3 for the box in the
+// Compares the detectors on posts they were not trained on, then trains detector 3 for the box in the
 // post. Writes results.json and model.json.
 import { readdirSync, writeFileSync } from "node:fs";
 import { featureNames, paragraphsOf, passagesOf } from "./lib/features.js";
@@ -16,7 +16,7 @@ const passages = (path) => passagesOf(read(path), MIN_WORDS).map((text) => ({ te
 const all = samples();
 const names = topics.map((t) => t.topic);
 
-// Leave one topic out: both texts on a topic are hidden while the model for that topic trains.
+// Leave one topic out: both texts on a topic are hidden while the detector for that topic trains.
 const heldOut = (fit) =>
   names.flatMap((t) => {
     const f = fit(all.filter((s) => s.topic !== t));
@@ -74,7 +74,7 @@ const comparison = models.map(({ id, name, fit }, i) => {
   };
 });
 
-// Model 3 in detail: it is the one in the box, and the one whose reasons can be read.
+// Detector 3 in detail: it is the one in the box, and the one whose reasons can be read.
 const grammar = models.find((m) => m.id === "grammar");
 const { l2 } = grammar.fit(all);
 const model = train(all, { l2 });
@@ -107,6 +107,6 @@ writeFileSync(new URL("results.json", import.meta.url), JSON.stringify(results, 
 writeFileSync(new URL("model.json", import.meta.url), JSON.stringify({ ...model, features: featureNames }) + "\n");
 
 const show = (o) => Object.values(o).map((v) => `${v.calledAI}/${v.passages}`).join(" ");
-console.table(comparison.map((m) => ({ model: `${m.number}. ${m.name}`, jaap: `${m.jaapRight}/${m.jaapTotal}`, claude: `${m.claudeRight}/${m.claudeTotal}`, right: m.right, balanced: m.balanced, range: m.range.join(" to "), "minus commas": m.minusCommas.join(" to "), auc: m.auc, "CCC, Christmas": show(m.unseen), "rewrite": show(m.rewrite), "Alice, Emma, Moby": show(m.others), desk: m.byTopic["The desk"].jaap })));
+console.table(comparison.map((m) => ({ detector: `${m.number}. ${m.name}`, jaap: `${m.jaapRight}/${m.jaapTotal}`, claude: `${m.claudeRight}/${m.claudeTotal}`, right: m.right, balanced: m.balanced, range: m.range.join(" to "), "minus commas": m.minusCommas.join(" to "), auc: m.auc, "CCC, Christmas": show(m.unseen), "rewrite": show(m.rewrite), "Alice, Emma, Moby": show(m.others), desk: m.byTopic["The desk"].jaap })));
 console.table(Object.fromEntries(versions.map((v) => [v.name, { ...Object.fromEntries(comparison.map((m) => [m.id, `${m.versions[v.id].calledAI}/${m.versions[v.id].passages}`])), "commas per 100": round(commas(paragraphsOf(versionText(v.path)).join("\n"))) }])));
 console.log(JSON.stringify(box), results.commasPer100);
