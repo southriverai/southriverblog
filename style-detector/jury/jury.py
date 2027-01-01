@@ -1,4 +1,4 @@
-"""Four models that vote on whether Claude wrote a passage: the jury of the post's final chapter.
+"""Four models that vote on whether Claude wrote a passage: the jury of the README here.
 
     python jury.py passages.json
 

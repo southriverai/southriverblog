@@ -1,0 +1,11 @@
+# How fast should I go?
+
+There are two kinds of pilots on a hill. The first kind talks about clouds and birds and what the wind feels like on their face. The second kind has a spreadsheet. I have tried very hard to become the first kind but the birds never tell me anything useful so here is the spreadsheet.
+
+The question is an old one. You are at the top of a thermal and there is another one somewhere in front of you. If you go slowly you arrive high but late and if you go fast you arrive early but low and then you have to climb for longer. In between there is a speed that gets you to the top of the next one as soon as possible. Glider pilots worked this out in the forties with a ruler and some graph paper and the answer only depends on how strong the next climb is going to be. In strong climbs you should rush and in weak climbs you should take it easy.
+
+Now there are two problems with this. The first is that I don't know how strong the next climb is going to be. I also don't know where it is or if it exists at all. The second is that a paraglider has about three speeds and those are slow and a bit less slow and terrifying. When I put the numbers of my own wing in the formula it told me to fly terrifying most of the day. I did not do that and I suspect most people who quote the formula don't do it either.
+
+What I find more useful is to ask which thermals I should stop for. A climb of one meter per second looks great when you are low and about to land in a field with cows in it. The same climb is a waste of time when you are high and there is a big fat cloud ahead. So the real choice is not how fast to fly but how picky to be and how picky you can afford to be depends on how much air there is below you.
+
+You can test this on a computer. Make a sky with random thermals in it and let a few thousand pilots fly through it with different rules and see who gets the furthest. The pilots who take everything never land early but they also never get very far. The pilots who only take the best ones have glorious flights every now and then and spend the rest of the time walking. The winner is somewhere in the middle and gets less picky as the ground gets closer, which is what my instructor told me on the first day for free.

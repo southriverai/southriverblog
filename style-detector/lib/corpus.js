@@ -23,13 +23,19 @@ export const versionText = (path) => read(path).replace(/^\{\{[\w:-]+\}\}$/gm, "
 // Every topic has one text by each writer, so topic alone can't give the writer away.
 // Jaap's texts have their typos fixed (spelling.py), so that no detector can learn to look for those.
 export const topics = [
-  ["Economist", "why-i-canceled-my-economist-subscription-after-20-years-of-reading-weekly", "why-i-canceled-my-economist-subscription"],
-  ["Equality pulse", "the-equality-pulse", "the-equality-pulse"],
-  ["Insane engineering", "the-insane-engineering-of-paragliding", "the-insane-engineering-of-paragliding"],
-  ["Speed to fly 2026", "the-speed-to-fly-in-2026", "the-speed-to-fly"],
-  ["Atmospherics", "a-slightly-more-advanced-model-for-paragliding-atmospherics", "paragliding-atmospherics"],
-  ["The desk", "the-desk", "the-desk"],
-].map(([topic, jaap, claude]) => ({ topic, jaap: `spelling/${jaap}.md`, edited: `edited/${jaap}.md`, claude: `claude/${claude}.md` }));
+  ["Economist", "economist", "why-i-canceled-my-economist-subscription-after-20-years-of-reading-weekly", "why-i-canceled-my-economist-subscription"],
+  ["Equality pulse", "equality", "the-equality-pulse", "the-equality-pulse"],
+  ["Insane engineering", "engineering", "the-insane-engineering-of-paragliding", "the-insane-engineering-of-paragliding"],
+  ["Speed to fly 2026", "speed", "the-speed-to-fly-in-2026", "the-speed-to-fly"],
+  ["Atmospherics", "atmospherics", "a-slightly-more-advanced-model-for-paragliding-atmospherics", "paragliding-atmospherics"],
+  ["The desk", "desk", "the-desk", "the-desk"],
+].map(([topic, imitation, jaap, claude]) => ({ topic, imitation, jaap: `spelling/${jaap}.md`, edited: `edited/${jaap}.md`, claude: `claude/${claude}.md` }));
+
+// Claude pretending to be Jaap, two texts on each topic. Only the imitation detector trains on these.
+export const imitations = () =>
+  topics.flatMap(({ topic, imitation }) =>
+    [1, 2].flatMap((n) => passagesOf(read(`imitation/${imitation}-${n}.md`), MIN_WORDS).map((text) => ({ topic, ai: true, text }))),
+  );
 
 export const samples = () =>
   topics.flatMap((t) =>

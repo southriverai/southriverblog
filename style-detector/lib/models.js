@@ -2,6 +2,7 @@
 // where a score above 0 means AI and below 0 means Jaap.
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { imitations } from "./corpus.js";
 import { features, normalize, wordsOf } from "./features.js";
 
 const average = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -100,18 +101,24 @@ const STRENGTHS = [0.02, 0.05, 0.2, 0.5];
 
 // `prepare(training samples)` returns the function that turns a sample into numbers.
 // The strength of the penalty is picked inside the training posts only.
-const fitLogistic = (prepare) => (samples) => {
+// `cautious` also moves the line for calling something AI, to where at most 3% of Jaap's training passages,
+// each scored while its topic was hidden, land on the wrong side.
+const fitLogistic = (prepare, { cautious = false } = {}) => (samples) => {
   const topics = [...new Set(samples.map((s) => s.topic))];
+  const jaap = [];
   const losses = topics.map((t) => {
     const f = logistic(samples.filter((s) => s.topic !== t), prepare, STRENGTHS);
     const held = samples.filter((s) => s.topic === t).map((s) => [s.ai, f(s)]);
+    jaap.push(...held.filter(([ai]) => !ai).map(([, z]) => z));
     const side = (ai, k) => average(held.filter(([a]) => a === ai).map(([, z]) => Math.log1p(Math.exp(ai ? -z[k] : z[k]))));
     return STRENGTHS.map((_, k) => (side(true, k) + side(false, k)) / 2);
   });
   const loss = STRENGTHS.map((_, k) => average(losses.map((l) => l[k])));
   const l2 = STRENGTHS[loss.indexOf(Math.min(...loss))];
   const f = logistic(samples, prepare, [l2]);
-  return Object.assign((s) => f(s)[0], { l2 });
+  const own = jaap.map((z) => z[STRENGTHS.indexOf(l2)]).sort((a, b) => a - b);
+  const line = cautious ? own[Math.ceil(0.97 * own.length) - 1] : 0;
+  return Object.assign((s) => f(s)[0] - line, { l2 });
 };
 
 const grams = cached((text) => {
@@ -135,17 +142,25 @@ function gramVectors(samples) {
 // Embeddings are computed once by embed.py and saved by a hash of the text.
 export const textKey = (text) => createHash("sha256").update(text).digest("hex").slice(0, 16);
 const embeddingFile = (name) => new URL(`../data/embeddings/${name}.json`, import.meta.url);
-function embeddingVectors(name) {
+function embeddingVectors(name, as = (text) => text) {
   let saved;
   return () => (s) => {
     saved ??= JSON.parse(readFileSync(embeddingFile(name), "utf8"));
-    const v = saved[textKey(s.text)];
+    const v = saved[textKey(as(s.text))];
     if (!v) throw new Error(`No ${name} embedding for "${s.text.slice(0, 60)}...". Run embed.py again.`);
     return v;
   };
 }
 
 const measured = cached(features);
+
+// Curly or straight quotes come from the editor, so this detector reads every text with straight ones.
+export const straight = (text) => text.split("\n").map(normalize).join("\n");
+// Adds the imitations to the training texts, but never on a topic that is being hidden.
+const withImitations = (fit) => (samples) => {
+  const topics = new Set(samples.map((s) => s.topic));
+  return fit([...samples, ...imitations().filter((s) => topics.has(s.topic))]);
+};
 
 export const models = [
   { id: "commas", name: "Counting commas", fit: fitCommas },
@@ -154,4 +169,5 @@ export const models = [
   { id: "characters", name: "Runs of three characters", fit: fitLogistic(gramVectors) },
   { id: "meaning", name: "Meaning embeddings", needs: "minilm", fit: fitLogistic(embeddingVectors("minilm")) },
   { id: "style", name: "Style embeddings", needs: "style", fit: fitLogistic(embeddingVectors("style")) },
+  { id: "imitation", name: "Style embeddings plus imitations", needs: "style", fit: withImitations(fitLogistic(embeddingVectors("style", straight), { cautious: true })) },
 ].filter((m) => !m.needs || existsSync(embeddingFile(m.needs)));
