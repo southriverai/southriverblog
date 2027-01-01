@@ -51,6 +51,27 @@ scores and the table at the next `evaluate.mjs` (after `embed.py`).
 
 Every version is written whole, in one voice. To change a fact or a chapter, change it in all of them.
 
+## Recipes: writing a version again
+
+The versions in the post were written by Claude in conversation, so they can't be made again exactly.
+`recipes/` has each way of writing as a fixed recipe that also works on other subjects:
+
+| Way of writing | Starts from | Made by |
+| --- | --- | --- |
+| Without instructions | notes | a model with `plain.md` |
+| Full slop | notes | a model with `full-slop.md` |
+| STE80 Humanizer | the text without instructions | a model with `humanizer.md` and a fixed version of its rules |
+| Commas taken out | the text without instructions | `code.mjs`, no AI |
+| Pretending to be Jaap | notes | a model with `jaap.md` and three of his posts |
+| With typos | the text pretending to be Jaap | `code.mjs`, no AI |
+
+`code.mjs` gives the same text every time. A model never writes the same words twice, so there the question
+is how much the scores move. `prompt.mjs` prints the complete prompt. Give it to a model with an empty
+conversation, save the answer as `recipes/runs/<recipe>/<run>.md` with the model's name in the file name,
+run `embed.py`, and `node recipes/repeat.mjs` shows the scores of all runs next to each other.
+
+So far only the two recipes in code have been run. The ones for a model are untested.
+
 ## The match and the jury
 
 In the last chapter Claude tries to beat the detector, and the detector becomes a jury of four models. The

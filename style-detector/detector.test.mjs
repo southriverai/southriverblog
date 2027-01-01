@@ -6,6 +6,7 @@ import { defaultVersion, read, samples, topics, versions, versionText } from "./
 import { models } from "./lib/models.js";
 import { fillAllVersions } from "./lib/post.js";
 import { renderPost } from "../site/render.mjs";
+import { noCommas, typos } from "./recipes/code.mjs";
 import { score, train } from "./lib/model.js";
 
 test("every feature has a name and a number", () => {
@@ -66,4 +67,12 @@ test("comma counting separates the two writers on a topic it has not seen", () =
   const f = models[0].fit(all.filter((s) => s.topic !== "Economist"));
   const held = all.filter((s) => s.topic === "Economist");
   assert.ok(held.filter((s) => f(s) > 0 === s.ai).length >= held.length - 2);
+});
+test("the recipes in code give the same text every time and leave links and marks alone", () => {
+  const text = "# A, b\n\nIt flew high, low, and [far, far](http://x.y/a,b), which were 2,000 meters. It was nice.\n\n{{at:x}}\n";
+  assert.equal(noCommas(text), "# A, b\n\nIt flew high and low and [far far](http://x.y/a,b) which were 2,000 meters. It was nice.\n\n{{at:x}}\n");
+  const source = versionText(versions.find((v) => v.id === "jaap").path);
+  assert.equal(typos(source), typos(source));
+  assert.notEqual(typos(source), source);
+  assert.deepEqual(typos(source).match(/\]\([^)]*\)|\d+/g), source.match(/\]\([^)]*\)|\d+/g));
 });
