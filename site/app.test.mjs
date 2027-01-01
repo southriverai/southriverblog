@@ -179,7 +179,21 @@ test("a draft and its images are there only for Jaap, and never on the home page
     assert.equal(response.headers.get("cache-control"), "no-store");
     assert.equal(response.headers.get("vercel-cdn-cache-control"), null);
   }
-  assert.match(await (await get(paths[0], cookie)).text(), /Draft, only you can see it/);
+  assert.match(await (await get(paths[0], cookie)).text(), /Draft, not public/);
   assert.equal((await get(paths[3], cookie)).headers.get("content-type"), "image/png");
   assert.equal((await get(`/images/${slug}/..%2F..%2Fpackage.json`, cookie)).status, 404);
+});
+
+test("a draft's link opens that post and its images, and nothing else", async () => {
+  const slug = "ccc-wings-are-dumb";
+  const image = `/images/${slug}/gain-by-ranking.png`;
+  const draft = { ...post, slug, body: `# Secret title\n\n![Chart](${image})\n`, draft: true };
+  files.push({ ...draft, link: createHash("sha256").update("key").digest("hex") }, { ...draft, slug: "other", body: "# Other\n\nText.\n" });
+  const page = await get(`/posts/${slug}?key=key`);
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get("cache-control"), "no-store");
+  assert.ok((await page.text()).includes(`src="${image}?key=key"`));
+  assert.equal((await get(`${image}?key=key`)).status, 200);
+  for (const path of [`/posts/${slug}`, `/posts/${slug}?key=`, `/posts/${slug}?key=wrong`, `${image}?key=wrong`, `/posts/${slug}.md?key=key`, "/posts/other?key=key", "/posts/other?key="]) assert.equal((await get(path)).status, 404, path);
+  assert.equal((await get(`/edit/${slug}?key=key`)).status, 401);
 });

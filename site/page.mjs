@@ -34,7 +34,7 @@ const tools = `<script>if (/(^|; )editor=1/.test(document.cookie)) document.head
 
 export function article(post, rendered) {
   const updated = date(post.updated_at) === date(post.created_at) ? "" : ` · updated ${date(post.updated_at)}`;
-  return `<article data-post="${post.slug}" data-text="${post.id}">\n<h1 data-block="0">${escapeHtml(rendered.title)}</h1>\n<p class="date">${post.draft ? "Draft, only you can see it · " : ""}${date(post.created_at)}${updated}</p>\n${rendered.html}\n</article>`;
+  return `<article data-post="${post.slug}" data-text="${post.id}">\n<h1 data-block="0">${escapeHtml(rendered.title)}</h1>\n<p class="date">${post.draft ? "Draft, not public · " : ""}${date(post.created_at)}${updated}</p>\n${rendered.html}\n</article>`;
 }
 
 export function postPage(post) {
