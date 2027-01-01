@@ -9,7 +9,8 @@ import { pathToFileURL } from "node:url";
 import { read } from "../lib/corpus.js";
 
 const EXAMPLES = ["the-speed-to-fly-in-2026", "the-equality-pulse", "why-i-canceled-my-economist-subscription-after-20-years-of-reading-weekly"];
-const RULES = [
+export const RULES_COMMIT = "0243b2a592c3c84a87cde3f99900db06b0a44552";
+export const RULES = [
   ["SKILL.md", "d332cfd96680ebdc3e805a297e705d49a0a515903aea42231eeda96db81d50c7"],
   ["references/ste80-rules.md", "d0f0181da0ad74e7e1944be432ba379d06fb1747b1ac869aac78cbe493f47ee7"],
 ];

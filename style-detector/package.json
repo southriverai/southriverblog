@@ -1,1 +1,10 @@
-{"type":"module","private":true}
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "recipes": "node recipes/run.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  }
+}

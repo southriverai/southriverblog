@@ -1,0 +1,6 @@
+{
+ "recipe": "jaap",
+ "clean": false,
+ "why": "Ran as a helper inside Claude Code, with about 50,000 tokens of other instructions before the recipe. Made before the typos were taken out of the notes and the example posts.",
+ "made_by": "claude-opus-5-6 in Claude Code"
+}
