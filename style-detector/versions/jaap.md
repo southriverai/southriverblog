@@ -54,14 +54,10 @@ This post was also written by Claude. It did so five times with the same facts a
 
 {{versions}}
 
-This time the humanizer did help and the style network only catches 2 of its 6 passages. Taking out the commas works about as well. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network only catches 2 of its 5 passages. Taking out the commas works about as well. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 {{at:match}}
 
 ## Can Claude learn to be me?
 
-So now I had a machine that writes like me and a machine that catches it and the obvious thing to do is let them fight. In machine learning this is called a GAN. In a real one both sides learn but here Claude only got to see its scores and try again while the detector was trained again on all the fakes after every round. Both of them also got a pile of my old essays which you don't get to read because some of them are terrible.
-
-Claude wrote ten passages per round. In the first round the detector caught none of them which was a bit embarrassing but it had never seen Claude do an impression before. Claude then tried being boring and being chatty and at some point even typos. By round five all ten were caught and rewriting them did not help.
-
-For the final exam we used a jury of four models, the style network and three that are not in the list above, and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 out of 122 passages that I really did write myself so perhaps don't use it in court. And it has only practiced on one forger so somebody else pretending to be me may still get away with it.
+So now I had a machine that writes like me and a machine that catches it and the obvious thing to do is let them fight. In the first round Claude fooled the detector every single time. But the detector got to learn from every fake and by round five it caught all ten of them. It also accused me in 12 out of 122 passages that I really did write myself so perhaps don't use it in court.

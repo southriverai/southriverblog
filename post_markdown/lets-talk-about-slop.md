@@ -2,7 +2,7 @@
 
 *Written by Claude, in five versions. Flip between them with the bar at the bottom. [Code and results](https://github.com/southriverai/southriverblog/tree/main/style-detector).*
 
-<div class="version" data-version="jaap" data-order="4" data-name="Claude pretending to be Jaap" data-note="The style network calls 0 of 7 passages AI">
+<div class="version" data-version="jaap" data-order="4" data-name="Claude pretending to be Jaap" data-note="The style network calls 0 of 6 passages AI">
 
 ## Why is slop so hard to read?
 
@@ -79,29 +79,25 @@ This post was also written by Claude. It did so five times with the same facts a
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 2/7 | 6/7 |
-| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
-| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude at full slop | 6/6 | 2/6 | 6/6 |
+| Claude without instructions | 6/6 | 2/6 | 5/6 |
+| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
+| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
+| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help and the style network only catches 2 of its 6 passages. Taking out the commas works about as well. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network only catches 2 of its 5 passages. Taking out the commas works about as well. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to be me?
 
-So now I had a machine that writes like me and a machine that catches it and the obvious thing to do is let them fight. In machine learning this is called a GAN. In a real one both sides learn but here Claude only got to see its scores and try again while the detector was trained again on all the fakes after every round. Both of them also got a pile of my old essays which you don't get to read because some of them are terrible.
-
-Claude wrote ten passages per round. In the first round the detector caught none of them which was a bit embarrassing but it had never seen Claude do an impression before. Claude then tried being boring and being chatty and at some point even typos. By round five all ten were caught and rewriting them did not help.
-
-For the final exam we used a jury of four models, the style network and three that are not in the list above, and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 out of 122 passages that I really did write myself so perhaps don't use it in court. And it has only practiced on one forger so somebody else pretending to be me may still get away with it.
+So now I had a machine that writes like me and a machine that catches it and the obvious thing to do is let them fight. In the first round Claude fooled the detector every single time. But the detector got to learn from every fake and by round five it caught all ten of them. It also accused me in 12 out of 122 passages that I really did write myself so perhaps don't use it in court.
 
 </div>
 
-<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style network calls 7 of 7 passages AI" hidden>
+<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style network calls 6 of 6 passages AI" hidden>
 
 ## The hidden cost of slop
 
@@ -177,29 +173,25 @@ Now for the twist: this post was written by Claude, too. Not once, but five time
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 2/7 | 6/7 |
-| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
-| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude at full slop | 6/6 | 2/6 | 6/6 |
+| Claude without instructions | 6/6 | 2/6 | 5/6 |
+| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
+| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
+| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 6 passages. Taking out the commas? Nearly as effective. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 5 passages. Taking out the commas? Nearly as effective. But the true master of disguise is the version that imitates me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
 ## The ultimate showdown
 
-Which raises a tantalizing question: can Claude learn to be me? On one side, a machine that writes like me. On the other, a machine that catches it. The stage was set for an epic duel, inspired by a powerful machine learning idea known as a GAN. In a real GAN, both sides learn. Here, Claude could only study its scores and try again, while the detector was retrained on every fake after every round. Both sides also received a treasure trove of my old essays — which will remain private, because some of them are, frankly, terrible.
-
-Each round, Claude crafted ten passages. Round one? A total triumph for the forger: the detector, which had never seen Claude imitate anyone, caught none of them. Undeterred, the detector learned. Claude tried being boring. It tried being chatty. It even tried typos. But by round five, all ten were caught — and rewriting them changed nothing.
-
-Then came the final exam: twelve brand-new passages, no scores, and a jury of four models — the style network, joined by three newcomers that aren't in the list above. The verdict? All twelve, caught. But no jury is perfect: it also accused me in 7 of 122 passages that I genuinely wrote myself. And because it has only ever trained against one forger, a different impostor might still slip through. The journey, it seems, is only just beginning.
+Which raises a tantalizing question: can Claude learn to be me? On one side, a machine that writes like me. On the other, a machine that catches it. Round one? A total triumph for the forger: Claude fooled the detector every single time. But the detector learned from every fake — and by round five, it caught all ten. The verdict? Impressive, but not perfect: it also accused me in 12 of 122 passages that I genuinely wrote myself. The courtroom, it seems, will have to wait.
 
 </div>
 
-<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="The style network calls 6 of 7 passages AI" hidden>
+<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="The style network calls 5 of 6 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -275,29 +267,25 @@ This post was also written by Claude. It was written five times, with the same f
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 2/7 | 6/7 |
-| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
-| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude at full slop | 6/6 | 2/6 | 6/6 |
+| Claude without instructions | 6/6 | 2/6 | 5/6 |
+| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
+| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
+| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help: the style network catches only 2 of its 6 passages. Taking out the commas works about as well. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
+This time the humanizer did help: the style network catches only 2 of its 5 passages. Taking out the commas works about as well. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to be me?
 
-At this point I had a machine that writes like me and a machine that catches it, so the obvious next step was to let them compete. In machine learning, this idea is called a GAN. In a real one, both sides learn. Here, Claude only saw its scores and tried again, while the detector was retrained on all of the fakes after every round. Both sides also got a pile of my old essays, which will stay private, because some of them are terrible.
-
-Claude wrote ten passages per round. In the first round, the detector caught none of them, because it had never seen Claude imitate anyone. Claude then tried being boring, being chatty, and even making typos. By round five, all ten were caught, and rewriting them didn't help.
-
-For the final exam, we used a jury of four models: the style network and three that aren't in the list above. Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself, so it isn't ready for court. And it has only practiced on one forger, so someone else imitating me might still get through.
+At this point I had a machine that writes like me and a machine that catches it, so the obvious next step was to let them compete. In the first round, Claude fooled the detector every single time. But the detector learned from every fake, and by round five it caught all ten. It also accused me in 12 of 122 passages that I did write myself, so it isn't ready for court.
 
 </div>
 
-<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style network calls 2 of 6 passages AI" hidden>
+<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style network calls 2 of 5 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -373,29 +361,25 @@ Claude also wrote this post. It wrote the post five times, with the same facts e
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 2/7 | 6/7 |
-| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
-| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude at full slop | 6/6 | 2/6 | 6/6 |
+| Claude without instructions | 6/6 | 2/6 | 5/6 |
+| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
+| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
+| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer helped. The style network catches only 2 of its 6 passages. The version without commas does about as well. The version that imitates me does best. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
+This time the humanizer helped. The style network catches only 2 of its 5 passages. The version without commas does about as well. The version that imitates me does best. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to write like me?
 
-I now had a machine that writes like me and a machine that catches it. The next step was a contest between them. In machine learning, this idea is called a GAN. In a real GAN, both sides learn. In our contest, Claude only saw its scores and tried again. We trained the detector again on all the fakes after each round. Both sides also got a set of my old essays. The essays stay private, because some of them are terrible.
-
-Claude wrote ten passages in each round. In the first round, the detector caught none of them. It had not seen Claude imitate a person before. Claude then tried a boring style, a chatty style and typos. In round five, the detector caught all ten. Claude rewrote them, but the detector caught them again.
-
-For the final exam, we used a jury of four models. One was the style network. The other three are not in the list above. Claude wrote twelve new passages and did not see any scores. The jury caught all twelve. The jury also made mistakes. It said that AI wrote 7 of 122 passages that I wrote myself. It has practiced on only one forger, so a different forger can possibly still fool it.
+I now had a machine that writes like me and a machine that catches it. The next step was a contest between them. In the first round, Claude fooled the detector every time. But the detector learned from every fake. In round five, it caught all ten. The detector also made mistakes. It said that AI wrote 12 of 122 passages that I wrote myself. Do not use it in court.
 
 </div>
 
-<div class="version" data-version="no-commas" data-order="3" data-name="Claude with the commas taken out" data-note="The style network calls 3 of 7 passages AI" hidden>
+<div class="version" data-version="no-commas" data-order="3" data-name="Claude with the commas taken out" data-note="The style network calls 3 of 6 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -471,25 +455,21 @@ This post was also written by Claude. It was written five times with the same fa
 
 | AI passages by model | Commas | Meaning | Style |
 | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 2/7 | 6/7 |
-| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
-| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude at full slop | 6/6 | 2/6 | 6/6 |
+| Claude without instructions | 6/6 | 2/6 | 5/6 |
+| Claude after the STE80 Humanizer | 1/5 | 1/5 | 2/5 |
+| Claude with the commas taken out | 0/6 | 2/6 | 3/6 |
+| Claude pretending to be Jaap | 0/6 | 1/6 | 0/6 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help and the style network catches only 2 of its 6 passages. Taking out the commas works about as well. What works best is imitating me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network catches only 2 of its 5 passages. Taking out the commas works about as well. What works best is imitating me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
 ## Can Claude learn to be me?
 
-At this point I had a machine that writes like me and a machine that catches it so the obvious next step was to let them compete. In machine learning this idea is called a GAN. In a real one both sides learn. Here Claude only saw its scores and tried again while the detector was retrained on all of the fakes after every round. Both sides also got a pile of my old essays. Those will stay private because some of them are terrible.
-
-Claude wrote ten passages per round. In the first round the detector caught none of them because it had never seen Claude imitate anyone. Claude then tried being boring and being chatty and even making typos. By round five all ten were caught and rewriting them didn't help.
-
-For the final exam we used a jury of four models: the style network and three that aren't in the list above. Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself so it isn't ready for court. And it has only practiced on one forger so someone else imitating me might still get through.
+At this point I had a machine that writes like me and a machine that catches it so the obvious next step was to let them compete. In the first round Claude fooled the detector every single time. But the detector learned from every fake and by round five it caught all ten. It also accused me in 12 of 122 passages that I did write myself so it isn't ready for court.
 
 </div>
 
@@ -506,4 +486,4 @@ Paste a text of a few hundred words or pick one below and the box will say who i
 
 ## The code
 
-The code of these three models and the others we tried, the texts they were tested on and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector). The old essays are private, so for the last chapter there is only [the code and the scores](https://github.com/southriverai/southriverblog/tree/main/style-detector/jury).
+The code of these three models and the others we tried, the texts they were tested on and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector). The last chapter also used old essays by Jaap. Those are private, so there you only get [the code and the scores](https://github.com/southriverai/southriverblog/tree/main/style-detector/jury).

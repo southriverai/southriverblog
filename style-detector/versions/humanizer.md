@@ -54,14 +54,10 @@ Claude also wrote this post. It wrote the post five times, with the same facts e
 
 {{versions}}
 
-This time the humanizer helped. The style network catches only 2 of its 6 passages. The version without commas does about as well. The version that imitates me does best. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
+This time the humanizer helped. The style network catches only 2 of its 5 passages. The version without commas does about as well. The version that imitates me does best. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
 
 {{at:match}}
 
 ## Can Claude learn to write like me?
 
-I now had a machine that writes like me and a machine that catches it. The next step was a contest between them. In machine learning, this idea is called a GAN. In a real GAN, both sides learn. In our contest, Claude only saw its scores and tried again. We trained the detector again on all the fakes after each round. Both sides also got a set of my old essays. The essays stay private, because some of them are terrible.
-
-Claude wrote ten passages in each round. In the first round, the detector caught none of them. It had not seen Claude imitate a person before. Claude then tried a boring style, a chatty style and typos. In round five, the detector caught all ten. Claude rewrote them, but the detector caught them again.
-
-For the final exam, we used a jury of four models. One was the style network. The other three are not in the list above. Claude wrote twelve new passages and did not see any scores. The jury caught all twelve. The jury also made mistakes. It said that AI wrote 7 of 122 passages that I wrote myself. It has practiced on only one forger, so a different forger can possibly still fool it.
+I now had a machine that writes like me and a machine that catches it. The next step was a contest between them. In the first round, Claude fooled the detector every time. But the detector learned from every fake. In round five, it caught all ten. The detector also made mistakes. It said that AI wrote 12 of 122 passages that I wrote myself. Do not use it in court.

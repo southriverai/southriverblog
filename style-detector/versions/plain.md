@@ -54,14 +54,10 @@ This post was also written by Claude. It was written five times, with the same f
 
 {{versions}}
 
-This time the humanizer did help: the style network catches only 2 of its 6 passages. Taking out the commas works about as well. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
+This time the humanizer did help: the style network catches only 2 of its 5 passages. Taking out the commas works about as well. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
 
 {{at:match}}
 
 ## Can Claude learn to be me?
 
-At this point I had a machine that writes like me and a machine that catches it, so the obvious next step was to let them compete. In machine learning, this idea is called a GAN. In a real one, both sides learn. Here, Claude only saw its scores and tried again, while the detector was retrained on all of the fakes after every round. Both sides also got a pile of my old essays, which will stay private, because some of them are terrible.
-
-Claude wrote ten passages per round. In the first round, the detector caught none of them, because it had never seen Claude imitate anyone. Claude then tried being boring, being chatty, and even making typos. By round five, all ten were caught, and rewriting them didn't help.
-
-For the final exam, we used a jury of four models: the style network and three that aren't in the list above. Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself, so it isn't ready for court. And it has only practiced on one forger, so someone else imitating me might still get through.
+At this point I had a machine that writes like me and a machine that catches it, so the obvious next step was to let them compete. In the first round, Claude fooled the detector every single time. But the detector learned from every fake, and by round five it caught all ten. It also accused me in 12 of 122 passages that I did write myself, so it isn't ready for court.
