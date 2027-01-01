@@ -73,12 +73,12 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 7,
-     "passages": 7
+     "calledAI": 6,
+     "passages": 6
     },
     "humanizer": {
-     "calledAI": 3,
-     "passages": 7
+     "calledAI": 2,
+     "passages": 6
     },
     "no-commas": {
      "calledAI": 0,
@@ -181,18 +181,18 @@
     },
     "plain": {
      "calledAI": 5,
-     "passages": 7
+     "passages": 6
     },
     "humanizer": {
-     "calledAI": 5,
-     "passages": 7
+     "calledAI": 4,
+     "passages": 6
     },
     "no-commas": {
      "calledAI": 5,
      "passages": 7
     },
     "jaap": {
-     "calledAI": 4,
+     "calledAI": 3,
      "passages": 7
     },
     "full-slob": {
@@ -287,15 +287,15 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 7,
-     "passages": 7
+     "calledAI": 6,
+     "passages": 6
     },
     "humanizer": {
-     "calledAI": 5,
-     "passages": 7
+     "calledAI": 6,
+     "passages": 6
     },
     "no-commas": {
-     "calledAI": 3,
+     "calledAI": 2,
      "passages": 7
     },
     "jaap": {
@@ -390,27 +390,27 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 6,
+     "calledAI": 5,
      "passages": 7
     },
     "plain": {
-     "calledAI": 7,
-     "passages": 7
+     "calledAI": 6,
+     "passages": 6
     },
     "humanizer": {
-     "calledAI": 3,
-     "passages": 7
+     "calledAI": 2,
+     "passages": 6
     },
     "no-commas": {
      "calledAI": 2,
      "passages": 7
     },
     "jaap": {
-     "calledAI": 0,
+     "calledAI": 1,
      "passages": 7
     },
     "full-slob": {
-     "calledAI": 0,
+     "calledAI": 1,
      "passages": 7
     }
    },
@@ -501,12 +501,12 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 3,
-     "passages": 7
+     "calledAI": 1,
+     "passages": 6
     },
     "humanizer": {
      "calledAI": 1,
-     "passages": 7
+     "passages": 6
     },
     "no-commas": {
      "calledAI": 2,
@@ -608,12 +608,12 @@
      "passages": 7
     },
     "plain": {
-     "calledAI": 6,
-     "passages": 7
+     "calledAI": 5,
+     "passages": 6
     },
     "humanizer": {
      "calledAI": 2,
-     "passages": 7
+     "passages": 6
     },
     "no-commas": {
      "calledAI": 3,

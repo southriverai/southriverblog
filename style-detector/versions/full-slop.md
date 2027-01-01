@@ -12,14 +12,11 @@ My own posts tell a different story — messy, meandering, and gloriously human,
 
 Let's dive in. We took six posts I wrote myself, untouched by any AI, and had Claude craft its own take on the same six topics. We sliced everything into passages of roughly a hundred words, and we posed one deceptively simple question: who wrote this? Crucially, every model was tested on a topic it had never seen before. No shortcuts. No cheating. Just style.
 
-Here are the six contenders, from delightfully simple to seriously sophisticated:
+Here are the three contenders, from delightfully simple to seriously sophisticated:
 
 1. **Counting commas:** Sometimes, less is more. Too many commas? It's the robot.
-2. **Burrows's Delta:** A timeless classic, trusted by scholars since 2002 to unmask the authors of old plays, comparing how often each writer uses the 150 most common words.
-3. **Grammar and rhythm:** A nimble model that weaves together 174 measurements — from words like *the* and *some*, to punctuation, to the very length of a sentence.
-4. **Runs of three characters:** Text, chopped into three-character fragments, with the 2,000 most common ones revealing hidden patterns.
-5. **Meaning embeddings:** A powerful neural network that distills each passage into 384 numbers, capturing the essence of what it says.
-6. **Style embeddings:** The star of the show. StyleDistance, a cutting-edge network trained to look past the topic and capture something far more elusive: style itself.
+2. **Meaning embeddings:** A powerful neural network that distills each passage into 384 numbers, capturing the essence of what it says.
+3. **Style embeddings:** The star of the show. StyleDistance, a cutting-edge network trained to look past the topic and capture something far more elusive: style itself.
 
 {{at:results}}
 
@@ -57,7 +54,7 @@ Now for the twist: this post was written by Claude, too. Not once, but six times
 
 {{versions}}
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 7 passages. Taking out the commas? Nearly as effective. But the true masters of disguise are the versions that imitate me — four of the six models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 6 passages. Taking out the commas? Nearly as effective. But the true masters of disguise are the versions that imitate me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 {{at:match}}
 
@@ -67,4 +64,4 @@ Which raises a tantalizing question: can Claude learn to be me? On one side, a m
 
 Each round, Claude crafted ten passages. Round one? A total triumph for the forger: the detector, which had never seen Claude imitate anyone, caught none of them. Undeterred, the detector learned. Claude tried being boring. It tried being chatty. It even tried typos. But by round five, all ten were caught — and rewriting them changed nothing.
 
-Then came the final exam: twelve brand-new passages, no scores, and a jury of four models. The verdict? All twelve, caught. But no jury is perfect: it also accused me in 7 of 122 passages that I genuinely wrote myself. And because it has only ever trained against one forger, a different impostor might still slip through. The journey, it seems, is only just beginning.
+Then came the final exam: twelve brand-new passages, no scores, and a jury of four models — the style network, joined by three newcomers that aren't in the list above. The verdict? All twelve, caught. But no jury is perfect: it also accused me in 7 of 122 passages that I genuinely wrote myself. And because it has only ever trained against one forger, a different impostor might still slip through. The journey, it seems, is only just beginning.

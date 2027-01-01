@@ -3,7 +3,9 @@
 Tells Jaap's writing from Claude's, passage by passage. This is the work behind the post
 [Let's talk about slop](https://blog.southriverai.com/posts/lets-talk-about-slop).
 
-Six models do the same job, simplest first (`lib/models.js`). They know two writers only, so for text
+Six models do the same job, simplest first (`lib/models.js`). The post shows only three of them, numbered
+1 to 3: counting commas, meaning embeddings and style embeddings (`SHOWN` in `lib/post.js`). The numbers
+below are those of all six. They know two writers only, so for text
 by anyone else the answer means nothing: the comma counter calls all of *Alice in Wonderland* AI.
 
 ## Results
