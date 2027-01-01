@@ -1,0 +1,11 @@
+# Where does the up come from?
+
+Last time I built a little world for my simulated pilots and somebody pointed out that it was a very stupid world. All the thermals went to the same height and they were just as strong at nine in the morning as they were at three in the afternoon. That is fair. So this time I tried to find out how the real thing works and it turns out the real thing is mostly about dirt.
+
+The sun does not heat the air. This surprised me because it certainly feels like it does. The air is transparent so the light goes right through it and hits the ground and it is the ground that gets warm. Then the ground warms the air that is touching it and that air gets lighter and at some point it lets go and drifts up like a bubble in a pan of soup. A dark field warms up faster than a wet one and a slope that faces the sun does better than a flat one. This is why pilots are the only people who get excited about a parking lot.
+
+Once the bubble is on its way it gets colder as it climbs. This has nothing to do with the cold air around it and everything to do with pressure. There is less air on top of it so it gets bigger and getting bigger costs energy and the only energy it has is its own heat. It loses about one degree for every hundred meters. The air around it also gets colder with height but on a good day it does so a bit faster, which means the bubble stays warmer than its neighbors and keeps going. When the two are the same temperature the party is over.
+
+So if you know the temperature on the ground and the temperature at every height you can work out how high the thermals will go. People release balloons twice a day to measure exactly this and you can download it for free. In the morning there is usually a cold layer near the ground and the bubbles get stuck in it. That layer has to be burned off first and it explains why I am always the first one on the hill and always the one sitting next to my wing for two hours.
+
+I put all of this in the simulator and now the day has a beginning and an end. The thermals start small around eleven and they are at their best around three and after six there is nothing left. The pilots that did well in the old world do a bit worse in this one because they keep taking off too early. I felt a lot of sympathy for them.

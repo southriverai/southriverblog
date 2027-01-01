@@ -9,6 +9,8 @@
    "jaapTotal": 105,
    "claudeRight": 26,
    "claudeTotal": 30,
+   "imitationRight": 4,
+   "imitationTotal": 32,
    "right": 120,
    "total": 135,
    "balanced": 0.881,
@@ -69,8 +71,8 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 5,
-     "passages": 5
+     "calledAI": 6,
+     "passages": 6
     },
     "plain": {
      "calledAI": 5,
@@ -78,7 +80,7 @@
     },
     "humanizer": {
      "calledAI": 1,
-     "passages": 4
+     "passages": 5
     },
     "jaap": {
      "calledAI": 0,
@@ -108,6 +110,8 @@
    "jaapTotal": 105,
    "claudeRight": 24,
    "claudeTotal": 30,
+   "imitationRight": 20,
+   "imitationTotal": 32,
    "right": 102,
    "total": 135,
    "balanced": 0.771,
@@ -168,16 +172,16 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 4,
-     "passages": 5
+     "calledAI": 5,
+     "passages": 6
     },
     "plain": {
      "calledAI": 5,
      "passages": 5
     },
     "humanizer": {
-     "calledAI": 3,
-     "passages": 4
+     "calledAI": 5,
+     "passages": 5
     },
     "jaap": {
      "calledAI": 3,
@@ -207,6 +211,8 @@
    "jaapTotal": 105,
    "claudeRight": 26,
    "claudeTotal": 30,
+   "imitationRight": 9,
+   "imitationTotal": 32,
    "right": 110,
    "total": 135,
    "balanced": 0.833,
@@ -267,8 +273,8 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 4,
-     "passages": 5
+     "calledAI": 5,
+     "passages": 6
     },
     "plain": {
      "calledAI": 5,
@@ -276,7 +282,7 @@
     },
     "humanizer": {
      "calledAI": 4,
-     "passages": 4
+     "passages": 5
     },
     "jaap": {
      "calledAI": 1,
@@ -306,6 +312,8 @@
    "jaapTotal": 105,
    "claudeRight": 20,
    "claudeTotal": 30,
+   "imitationRight": 6,
+   "imitationTotal": 32,
    "right": 120,
    "total": 135,
    "balanced": 0.81,
@@ -366,16 +374,16 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 4,
-     "passages": 5
+     "calledAI": 5,
+     "passages": 6
     },
     "plain": {
      "calledAI": 5,
      "passages": 5
     },
     "humanizer": {
-     "calledAI": 2,
-     "passages": 4
+     "calledAI": 3,
+     "passages": 5
     },
     "jaap": {
      "calledAI": 1,
@@ -405,6 +413,8 @@
    "jaapTotal": 105,
    "claudeRight": 20,
    "claudeTotal": 30,
+   "imitationRight": 18,
+   "imitationTotal": 32,
    "right": 83,
    "total": 135,
    "balanced": 0.633,
@@ -466,15 +476,15 @@
    "versions": {
     "full-slop": {
      "calledAI": 1,
-     "passages": 5
+     "passages": 6
     },
     "plain": {
-     "calledAI": 2,
+     "calledAI": 1,
      "passages": 5
     },
     "humanizer": {
      "calledAI": 0,
-     "passages": 4
+     "passages": 5
     },
     "jaap": {
      "calledAI": 0,
@@ -504,6 +514,8 @@
    "jaapTotal": 105,
    "claudeRight": 30,
    "claudeTotal": 30,
+   "imitationRight": 3,
+   "imitationTotal": 32,
    "right": 132,
    "total": 135,
    "balanced": 0.986,
@@ -564,8 +576,8 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 5,
-     "passages": 5
+     "calledAI": 6,
+     "passages": 6
     },
     "plain": {
      "calledAI": 5,
@@ -573,7 +585,7 @@
     },
     "humanizer": {
      "calledAI": 3,
-     "passages": 4
+     "passages": 5
     },
     "jaap": {
      "calledAI": 1,
@@ -591,6 +603,107 @@
     },
     "moby-dick": {
      "calledAI": 63,
+     "passages": 67
+    }
+   }
+  },
+  {
+   "number": 7,
+   "id": "imitation",
+   "name": "Style embeddings plus imitations",
+   "jaapRight": 102,
+   "jaapTotal": 105,
+   "claudeRight": 29,
+   "claudeTotal": 30,
+   "imitationRight": 22,
+   "imitationTotal": 32,
+   "right": 131,
+   "total": 135,
+   "balanced": 0.969,
+   "range": [
+    0.93,
+    0.995
+   ],
+   "minusCommas": [
+    0.021,
+    0.143
+   ],
+   "auc": 0.993,
+   "byTopic": {
+    "Economist": {
+     "jaap": "6/6",
+     "claude": "5/5"
+    },
+    "Equality pulse": {
+     "jaap": "4/4",
+     "claude": "4/4"
+    },
+    "Insane engineering": {
+     "jaap": "16/17",
+     "claude": "4/5"
+    },
+    "Speed to fly 2026": {
+     "jaap": "13/14",
+     "claude": "5/5"
+    },
+    "Atmospherics": {
+     "jaap": "18/18",
+     "claude": "5/5"
+    },
+    "The desk": {
+     "jaap": "45/46",
+     "claude": "6/6"
+    }
+   },
+   "unseen": {
+    "ccc-wings-are-dumb": {
+     "calledAI": 12,
+     "passages": 43
+    },
+    "the-speed-to-fly-at-christmas": {
+     "calledAI": 7,
+     "passages": 13
+    }
+   },
+   "rewrite": {
+    "before": {
+     "calledAI": 17,
+     "passages": 43
+    },
+    "after": {
+     "calledAI": 14,
+     "passages": 45
+    }
+   },
+   "versions": {
+    "full-slop": {
+     "calledAI": 6,
+     "passages": 6
+    },
+    "plain": {
+     "calledAI": 4,
+     "passages": 5
+    },
+    "humanizer": {
+     "calledAI": 3,
+     "passages": 5
+    },
+    "jaap": {
+     "calledAI": 3,
+     "passages": 5
+    }
+   },
+   "others": {
+    "alice-in-wonderland": {
+     "calledAI": 53,
+     "passages": 88
+    },
+    "emma": {
+     "calledAI": 18,
+     "passages": 73
+    },
+    "moby-dick": {
+     "calledAI": 22,
      "passages": 67
     }
    }

@@ -1,8 +1,8 @@
 // Fills the shared tables, the chart and the paste-your-own box into a version of the post.
 import { defaultVersion, read, versions } from "./corpus.js";
 
-// The post shows three of the six detectors, numbered 1 to 3. The rest are in results.json and the README.
-const SHOWN = { commas: "Comma detector", meaning: "Meaning detector", style: "Style detector" };
+// The post shows four of the seven detectors, numbered 1 to 4. The rest are in results.json and the README.
+const SHOWN = { commas: "Comma detector", meaning: "Meaning detector", style: "Style detector", imitation: "Imitation detector" };
 const shown = ({ comparison }) => comparison.filter((m) => SHOWN[m.id]);
 
 const percent = (x) => `${Math.round(100 * x)}%`;
@@ -76,5 +76,5 @@ export function fillAllVersions(results) {
   // Says who wrote it before the first line, because most versions say "I" for Jaap.
   const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${["", "one", "two", "three", "four", "five", "six"][versions.length]} versions. Flip between them with the bar at the bottom. `;
   const byline = `*${author}[Code and results](${repository}).*\n\n`;
-  return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box(results)}\n\n## The code\n\nThe code of these three detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](${repository}). The last chapter also used old essays by Jaap. Those are private, so there you only get [the code and the scores](${repository}/jury).\n`;
+  return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box(results)}\n\n## The code\n\nThe code of these four detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](${repository}).\n`;
 }

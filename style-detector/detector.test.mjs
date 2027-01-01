@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { featureNames, features, paragraphsOf, passagesOf, wordsOf } from "./lib/features.js";
-import { defaultVersion, read, samples, topics, versions, versionText } from "./lib/corpus.js";
+import { defaultVersion, imitations, read, samples, topics, versions, versionText } from "./lib/corpus.js";
 import { models } from "./lib/models.js";
 import { fillAllVersions } from "./lib/post.js";
 import { renderPost } from "../site/render.mjs";
@@ -71,6 +71,14 @@ test("comma counting separates the two writers on a topic it has not seen", () =
   const f = models[0].fit(all.filter((s) => s.topic !== "Economist"));
   const held = all.filter((s) => s.topic === "Economist");
   assert.ok(held.filter((s) => f(s) > 0 === s.ai).length >= held.length - 2);
+});
+test("the imitation detector catches more imitations than the style detector, on a topic it has not seen", () => {
+  const hidden = "Economist";
+  const caught = (id) => {
+    const f = models.find((m) => m.id === id).fit(samples().filter((s) => s.topic !== hidden));
+    return imitations().filter((s) => s.topic === hidden && f(s) > 0).length;
+  };
+  assert.ok(caught("imitation") > caught("style"));
 });
 const fakeClient = (answer, seen = []) => ({ messages: { stream: (request) => (seen.push(request), { finalMessage: async () => answer(request) }) } });
 const answered = (text) => ({ model: "m-1", stop_reason: "end_turn", content: [{ type: "thinking", thinking: "" }, { type: "text", text }], usage: { input_tokens: 10, output_tokens: 5 } });

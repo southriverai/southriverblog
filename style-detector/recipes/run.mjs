@@ -1,4 +1,4 @@
-// Runs every generator a number of times, scores all texts with the three detectors of the post
+// Runs every generator a number of times, scores all texts with the four detectors of the post
 // and prints one table.
 //
 //   npm install                         # once, in style-detector/

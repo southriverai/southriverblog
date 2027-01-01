@@ -4,11 +4,11 @@ Tells Jaap's writing from Claude's, passage by passage. This is the work behind 
 [Let's talk about slop](https://blog.southriverai.com/posts/lets-talk-about-slop).
 
 A **generator** writes a text and a **detector** guesses who wrote it. There are four generators (`recipes/`)
-and six detectors. "Language model" here only means the AI that a generator runs on.
+and seven detectors. "Language model" here only means the AI that a generator runs on.
 
-Six detectors do the same job, simplest first (`lib/models.js`). The post shows only three of them, numbered
-1 to 3: counting commas, meaning embeddings and style embeddings (`SHOWN` in `lib/post.js`). The numbers
-below are those of all six. They know two writers only, so for text
+Seven detectors do the same job, simplest first (`lib/models.js`). The post shows only four of them, numbered
+1 to 4: counting commas, meaning embeddings, style embeddings and style embeddings plus imitations (`SHOWN` in `lib/post.js`). The numbers
+below are those of all seven. They know two writers only, so for text
 by anyone else the answer means nothing: the comma detector calls all of *Alice in Wonderland* AI.
 
 ## Results
@@ -16,22 +16,50 @@ by anyone else the answer means nothing: the comma detector calls all of *Alice 
 Tested on topics hidden during training, in passages of about 100 words. "Average" counts both writers
 equally. The range redraws the six topics at random 2,000 times.
 
-| Detector | Jaap right (105) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1. Counting commas | 94 | 26 | 88% | 84 to 93% | 38 | 8 |
-| 2. Burrows's Delta | 78 | 24 | 77% | 71 to 86% | 38 | 11 |
-| 3. Grammar and rhythm | 84 | 26 | 83% | 77 to 94% | 41 | 11 |
-| 4. Runs of three characters | 100 | 20 | 81% | 69 to 92% | 25 | 7 |
-| 5. Meaning embeddings (all-MiniLM-L6-v2) | 63 | 20 | 63% | 52 to 79% | 23 | 8 |
-| 6. Style embeddings (StyleDistance) | 102 | 30 | 99% | 98 to 100% | 32 | 5 |
+| Detector | Jaap right (105) | Claude right (30) | Average | Range | CCC called AI (43) | Christmas called AI (13) | Imitations caught (32) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1. Counting commas | 94 | 26 | 88% | 84 to 93% | 38 | 8 | 4 |
+| 2. Burrows's Delta | 78 | 24 | 77% | 71 to 86% | 38 | 11 | 20 |
+| 3. Grammar and rhythm | 84 | 26 | 83% | 77 to 94% | 41 | 11 | 9 |
+| 4. Runs of three characters | 100 | 20 | 81% | 69 to 92% | 25 | 7 | 6 |
+| 5. Meaning embeddings (all-MiniLM-L6-v2) | 63 | 20 | 63% | 52 to 79% | 23 | 8 | 18 |
+| 6. Style embeddings (StyleDistance) | 102 | 30 | 99% | 98 to 100% | 32 | 5 | 3 |
+| 7. Style embeddings plus imitations | 102 | 29 | 97% | 93 to 100% | 12 | 7 | 22 |
 
 "CCC wings are dumb" and "The speed to fly at Christmas" were written by Claude, the second one in
-Jaap's voice. No detector trained on them. Against the comma detector, only detector 6 is clearly better and
+Jaap's voice. No detector trained on them. Against the comma detector, only detectors 6 and 7 are clearly better and
 only detector 5 clearly worse. Everything is in `results.json`.
 
-Detectors 3 to 6 are logistic regressions on different numbers. How strongly each one is held back is
+Detectors 3 to 7 are logistic regressions on different numbers. How strongly each one is held back is
 chosen inside the training topics. Detector 3 is the one in the box in the post, because it runs in a
 browser and can say why.
+
+## The imitation detector
+
+Detector 6 knows Claude's ordinary writing only, so Claude pretending to be Jaap walks past it. Detector 7
+uses the same network and also trains on `data/imitation/`: twelve texts in which Claude imitates Jaap, two on
+each topic. Three choices:
+
+- All texts on a topic are hidden while that topic is tested, the imitations included.
+- It calls something AI only above a line that at most 3% of Jaap's training passages cross. Without that line
+  it accused him in about one passage in six.
+- It reads all quotation marks as straight ones, because those come from the editor and not the writer.
+
+The versions of the post, the runs in `recipes/runs/` and the two posts in `data/test/` are not in its training.
+
+Further tests, on texts it never saw. The first two rows use private texts, so only the totals are here:
+
+| Passages called AI | Detector 6 | Detector 7 |
+| --- | --- | --- |
+| Imitations from the earlier match (see [`jury/`](jury/README.md)) | 7 of 94 | 29 of 94 |
+| Jaap's old essays | 2 of 62 | 0 of 62 |
+| "The speed to fly at Christmas", Claude imitating Jaap | 5 of 13 | 7 of 13 |
+| `recipes/runs/jaap/` | 0 of 21 | 12 of 21 |
+| "CCC wings are dumb", ordinary Claude | 32 of 43 | 12 of 43 |
+
+So it is better at imitations, but still misses most of the ones from the match, and it is worse than detector 6
+at ordinary Claude on a new subject. Six more files of imitations on other subjects made no difference, so they
+are not used. Claude wrote all the imitations and knew what they were for. Other forgers were not tested.
 
 ## The versions of the post
 
@@ -67,7 +95,7 @@ The versions in the post were written by Claude in conversation, so they can't b
 | Pretending to be Jaap | notes | a language model with `jaap.md` and three of his posts |
 
 A generator never writes the same words twice, so the question is how much its scores move. One command runs
-all four in the right order, scores every text with the three detectors of the post and prints one table:
+all four in the right order, scores every text with the four detectors of the post and prints one table:
 
 ```bash
 cd style-detector && npm install
@@ -109,8 +137,8 @@ in the notes. This is one subject and one language model. `full-slop.md` and `hu
 
 ## The match and the jury
 
-In the last chapter Claude tries to beat the style detector. The post tells it in one paragraph. The full story,
-with a second match and a jury of four detectors, is in [`jury/`](jury/README.md).
+The last chapter of the post used to tell of an earlier match, in which Claude tried to beat the style detector
+round after round. That story, with a second match and a jury of four detectors, is in [`jury/`](jury/README.md).
 
 ## The texts
 
@@ -121,6 +149,7 @@ with a second match and a jury of four detectors, is in [`jury/`](jury/README.md
 - `data/edited/`: the same posts after all of Claude's corrections, rewritten sentences included.
 - `data/claude/`: written by Claude for this experiment, one per topic. Claude had read Jaap's posts
   and knew the texts were for a detector, so these are not blind samples.
+- `data/imitation/`: written by Claude as Jaap, to train detector 7. Jaap wrote none of it.
 - `data/test/`: AI posts written before the detector existed, and never trained on.
   "The speed to fly at Christmas" is the first draft, when it was still called "in 2027".
 - `data/rewrite/`: the CCC post before and after Claude rewrote it to read less like AI.
