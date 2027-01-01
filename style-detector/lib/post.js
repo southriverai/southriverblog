@@ -29,9 +29,7 @@ function versionTable(results) {
 function chart({ commasPer100: c }) {
   const bars = [
     ["Jaap, six posts", c["Jaap's six posts"], "me"],
-    ["Claude imitating Jaap", c["the-speed-to-fly-at-christmas"]],
     ["Claude, the same six topics", c["Claude on the same six topics"]],
-    ["CCC wings are dumb", c["ccc-wings-are-dumb"]],
   ];
   return `<figure class="bars" role="img" aria-label="Commas per 100 words. ${bars.map(([n, v]) => `${n} ${v.toFixed(1)}`).join(", ")}.">
 <style>.bars{margin:28px 0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.bars figcaption{font-weight:600;margin-bottom:12px}.bars div{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:10px}.bars span{display:flex;align-items:center;gap:8px}.bars i{height:18px;border-radius:0 4px 4px 0;background:#f47230}.bars .me i{background:#257de0}@media(max-width:560px){.bars div{grid-template-columns:minmax(0,1fr)}}</style>

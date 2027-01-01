@@ -30,14 +30,6 @@ The style network won and gets 132 out of 135 passages right. The network that k
 
 I use about two commas per hundred words and Claude uses almost six. It especially likes to put one right before *and* or *or* which it does ten times as often as I do.
 
-{{at:outside}}
-
-## Out of the lab
-
-Six topics is not a lot so we also tried two posts that none of the models had trained on. [CCC wings are dumb](https://github.com/southriverai/southriverblog/blob/main/style-detector/data/test/ccc-wings-are-dumb.md) was written by Claude and the style network catches 32 of its 43 passages. The comma counter gets 38. [The speed to fly at Christmas](/posts/the-speed-to-fly-at-christmas) was also written by Claude but there it was trying to sound like me and the style network only catches 5 out of 13. So the best model in the lab is easy to fool with a fake mustache.
-
-There are also tools that should make a text sound less like AI. We rewrote the CCC post with the rules of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) and the style network went from 35 out of 43 passages to 36 out of 45. Great success!
-
 {{at:caution}}
 
 ## Alice in Wonderland was written by a robot
@@ -54,7 +46,7 @@ This post was also written by Claude. It did so four times with the same facts a
 
 {{versions}}
 
-This time the humanizer did help and the style network only catches 2 of its 5 passages. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules that should make a text sound less like AI. It does fool the comma counter but the style network still catches 3 of its 4 passages. What really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 {{at:match}}
 

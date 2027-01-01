@@ -69,20 +69,20 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 6,
-     "passages": 6
+     "calledAI": 5,
+     "passages": 5
     },
     "plain": {
-     "calledAI": 6,
-     "passages": 6
+     "calledAI": 5,
+     "passages": 5
     },
     "humanizer": {
      "calledAI": 1,
-     "passages": 5
+     "passages": 4
     },
     "jaap": {
      "calledAI": 0,
-     "passages": 6
+     "passages": 5
     }
    },
    "others": {
@@ -169,19 +169,19 @@
    "versions": {
     "full-slop": {
      "calledAI": 3,
-     "passages": 6
+     "passages": 5
     },
     "plain": {
      "calledAI": 5,
-     "passages": 6
+     "passages": 5
     },
     "humanizer": {
-     "calledAI": 4,
-     "passages": 5
+     "calledAI": 3,
+     "passages": 4
     },
     "jaap": {
      "calledAI": 3,
-     "passages": 6
+     "passages": 5
     }
    },
    "others": {
@@ -267,20 +267,20 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 6,
-     "passages": 6
-    },
-    "plain": {
-     "calledAI": 6,
-     "passages": 6
-    },
-    "humanizer": {
      "calledAI": 5,
      "passages": 5
     },
+    "plain": {
+     "calledAI": 5,
+     "passages": 5
+    },
+    "humanizer": {
+     "calledAI": 4,
+     "passages": 4
+    },
     "jaap": {
      "calledAI": 1,
-     "passages": 6
+     "passages": 5
     }
    },
    "others": {
@@ -366,20 +366,20 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 4,
-     "passages": 6
-    },
-    "plain": {
-     "calledAI": 5,
-     "passages": 6
-    },
-    "humanizer": {
      "calledAI": 3,
      "passages": 5
     },
+    "plain": {
+     "calledAI": 4,
+     "passages": 5
+    },
+    "humanizer": {
+     "calledAI": 3,
+     "passages": 4
+    },
     "jaap": {
      "calledAI": 1,
-     "passages": 6
+     "passages": 5
     }
    },
    "others": {
@@ -466,19 +466,19 @@
    "versions": {
     "full-slop": {
      "calledAI": 2,
-     "passages": 6
+     "passages": 5
     },
     "plain": {
      "calledAI": 2,
-     "passages": 6
+     "passages": 5
     },
     "humanizer": {
      "calledAI": 1,
-     "passages": 5
+     "passages": 4
     },
     "jaap": {
      "calledAI": 1,
-     "passages": 6
+     "passages": 5
     }
    },
    "others": {
@@ -564,20 +564,20 @@
    },
    "versions": {
     "full-slop": {
-     "calledAI": 6,
-     "passages": 6
+     "calledAI": 5,
+     "passages": 5
     },
     "plain": {
-     "calledAI": 5,
-     "passages": 6
+     "calledAI": 4,
+     "passages": 5
     },
     "humanizer": {
-     "calledAI": 2,
-     "passages": 5
+     "calledAI": 3,
+     "passages": 4
     },
     "jaap": {
      "calledAI": 0,
-     "passages": 6
+     "passages": 5
     }
    },
    "others": {
