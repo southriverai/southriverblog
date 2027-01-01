@@ -65,11 +65,32 @@ The versions in the post were written by Claude in conversation, so they can't b
 | Pretending to be Jaap | notes | a model with `jaap.md` and three of his posts |
 
 `code.mjs` gives the same text every time. A model never writes the same words twice, so there the question
-is how much the scores move. `prompt.mjs` prints the complete prompt. Give it to a model with an empty
-conversation, save the answer as `recipes/runs/<recipe>/<run>.md` with the model's name in the file name,
-run `embed.py`, and `node recipes/repeat.mjs` shows the scores of all runs next to each other.
+is how much the scores move. One command runs all five in the right order, scores every text with the three
+detectors of the post and prints one table:
 
-First test, 1 January 2027: three runs each by Claude Opus 5.6. **This was not a clean test.** The runs were
+```bash
+cd style-detector && npm install
+export RECIPES_API_KEY=...          # a key from platform.claude.com
+node recipes/run.mjs --dry-run      # shows what it would do and roughly what it costs
+node recipes/run.mjs                # everything, three times
+node recipes/run.mjs --runs 5 --only jaap
+node recipes/run.mjs --notes my-notes.md
+```
+
+The model gets the recipe and nothing else: no system prompt, no tools, no earlier messages. Every text is
+saved in `recipes/runs/` with a `.json` that holds the model, the settings and a fingerprint of the prompt.
+Temperature and seed are not settings of this model, and it decides itself how long it thinks. The maker can
+still change what runs behind the same model name.
+
+Scoring needs Python 3. The first time, the script downloads the two embedding models (about 330 MB) into
+`.cache/` and checks that they are the ones used here.
+
+Without a computer: save the key as the repository secret `RECIPES_API_KEY` and press "Run workflow" under
+Actions, [Writing recipes](https://github.com/southriverai/southriverblog/actions/workflows/recipes.yml). The
+table appears on the page of the run.
+
+First test, 1 January 2027: three runs each by Claude Opus 5.6. **This was not a clean test** (`not-clean-*` in
+`recipes/runs/`), and it was made before `run.mjs` existed. The runs were
 helpers inside Claude Code, so each got about 50,000 tokens of other instructions before the recipe, and nobody
 outside that setup can repeat it. We can't see whether those instructions included notes on Jaap's style. If
 they did, that helped the runs pretending to be Jaap and coloured the ones without instructions. The notes and
@@ -80,7 +101,8 @@ Jaap's posts in the prompt also still had typos then. Passages called AI:
 | Without instructions | 5/6, 4/7, 3/6 | 1/6, 1/7, 1/6 | 5/6, 3/7, 4/6 | 5.3, 4.4, 4.5 |
 | Pretending to be Jaap | 0/7, 0/7, 0/7 | 1/7, 1/7, 1/7 | 0/7, 0/7, 0/7 | 0, 0.2, 0 |
 
-Pretending to be Jaap repeats well. Without instructions moves by a few passages, because nothing in it fixes
+Scored with the detectors of that day. In this test pretending to be Jaap repeated well, and without
+instructions moved by a few passages, because nothing in it fixes
 the style. All six runs kept every number, link and mark. The ones as Jaap sometimes add a joke that is not
 in the notes. This is one subject and one model. `full-slop.md` and `humanizer.md` have not been run yet.
 

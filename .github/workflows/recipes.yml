@@ -1,0 +1,43 @@
+# Runs the ways of writing in style-detector/recipes/ and scores the texts. Only starts by hand, with
+# "Run workflow" on GitHub. The key is the repository secret RECIPES_API_KEY. It changes nothing in the
+# repository: the table is on the page of the run and the texts are in its download.
+name: Writing recipes
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: How many times
+        default: "3"
+      only:
+        description: Which way of writing
+        type: choice
+        default: all
+        options: [all, full-slop, jaap, plain, humanizer, no-commas]
+permissions:
+  contents: read
+concurrency: recipes
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: style-detector
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: Write and score
+        env:
+          RECIPES_API_KEY: ${{ secrets.RECIPES_API_KEY }}
+          RUNS: ${{ inputs.runs }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ "$ONLY" = all ]; then node recipes/run.mjs --runs "$RUNS"; else node recipes/run.mjs --runs "$RUNS" --only "$ONLY"; fi
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: texts
+          path: style-detector/recipes/runs
