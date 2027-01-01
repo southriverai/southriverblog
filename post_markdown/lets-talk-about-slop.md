@@ -2,7 +2,7 @@
 
 *Written by Claude, in six versions. Flip between them with the bar at the bottom. [Code and results](https://github.com/southriverai/southriverblog/tree/main/style-detector).*
 
-<div class="version" data-version="jaap" data-order="4" data-name="Claude pretending to be Jaap" data-note="Model 6 calls 0 of 7 passages AI">
+<div class="version" data-version="jaap" data-order="4" data-name="Claude pretending to be Jaap" data-note="The style network calls 0 of 7 passages AI">
 
 ## Why is slop so hard to read?
 
@@ -16,14 +16,11 @@ My own posts have other problems. They have typos and sentences that run on for 
 
 We took six posts I wrote myself as they were before any AI was allowed to touch them and Claude wrote its own version of the same six topics. Then we cut everything into passages of about a hundred words and asked a model who wrote which. A model is always tested on a topic it has not seen before because otherwise it just learns that the word thermal means Jaap.
 
-There is more than one way to do this so we lined up six models from very stupid to very clever:
+There is more than one way to do this so we lined up three models from very stupid to very clever:
 
 1. **Counting commas.** Too many and it was the robot.
-2. **Burrows's Delta.** Scholars have used this one since 2002 to find out who really wrote some old play. It compares how often you use the 150 most common words.
-3. **Grammar and rhythm.** A small model with 174 measurements of things like *the* and *some* and the length of your sentences.
-4. **Runs of three characters.** Chop the text into pieces of three characters and look at the 2000 most common ones.
-5. **Meaning embeddings.** A neural network that turns a passage into 384 numbers that describe what it is about.
-6. **Style embeddings.** A similar network called StyleDistance that was trained to ignore what you say and only look at how you say it.
+2. **Meaning embeddings.** A neural network that turns a passage into 384 numbers that describe what it is about.
+3. **Style embeddings.** A similar network called StyleDistance that was trained to ignore what you say and only look at how you say it.
 
 <div data-at="results"></div>
 
@@ -34,11 +31,8 @@ There is more than one way to do this so we lined up six models from very stupid
 | Model | Jaap's passages right | Claude's passages right | Average |
 | :---- | :---- | :---- | :---- |
 | 1. Counting commas | 95 of 106 | 26 of 30 | 88% |
-| 2. Burrows's Delta | 80 of 106 | 24 of 30 | 78% |
-| 3. Grammar and rhythm | 87 of 106 | 27 of 30 | 86% |
-| 4. Runs of three characters | 99 of 106 | 21 of 30 | 82% |
-| 5. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
-| 6. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
+| 2. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
+| 3. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
 
 <div data-at="models-end"></div>
 
@@ -83,18 +77,18 @@ This post was also written by Claude. It did so six times with the same facts an
 
 <div data-at="versions-start"></div>
 
-| AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 4/7 | 7/7 | 6/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 5/7 | 7/7 | 7/7 | 3/7 | 6/7 |
-| Claude after the STE80 Humanizer | 3/7 | 5/7 | 5/7 | 3/7 | 1/7 | 2/7 |
-| Claude with the commas taken out | 0/7 | 5/7 | 3/7 | 2/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
-| Claude as Jaap, with typos | 0/7 | 3/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| AI passages by model | Commas | Meaning | Style |
+| :---- | :---- | :---- | :---- |
+| Claude at full slop | 7/7 | 2/7 | 7/7 |
+| Claude without instructions | 6/6 | 1/6 | 5/6 |
+| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
+| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
+| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help and the style network only catches 2 of its 7 passages. Taking out the commas works about as well. But what really works is pretending to be me because then four of the six models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network only catches 2 of its 6 passages. Taking out the commas works about as well. But what really works is pretending to be me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -104,11 +98,11 @@ So now I had a machine that writes like me and a machine that catches it and the
 
 Claude wrote ten passages per round. In the first round the detector caught none of them which was a bit embarrassing but it had never seen Claude do an impression before. Claude then tried being boring and being chatty and at some point even typos. By round five all ten were caught and rewriting them did not help.
 
-For the final exam we used a jury of four models and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 out of 122 passages that I really did write myself so perhaps don't use it in court. And it has only practiced on one forger so somebody else pretending to be me may still get away with it.
+For the final exam we used a jury of four models, the style network and three that are not in the list above, and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 out of 122 passages that I really did write myself so perhaps don't use it in court. And it has only practiced on one forger so somebody else pretending to be me may still get away with it.
 
 </div>
 
-<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="Model 6 calls 7 of 7 passages AI" hidden>
+<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style network calls 7 of 7 passages AI" hidden>
 
 ## The hidden cost of slop
 
@@ -122,14 +116,11 @@ My own posts tell a different story — messy, meandering, and gloriously human,
 
 Let's dive in. We took six posts I wrote myself, untouched by any AI, and had Claude craft its own take on the same six topics. We sliced everything into passages of roughly a hundred words, and we posed one deceptively simple question: who wrote this? Crucially, every model was tested on a topic it had never seen before. No shortcuts. No cheating. Just style.
 
-Here are the six contenders, from delightfully simple to seriously sophisticated:
+Here are the three contenders, from delightfully simple to seriously sophisticated:
 
 1. **Counting commas:** Sometimes, less is more. Too many commas? It's the robot.
-2. **Burrows's Delta:** A timeless classic, trusted by scholars since 2002 to unmask the authors of old plays, comparing how often each writer uses the 150 most common words.
-3. **Grammar and rhythm:** A nimble model that weaves together 174 measurements — from words like *the* and *some*, to punctuation, to the very length of a sentence.
-4. **Runs of three characters:** Text, chopped into three-character fragments, with the 2,000 most common ones revealing hidden patterns.
-5. **Meaning embeddings:** A powerful neural network that distills each passage into 384 numbers, capturing the essence of what it says.
-6. **Style embeddings:** The star of the show. StyleDistance, a cutting-edge network trained to look past the topic and capture something far more elusive: style itself.
+2. **Meaning embeddings:** A powerful neural network that distills each passage into 384 numbers, capturing the essence of what it says.
+3. **Style embeddings:** The star of the show. StyleDistance, a cutting-edge network trained to look past the topic and capture something far more elusive: style itself.
 
 <div data-at="results"></div>
 
@@ -140,11 +131,8 @@ Here are the six contenders, from delightfully simple to seriously sophisticated
 | Model | Jaap's passages right | Claude's passages right | Average |
 | :---- | :---- | :---- | :---- |
 | 1. Counting commas | 95 of 106 | 26 of 30 | 88% |
-| 2. Burrows's Delta | 80 of 106 | 24 of 30 | 78% |
-| 3. Grammar and rhythm | 87 of 106 | 27 of 30 | 86% |
-| 4. Runs of three characters | 99 of 106 | 21 of 30 | 82% |
-| 5. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
-| 6. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
+| 2. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
+| 3. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
 
 <div data-at="models-end"></div>
 
@@ -188,18 +176,18 @@ Now for the twist: this post was written by Claude, too. Not once, but six times
 
 <div data-at="versions-start"></div>
 
-| AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 4/7 | 7/7 | 6/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 5/7 | 7/7 | 7/7 | 3/7 | 6/7 |
-| Claude after the STE80 Humanizer | 3/7 | 5/7 | 5/7 | 3/7 | 1/7 | 2/7 |
-| Claude with the commas taken out | 0/7 | 5/7 | 3/7 | 2/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
-| Claude as Jaap, with typos | 0/7 | 3/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| AI passages by model | Commas | Meaning | Style |
+| :---- | :---- | :---- | :---- |
+| Claude at full slop | 7/7 | 2/7 | 7/7 |
+| Claude without instructions | 6/6 | 1/6 | 5/6 |
+| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
+| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
+| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
-And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 7 passages. Taking out the commas? Nearly as effective. But the true masters of disguise are the versions that imitate me — four of the six models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. This time, the humanizer actually delivered: the style network catches only 2 of its 6 passages. Taking out the commas? Nearly as effective. But the true masters of disguise are the versions that imitate me — two of the three models don't catch a single passage. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -209,11 +197,11 @@ Which raises a tantalizing question: can Claude learn to be me? On one side, a m
 
 Each round, Claude crafted ten passages. Round one? A total triumph for the forger: the detector, which had never seen Claude imitate anyone, caught none of them. Undeterred, the detector learned. Claude tried being boring. It tried being chatty. It even tried typos. But by round five, all ten were caught — and rewriting them changed nothing.
 
-Then came the final exam: twelve brand-new passages, no scores, and a jury of four models. The verdict? All twelve, caught. But no jury is perfect: it also accused me in 7 of 122 passages that I genuinely wrote myself. And because it has only ever trained against one forger, a different impostor might still slip through. The journey, it seems, is only just beginning.
+Then came the final exam: twelve brand-new passages, no scores, and a jury of four models — the style network, joined by three newcomers that aren't in the list above. The verdict? All twelve, caught. But no jury is perfect: it also accused me in 7 of 122 passages that I genuinely wrote myself. And because it has only ever trained against one forger, a different impostor might still slip through. The journey, it seems, is only just beginning.
 
 </div>
 
-<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="Model 6 calls 6 of 7 passages AI" hidden>
+<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="The style network calls 5 of 6 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -227,14 +215,11 @@ My own posts have different problems: typos, sentences that run on for half a pa
 
 We started with six posts I wrote myself, in the state they were in before any AI touched them. Claude then wrote its own version of each one, on the same six topics. We cut all of the texts into passages of about a hundred words and asked each model who wrote them. Every model was tested on a topic it had never seen, so it couldn't win by learning that thermals mean Jaap.
 
-We compared six models, from very simple to fairly sophisticated:
+We compared three models, from very simple to fairly sophisticated:
 
 1. **Counting commas.** If there are too many, it was the robot.
-2. **Burrows's Delta.** A method scholars have used since 2002 to settle who wrote an old play. It compares how often each writer uses the 150 most common words.
-3. **Grammar and rhythm.** A small model with 174 measurements, covering words like *the* and *some*, punctuation, and sentence length.
-4. **Runs of three characters.** The text is chopped into pieces of three characters, and the model looks at the 2,000 most common ones.
-5. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
-6. **Style embeddings.** A similar network called StyleDistance, trained to ignore the topic and capture only how something is written.
+2. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
+3. **Style embeddings.** A similar network called StyleDistance, trained to ignore the topic and capture only how something is written.
 
 <div data-at="results"></div>
 
@@ -245,11 +230,8 @@ We compared six models, from very simple to fairly sophisticated:
 | Model | Jaap's passages right | Claude's passages right | Average |
 | :---- | :---- | :---- | :---- |
 | 1. Counting commas | 95 of 106 | 26 of 30 | 88% |
-| 2. Burrows's Delta | 80 of 106 | 24 of 30 | 78% |
-| 3. Grammar and rhythm | 87 of 106 | 27 of 30 | 86% |
-| 4. Runs of three characters | 99 of 106 | 21 of 30 | 82% |
-| 5. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
-| 6. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
+| 2. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
+| 3. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
 
 <div data-at="models-end"></div>
 
@@ -293,18 +275,18 @@ This post was also written by Claude. It was written six times, with the same fa
 
 <div data-at="versions-start"></div>
 
-| AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 4/7 | 7/7 | 6/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 5/7 | 7/7 | 7/7 | 3/7 | 6/7 |
-| Claude after the STE80 Humanizer | 3/7 | 5/7 | 5/7 | 3/7 | 1/7 | 2/7 |
-| Claude with the commas taken out | 0/7 | 5/7 | 3/7 | 2/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
-| Claude as Jaap, with typos | 0/7 | 3/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| AI passages by model | Commas | Meaning | Style |
+| :---- | :---- | :---- | :---- |
+| Claude at full slop | 7/7 | 2/7 | 7/7 |
+| Claude without instructions | 6/6 | 1/6 | 5/6 |
+| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
+| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
+| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help: the style network catches only 2 of its 7 passages. Taking out the commas works about as well. What works best is imitating me, because then four of the six models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
+This time the humanizer did help: the style network catches only 2 of its 6 passages. Taking out the commas works about as well. What works best is imitating me, because then two of the three models don't catch a single passage. To be fair, Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -314,11 +296,11 @@ At this point I had a machine that writes like me and a machine that catches it,
 
 Claude wrote ten passages per round. In the first round, the detector caught none of them, because it had never seen Claude imitate anyone. Claude then tried being boring, being chatty, and even making typos. By round five, all ten were caught, and rewriting them didn't help.
 
-For the final exam, we used a jury of four models, and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself, so it isn't ready for court. And it has only practiced on one forger, so someone else imitating me might still get through.
+For the final exam, we used a jury of four models: the style network and three that aren't in the list above. Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself, so it isn't ready for court. And it has only practiced on one forger, so someone else imitating me might still get through.
 
 </div>
 
-<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="Model 6 calls 2 of 7 passages AI" hidden>
+<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style network calls 2 of 6 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -332,14 +314,11 @@ My own posts have different problems. They have typos and very long sentences. I
 
 We took six posts that I wrote myself. We used the versions from before any AI changed them. Claude wrote its own post on each of the six topics. We cut all the texts into passages of about a hundred words. Then we asked each model who wrote each passage. We always tested a model on a topic that it had not seen before.
 
-We compared six models. The simplest is first:
+We compared three models. The simplest is first:
 
 1. Counting commas. A text with too many commas is by the robot.
-2. Burrows's Delta. Scholars have used this method since 2002 to find the author of an old play. It compares how often each writer uses the 150 most common words.
-3. Grammar and rhythm. This is a small model with 174 measurements. It measures words such as *the* and *some*, punctuation and the length of sentences.
-4. Runs of three characters. This model cuts the text into pieces of three characters. It looks at the 2,000 most common pieces.
-5. Meaning embeddings. A neural network turns each passage into 384 numbers that describe its meaning.
-6. Style embeddings. This network is called StyleDistance. Its makers trained it to ignore the topic and to look only at the style.
+2. Meaning embeddings. A neural network turns each passage into 384 numbers that describe its meaning.
+3. Style embeddings. This network is called StyleDistance. Its makers trained it to ignore the topic and to look only at the style.
 
 <div data-at="results"></div>
 
@@ -350,11 +329,8 @@ We compared six models. The simplest is first:
 | Model | Jaap's passages right | Claude's passages right | Average |
 | :---- | :---- | :---- | :---- |
 | 1. Counting commas | 95 of 106 | 26 of 30 | 88% |
-| 2. Burrows's Delta | 80 of 106 | 24 of 30 | 78% |
-| 3. Grammar and rhythm | 87 of 106 | 27 of 30 | 86% |
-| 4. Runs of three characters | 99 of 106 | 21 of 30 | 82% |
-| 5. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
-| 6. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
+| 2. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
+| 3. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
 
 <div data-at="models-end"></div>
 
@@ -398,18 +374,18 @@ Claude also wrote this post. It wrote the post six times, with the same facts ea
 
 <div data-at="versions-start"></div>
 
-| AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 4/7 | 7/7 | 6/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 5/7 | 7/7 | 7/7 | 3/7 | 6/7 |
-| Claude after the STE80 Humanizer | 3/7 | 5/7 | 5/7 | 3/7 | 1/7 | 2/7 |
-| Claude with the commas taken out | 0/7 | 5/7 | 3/7 | 2/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
-| Claude as Jaap, with typos | 0/7 | 3/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| AI passages by model | Commas | Meaning | Style |
+| :---- | :---- | :---- | :---- |
+| Claude at full slop | 7/7 | 2/7 | 7/7 |
+| Claude without instructions | 6/6 | 1/6 | 5/6 |
+| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
+| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
+| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer helped. The style network catches only 2 of its 7 passages. The version without commas does about as well. The versions that imitate me do best. Four of the six models do not catch one passage of them. But Claude knew what the models look for.
+This time the humanizer helped. The style network catches only 2 of its 6 passages. The version without commas does about as well. The versions that imitate me do best. Two of the three models do not catch one passage of them. But Claude knew what the models look for.
 
 <div data-at="match"></div>
 
@@ -419,11 +395,11 @@ I now had a machine that writes like me and a machine that catches it. The next 
 
 Claude wrote ten passages in each round. In the first round, the detector caught none of them. It had not seen Claude imitate a person before. Claude then tried a boring style, a chatty style and typos. In round five, the detector caught all ten. Claude rewrote them, but the detector caught them again.
 
-For the final exam, we used a jury of four models. Claude wrote twelve new passages and did not see any scores. The jury caught all twelve. The jury also made mistakes. It said that AI wrote 7 of 122 passages that I wrote myself. It has practiced on only one forger, so a different forger can possibly still fool it.
+For the final exam, we used a jury of four models. One was the style network. The other three are not in the list above. Claude wrote twelve new passages and did not see any scores. The jury caught all twelve. The jury also made mistakes. It said that AI wrote 7 of 122 passages that I wrote myself. It has practiced on only one forger, so a different forger can possibly still fool it.
 
 </div>
 
-<div class="version" data-version="no-commas" data-order="3" data-name="Claude with the commas taken out" data-note="Model 6 calls 3 of 7 passages AI" hidden>
+<div class="version" data-version="no-commas" data-order="3" data-name="Claude with the commas taken out" data-note="The style network calls 3 of 7 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -437,14 +413,11 @@ My own posts have different problems. There are typos and sentences that run on 
 
 We started with six posts I wrote myself in the state they were in before any AI touched them. Claude then wrote its own version of each one on the same six topics. We cut all of the texts into passages of about a hundred words and asked each model who wrote them. Every model was tested on a topic it had never seen so it couldn't win by learning that thermals mean Jaap.
 
-We compared six models from very simple to fairly sophisticated:
+We compared three models from very simple to fairly sophisticated:
 
 1. **Counting commas.** If there are too many then it was the robot.
-2. **Burrows's Delta.** A method scholars have used since 2002 to settle who wrote an old play. It compares how often each writer uses the 150 most common words.
-3. **Grammar and rhythm.** A small model with 174 measurements that cover words like *the* and *some* as well as punctuation and sentence length.
-4. **Runs of three characters.** The text is chopped into pieces of three characters and the model looks at the 2000 most common ones.
-5. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
-6. **Style embeddings.** A similar network called StyleDistance that was trained to ignore the topic and capture only how something is written.
+2. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
+3. **Style embeddings.** A similar network called StyleDistance that was trained to ignore the topic and capture only how something is written.
 
 <div data-at="results"></div>
 
@@ -455,11 +428,8 @@ We compared six models from very simple to fairly sophisticated:
 | Model | Jaap's passages right | Claude's passages right | Average |
 | :---- | :---- | :---- | :---- |
 | 1. Counting commas | 95 of 106 | 26 of 30 | 88% |
-| 2. Burrows's Delta | 80 of 106 | 24 of 30 | 78% |
-| 3. Grammar and rhythm | 87 of 106 | 27 of 30 | 86% |
-| 4. Runs of three characters | 99 of 106 | 21 of 30 | 82% |
-| 5. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
-| 6. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
+| 2. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
+| 3. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
 
 <div data-at="models-end"></div>
 
@@ -503,18 +473,18 @@ This post was also written by Claude. It was written six times with the same fac
 
 <div data-at="versions-start"></div>
 
-| AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 4/7 | 7/7 | 6/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 5/7 | 7/7 | 7/7 | 3/7 | 6/7 |
-| Claude after the STE80 Humanizer | 3/7 | 5/7 | 5/7 | 3/7 | 1/7 | 2/7 |
-| Claude with the commas taken out | 0/7 | 5/7 | 3/7 | 2/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
-| Claude as Jaap, with typos | 0/7 | 3/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| AI passages by model | Commas | Meaning | Style |
+| :---- | :---- | :---- | :---- |
+| Claude at full slop | 7/7 | 2/7 | 7/7 |
+| Claude without instructions | 6/6 | 1/6 | 5/6 |
+| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
+| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
+| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help and the style network catches only 2 of its 7 passages. Taking out the commas works about as well. What works best is imitating me because then four of the six models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network catches only 2 of its 6 passages. Taking out the commas works about as well. What works best is imitating me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -524,11 +494,11 @@ At this point I had a machine that writes like me and a machine that catches it 
 
 Claude wrote ten passages per round. In the first round the detector caught none of them because it had never seen Claude imitate anyone. Claude then tried being boring and being chatty and even making typos. By round five all ten were caught and rewriting them didn't help.
 
-For the final exam we used a jury of four models and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself so it isn't ready for court. And it has only practiced on one forger so someone else imitating me might still get through.
+For the final exam we used a jury of four models: the style network and three that aren't in the list above. Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself so it isn't ready for court. And it has only practiced on one forger so someone else imitating me might still get through.
 
 </div>
 
-<div class="version" data-version="full-slob" data-order="5" data-name="Claude as Jaap, with typos" data-note="Model 6 calls 0 of 7 passages AI" hidden>
+<div class="version" data-version="full-slob" data-order="5" data-name="Claude as Jaap, with typos" data-note="The style network calls 0 of 7 passages AI" hidden>
 
 ## Why is slop so hard to read?
 
@@ -542,14 +512,11 @@ My own posts have other problems, they have typos and sentences that run on for 
 
 We took six posts I wrote myself as they where before any AI was allowed to touch them and Claude wrote its own version of the same six topics and then we cut everything into passages of about a hundred words and asked a model who wrote which. A model is always tested on a topic it has not seen before because otherwise it just learns that the word thermal means Jaap which is true but not very intresting.
 
-There is more then one way to do this so we lined up six models from very stupid to very clever:
+There is more then one way to do this so we lined up three models from very stupid to very clever:
 
 1. **Counting commas.** To many and it was the robot
-2. **Burrows's Delta.** Scholars have used this one since 2002 to find out who really wrote some old play and it compares how often you use the 150 most common words
-3. **Grammar and rhythm.** A small model with 174 measurements of things like *the* and *some* and the lenght of your sentences
-4. **Runs of three characters.** Chop the text into pieces of three characters and look at the 2000 most common ones
-5. **Meaning embeddings.** A neural network that turns a passage into 384 numbers that describe what its about
-6. **Style embeddings.** A similar network called StyleDistance that was trained to ignore what you say and only look at how you say it
+2. **Meaning embeddings.** A neural network that turns a passage into 384 numbers that describe what its about
+3. **Style embeddings.** A similar network called StyleDistance that was trained to ignore what you say and only look at how you say it
 
 <div data-at="results"></div>
 
@@ -560,11 +527,8 @@ There is more then one way to do this so we lined up six models from very stupid
 | Model | Jaap's passages right | Claude's passages right | Average |
 | :---- | :---- | :---- | :---- |
 | 1. Counting commas | 95 of 106 | 26 of 30 | 88% |
-| 2. Burrows's Delta | 80 of 106 | 24 of 30 | 78% |
-| 3. Grammar and rhythm | 87 of 106 | 27 of 30 | 86% |
-| 4. Runs of three characters | 99 of 106 | 21 of 30 | 82% |
-| 5. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
-| 6. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
+| 2. Meaning embeddings | 66 of 106 | 19 of 30 | 63% |
+| 3. Style embeddings | 103 of 106 | 30 of 30 | **99%** |
 
 <div data-at="models-end"></div>
 
@@ -608,18 +572,18 @@ This post was also written by Claude and it did so six times with the same facts
 
 <div data-at="versions-start"></div>
 
-| AI passages by model | 1 | 2 | 3 | 4 | 5 | 6 |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 7/7 | 4/7 | 7/7 | 6/7 | 2/7 | 7/7 |
-| Claude without instructions | 7/7 | 5/7 | 7/7 | 7/7 | 3/7 | 6/7 |
-| Claude after the STE80 Humanizer | 3/7 | 5/7 | 5/7 | 3/7 | 1/7 | 2/7 |
-| Claude with the commas taken out | 0/7 | 5/7 | 3/7 | 2/7 | 2/7 | 3/7 |
-| Claude pretending to be Jaap | 0/7 | 4/7 | 0/7 | 0/7 | 1/7 | 0/7 |
-| Claude as Jaap, with typos | 0/7 | 3/7 | 0/7 | 0/7 | 1/7 | 0/7 |
+| AI passages by model | Commas | Meaning | Style |
+| :---- | :---- | :---- | :---- |
+| Claude at full slop | 7/7 | 2/7 | 7/7 |
+| Claude without instructions | 6/6 | 1/6 | 5/6 |
+| Claude after the STE80 Humanizer | 2/6 | 1/6 | 2/6 |
+| Claude with the commas taken out | 0/7 | 2/7 | 3/7 |
+| Claude pretending to be Jaap | 0/7 | 1/7 | 0/7 |
+| Claude as Jaap, with typos | 0/7 | 1/7 | 0/7 |
 
 <div data-at="versions-end"></div>
 
-This time the humanizer did help and the style network only catches 2 of its 7 passages and taking out the commas works about as well. But what realy works is pretending to be me because then four of the six models dont catch a single passage but to be fair Claude knew exactly what they where looking for.
+This time the humanizer did help and the style network only catches 2 of its 6 passages and taking out the commas works about as well. But what realy works is pretending to be me because then two of the three models dont catch a single passage but to be fair Claude knew exactly what they where looking for.
 
 <div data-at="match"></div>
 
@@ -629,7 +593,7 @@ So now I had a machine that writes like me and a machine that catches it and the
 
 Claude wrote ten passages per round and in the first round the detector caught none of them which was a bit embarassing but it had never seen Claude do an impression before. Claude then tried being boring and being chatty and at some point even typos (like these). By round five all ten where caught and rewriting them did not help.
 
-For the final exam we used a jury of four models and Claude wrote twelve new passages without seeing any scores and the jury caught all twelve. It also accused me in 7 out of 122 passages that I really did write myself so perhaps dont use it in court. And it has only practiced on one forger so somebody else pretending to be me may still get away with it
+For the final exam we used a jury of four models which is the style network and three that are not in the list above and Claude wrote twelve new passages without seeing any scores and the jury caught all twelve. It also accused me in 7 out of 122 passages that I really did write myself so perhaps dont use it in court. And it has only practiced on one forger so somebody else pretending to be me may still get away with it
 
 </div>
 
@@ -638,7 +602,7 @@ For the final exam we used a jury of four models and Claude wrote twelve new pas
 
 ## Try it yourself
 
-Paste a text of a few hundred words or pick one below and model 3 will say who it sounds like. It runs in your own browser and the text does not go anywhere.
+Paste a text of a few hundred words or pick one below and the box will say who it sounds like. The style network is too big for a browser, so this is a simpler detector that looks at grammar and rhythm and gets 86% right. The text does not go anywhere.
 
 <div id="style-detector"><p><em>The box to paste your text in appears here on the blog.</em></p></div>
 <link rel="stylesheet" href="/style-detector/tool.css">
@@ -646,4 +610,4 @@ Paste a text of a few hundred words or pick one below and model 3 will say who i
 
 ## The code
 
-The code of all 6 models, the texts they were tested on and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector). The old essays are private, so for the last chapter there is only [the code and the scores](https://github.com/southriverai/southriverblog/tree/main/style-detector/jury).
+The code of these three models and the others we tried, the texts they were tested on and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector). The old essays are private, so for the last chapter there is only [the code and the scores](https://github.com/southriverai/southriverblog/tree/main/style-detector/jury).

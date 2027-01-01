@@ -12,14 +12,11 @@ My own posts have different problems. They have typos and very long sentences. I
 
 We took six posts that I wrote myself. We used the versions from before any AI changed them. Claude wrote its own post on each of the six topics. We cut all the texts into passages of about a hundred words. Then we asked each model who wrote each passage. We always tested a model on a topic that it had not seen before.
 
-We compared six models. The simplest is first:
+We compared three models. The simplest is first:
 
 1. Counting commas. A text with too many commas is by the robot.
-2. Burrows's Delta. Scholars have used this method since 2002 to find the author of an old play. It compares how often each writer uses the 150 most common words.
-3. Grammar and rhythm. This is a small model with 174 measurements. It measures words such as *the* and *some*, punctuation and the length of sentences.
-4. Runs of three characters. This model cuts the text into pieces of three characters. It looks at the 2,000 most common pieces.
-5. Meaning embeddings. A neural network turns each passage into 384 numbers that describe its meaning.
-6. Style embeddings. This network is called StyleDistance. Its makers trained it to ignore the topic and to look only at the style.
+2. Meaning embeddings. A neural network turns each passage into 384 numbers that describe its meaning.
+3. Style embeddings. This network is called StyleDistance. Its makers trained it to ignore the topic and to look only at the style.
 
 {{at:results}}
 
@@ -57,7 +54,7 @@ Claude also wrote this post. It wrote the post six times, with the same facts ea
 
 {{versions}}
 
-This time the humanizer helped. The style network catches only 2 of its 7 passages. The version without commas does about as well. The versions that imitate me do best. Four of the six models do not catch one passage of them. But Claude knew what the models look for.
+This time the humanizer helped. The style network catches only 2 of its 6 passages. The version without commas does about as well. The versions that imitate me do best. Two of the three models do not catch one passage of them. But Claude knew what the models look for.
 
 {{at:match}}
 
@@ -67,4 +64,4 @@ I now had a machine that writes like me and a machine that catches it. The next 
 
 Claude wrote ten passages in each round. In the first round, the detector caught none of them. It had not seen Claude imitate a person before. Claude then tried a boring style, a chatty style and typos. In round five, the detector caught all ten. Claude rewrote them, but the detector caught them again.
 
-For the final exam, we used a jury of four models. Claude wrote twelve new passages and did not see any scores. The jury caught all twelve. The jury also made mistakes. It said that AI wrote 7 of 122 passages that I wrote myself. It has practiced on only one forger, so a different forger can possibly still fool it.
+For the final exam, we used a jury of four models. One was the style network. The other three are not in the list above. Claude wrote twelve new passages and did not see any scores. The jury caught all twelve. The jury also made mistakes. It said that AI wrote 7 of 122 passages that I wrote myself. It has practiced on only one forger, so a different forger can possibly still fool it.

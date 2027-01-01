@@ -12,14 +12,11 @@ My own posts have different problems. There are typos and sentences that run on 
 
 We started with six posts I wrote myself in the state they were in before any AI touched them. Claude then wrote its own version of each one on the same six topics. We cut all of the texts into passages of about a hundred words and asked each model who wrote them. Every model was tested on a topic it had never seen so it couldn't win by learning that thermals mean Jaap.
 
-We compared six models from very simple to fairly sophisticated:
+We compared three models from very simple to fairly sophisticated:
 
 1. **Counting commas.** If there are too many then it was the robot.
-2. **Burrows's Delta.** A method scholars have used since 2002 to settle who wrote an old play. It compares how often each writer uses the 150 most common words.
-3. **Grammar and rhythm.** A small model with 174 measurements that cover words like *the* and *some* as well as punctuation and sentence length.
-4. **Runs of three characters.** The text is chopped into pieces of three characters and the model looks at the 2000 most common ones.
-5. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
-6. **Style embeddings.** A similar network called StyleDistance that was trained to ignore the topic and capture only how something is written.
+2. **Meaning embeddings.** A neural network turns each passage into 384 numbers that describe what it's about.
+3. **Style embeddings.** A similar network called StyleDistance that was trained to ignore the topic and capture only how something is written.
 
 {{at:results}}
 
@@ -57,7 +54,7 @@ This post was also written by Claude. It was written six times with the same fac
 
 {{versions}}
 
-This time the humanizer did help and the style network catches only 2 of its 7 passages. Taking out the commas works about as well. What works best is imitating me because then four of the six models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
+This time the humanizer did help and the style network catches only 2 of its 6 passages. Taking out the commas works about as well. What works best is imitating me because then two of the three models don't catch a single passage. To be fair Claude knew exactly what they were looking for.
 
 {{at:match}}
 
@@ -67,4 +64,4 @@ At this point I had a machine that writes like me and a machine that catches it 
 
 Claude wrote ten passages per round. In the first round the detector caught none of them because it had never seen Claude imitate anyone. Claude then tried being boring and being chatty and even making typos. By round five all ten were caught and rewriting them didn't help.
 
-For the final exam we used a jury of four models and Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself so it isn't ready for court. And it has only practiced on one forger so someone else imitating me might still get through.
+For the final exam we used a jury of four models: the style network and three that aren't in the list above. Claude wrote twelve new passages without seeing any scores. The jury caught all twelve. It also accused me in 7 of 122 passages that I did write myself so it isn't ready for court. And it has only practiced on one forger so someone else imitating me might still get through.
