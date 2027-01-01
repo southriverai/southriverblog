@@ -1,0 +1,7 @@
+{
+ "recipe": "jaap-2",
+ "notes": "the-vasa",
+ "clean": false,
+ "why": "Ran as a helper inside Claude Code, with about 50,000 tokens of other instructions before the recipe.",
+ "made_by": "claude-opus-5-6 in Claude Code"
+}
