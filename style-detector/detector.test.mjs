@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { featureNames, features, paragraphsOf, passagesOf, wordsOf } from "./lib/features.js";
-import { defaultVersion, imitations, read, samples, topics, versions, versionText } from "./lib/corpus.js";
+import { defaultVersion, imitations, publicVersions, read, samples, topics, versions, versionText } from "./lib/corpus.js";
 import { models } from "./lib/models.js";
 import { fillAllVersions } from "./lib/post.js";
 import { renderPost } from "../site/render.mjs";
@@ -46,7 +46,7 @@ test("the saved model matches the features", () => {
 });
 test("every version Claude wrote states the same numbers", () => {
   const numbers = (v) => new Set(versionText(v.path).replace(/2,000/g, "2000").match(/\d+/g));
-  const [first, ...rest] = versions.filter((v) => v.id !== "human").map(numbers);
+  const [first, ...rest] = publicVersions.filter((v) => v.id !== "human").map(numbers);
   for (const n of rest) assert.deepEqual([...n].sort(), [...first].sort());
 });
 test("the post is built from the results as they are now", () => {
@@ -56,6 +56,14 @@ test("the post is built from the results as they are now", () => {
 test("every version has the same places to flip between, in the same order", () => {
   const places = (v) => read(v.path).match(/^\{\{.+\}\}$/gm);
   for (const v of versions) assert.deepEqual(places(v), places(versions[0]), v.id);
+});
+test("a version for Jaap only is marked as such, and the public ones do not mention it", () => {
+  const post = fillAllVersions(JSON.parse(readFileSync(new URL("results.json", import.meta.url))));
+  for (const v of versions.filter((v) => v.admin)) {
+    const [, shown, rest] = post.match(new RegExp(`^([\\s\\S]*)(<div class="version" data-version="${v.id}"[\\s\\S]*?\\n</div>)`)) ?? [];
+    assert.match(rest, / data-admin data-nosnippet hidden>/);
+    assert.ok(rest.includes(`| ${v.name} |`) && !shown.includes(v.name));
+  }
 });
 test("readers without scripts see one version, and who wrote it", () => {
   const { html, teaser } = renderPost(fillAllVersions(JSON.parse(readFileSync(new URL("results.json", import.meta.url)))));

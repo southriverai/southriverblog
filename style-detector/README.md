@@ -77,7 +77,8 @@ the screen that flips between them and keeps the reader's place. It does that wi
 lines, which every version has in the same order. Between two of those lines a version can split, join
 or add paragraphs freely.
 
-A version with `data-admin` only shows where Jaap is logged in, like the original of the CCC post. It is
+A version with `data-admin` (`admin` in `lib/corpus.js`) only shows where Jaap is logged in, like the original of the CCC post
+and the one by the second imitator, which Jaap is still reading. Only that version has its own row in the table. It is
 hidden, not secret: it is still in the page's source.
 
 Jaap's own rewrite goes in `versions/human.md`. It then becomes the default by itself, and joins the
@@ -96,7 +97,7 @@ The versions in the post were written by Claude in conversation, so they can't b
 | Full slop | notes | a language model with `full-slop.md` |
 | STE80 Humanizer | the text without instructions | a language model with `humanizer.md` and a fixed version of its rules |
 | Pretending to be Jaap | notes | a language model with `jaap.md` and three of his posts |
-| Pretending to be Jaap, second imitator (not in the post) | notes | a language model with `jaap-2.md`, five of his posts and `jaap-edits.md`, three passages he rewrote |
+| Pretending to be Jaap, second imitator (in the post for Jaap only) | notes | a language model with `jaap-2.md`, five of his posts and `jaap-edits.md`, three passages he rewrote |
 
 A generator never writes the same words twice, so the question is how much its scores move. One command runs
 all of them in the right order, scores every text with the four detectors of the post and prints one table:
@@ -155,8 +156,8 @@ Then the second wrote three times about the subject of the slop post. Passages c
 | the slop post | second | 0 of 17 | 2 of 17 | 0 of 17 | 11 of 17 |
 
 On the three new subjects the second imitator is caught much less often. On the slop post it is not, and one more
-round of tuning on that subject did not change it (4 of 5), so that round was dropped and the post still has
-the first imitator only. The second one also explains terms and adds small sums that are not in its notes.
+round of tuning on that subject did not change it (4 of 5), so that round was dropped and readers of the
+post still see the first imitator only. The second one also explains terms and adds small sums that are not in its notes.
 Again **not a clean test**: helpers inside Claude Code, as above, and one language model.
 
 ## The match and the jury

@@ -8,6 +8,7 @@ export const read = (path) => readFileSync(new URL(path, DATA), "utf8");
 
 // The versions of the post, in the order of the table. {{...}} marks a table or chart that all share,
 // and {{at:...}} a place that readers keep when they flip to another version.
+// One marked `admin` shows only where Jaap is logged in, and the other versions do not count it.
 // Jaap's own rewrite joins as soon as versions/human.md exists.
 export const versions = [
   ["human", "Jaap, by hand"],
@@ -15,8 +16,10 @@ export const versions = [
   ["plain", "Claude without instructions"],
   ["humanizer", "Claude after the STE80 Humanizer"],
   ["jaap", "Claude pretending to be Jaap"],
-].map(([id, name]) => ({ id, name, path: `../versions/${id}.md` }))
+  ["jaap-2", "Claude pretending to be Jaap, second try", { admin: true }],
+].map(([id, name, { admin = false } = {}]) => ({ id, name, admin, path: `../versions/${id}.md` }))
   .filter((v) => existsSync(new URL(v.path, DATA)));
+export const publicVersions = versions.filter((v) => !v.admin);
 export const defaultVersion = versions.find((v) => v.id === "human") ?? versions.find((v) => v.id === "jaap");
 export const versionText = (path) => read(path).replace(/^\{\{[\w:-]+\}\}$/gm, "");
 
