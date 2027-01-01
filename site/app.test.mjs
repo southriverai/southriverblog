@@ -117,6 +117,23 @@ test("a new setup code replaces the password and logs the old one out", async ()
   assert.equal((await at("/edit/one", { headers: { cookie } })).status, 401);
 });
 
+test("a login link works once, before it expires, and keeps the password", async () => {
+  const link = { hash: createHash("sha256").update("link").digest("hex"), expires: new Date(Date.now() + 60_000).toISOString() };
+  const fields = { link: "link", next: "/posts/one#version=two" };
+  app = createApp({ store, files, setup, link });
+  assert.equal((await login(fields)).response.status, 401); // no password yet, so nothing to log in to
+  await enter();
+  app = createApp({ store, files, setup, link: { ...link, expires: new Date(Date.now() - 1).toISOString() } });
+  assert.equal((await login(fields)).response.status, 401);
+  app = createApp({ store, files, setup, link });
+  assert.equal((await login({ ...fields, link: "other" })).response.status, 401);
+  const { response, cookie } = await login(fields);
+  assert.equal(response.headers.get("location"), "/posts/one#version=two");
+  assert.equal((await get("/edit/one", cookie)).status, 200);
+  assert.match(await (await login(fields)).response.text(), /already used/);
+  assert.equal((await login({ password: "correct horse battery" })).response.status, 303);
+});
+
 test("wrong passwords are limited for one address", async () => {
   await enter();
   const guesses = await Promise.all(Array.from({ length: 12 }, () => login({ password: "guess guess guess" })));
