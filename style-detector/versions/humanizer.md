@@ -6,13 +6,15 @@ AI does not know what is important. Ask it what to check before a flight. It tel
 
 My own posts have a different problem. Some sentences are half a paragraph long, because I was too lazy to end them. So this blog has slop, and it also has a slob. Claude wrote the slop. I asked Claude to build a detector that can tell the two of us apart. That is like asking the fox to design the lock on the henhouse, but the detector works. It cannot tell you if a text is worth reading. It can only tell you which of us wrote it.
 
+This post uses two words for two different things. A generator writes a text. A detector guesses who wrote a text. There are four generators and three detectors.
+
 {{at:setup}}
 
 ## How the test works
 
-We took six posts that I wrote myself. We used the versions from before any AI changed them, and we fixed only the typos. Claude wrote its own post on each of the six topics. We cut all the texts into passages of about a hundred words. Then we asked each model who wrote each passage. We always tested a model on a topic that it had not seen before.
+We took six posts that I wrote myself. We used the versions from before any AI changed them, and we fixed only the typos. Claude wrote its own post on each of the six topics. We cut all the texts into passages of about a hundred words. Then we asked each detector who wrote each passage. We always tested a detector on a topic that it had not seen before.
 
-We compared three models. The simplest is first:
+We compared three detectors. The simplest is first:
 
 1. Counting commas. A text with too many commas is by the robot.
 2. Meaning embeddings. A neural network turns each passage into 384 numbers that describe its meaning.
@@ -20,11 +22,11 @@ We compared three models. The simplest is first:
 
 {{at:results}}
 
-## Which model won
+## Which detector won
 
 {{models}}
 
-The style network won. It gets 132 of 135 passages right. The meaning network is only a little better than a coin. Claude and I wrote about the same topics, so the meaning does not show who the writer is. The comma counter came second.
+The style detector won. It gets 132 of 135 passages right. The meaning detector is only a little better than a coin. Claude and I wrote about the same topics, so the meaning does not show who the writer is. The comma detector came second.
 
 {{chart}}
 
@@ -34,7 +36,7 @@ I use about two commas per hundred words. Claude uses almost six. Claude also pu
 
 ## What a detector cannot do
 
-These models know only two writers, and they always choose one of them. I gave them the first chapters of *Alice in Wonderland*. The comma counter said that AI wrote every passage. Lewis Carroll died in 1898, so he has a good alibi.
+These detectors know only two writers, and they always choose one of them. I gave them the first chapters of *Alice in Wonderland*. The comma detector said that AI wrote every passage. Lewis Carroll died in 1898, so he has a good alibi.
 
 Other AI detectors probably have the same problem. They look for a style, and some humans write in that style.
 
@@ -42,14 +44,14 @@ Other AI detectors probably have the same problem. They look for a style, and so
 
 ## Four versions of this post
 
-Claude also wrote this post. It wrote the post four times, with the same facts each time. Use the bar at the bottom to change the version. This is how many passages of each version the models call AI:
+Claude also wrote this post. It used four generators, and each got the same facts. Use the bar at the bottom to change the version. This is how many passages by each generator the detectors call AI:
 
 {{versions}}
 
-The [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) is a set of rules to make a text sound less like AI. The rules fool the comma counter. But the style network still catches 3 of the 4 passages. The version that imitates me does better. Two of the three models do not catch one passage of it. But Claude knew what the models look for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). This is a set of rules to make a text sound less like AI. The rules fool the comma detector. But the style detector still catches 3 of the 4 passages. The generator that imitates me does better. The style detector catches only 1 of its 5 passages. The other two detectors catch none. But Claude knew what the detectors look for.
 
 {{at:match}}
 
 ## Can Claude learn to write like me?
 
-I now had a machine that writes like me and a machine that catches it. The next step was a contest between them. In the first round, Claude fooled the detector every time. But the detector learned from every fake. In round five, it caught all ten. The detector also made mistakes. It said that AI wrote 12 of 122 passages that I wrote myself. Do not use it in court.
+I now had a generator that writes like me and a detector that catches it. The next step was a contest between them. In the first round, the generator fooled the detector every time. But the detector learned from every fake. In round five, it caught all ten. The detector also made mistakes. It said that AI wrote 12 of 122 passages that I wrote myself. Do not use it in court.

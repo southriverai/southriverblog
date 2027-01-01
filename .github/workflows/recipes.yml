@@ -1,4 +1,4 @@
-# Runs the ways of writing in style-detector/recipes/ and scores the texts. Only starts by hand, with
+# Runs the generators in style-detector/recipes/ and scores the texts. Only starts by hand, with
 # "Run workflow" on GitHub. The key is the repository secret RECIPES_API_KEY. It changes nothing in the
 # repository: the table is on the page of the run and the texts are in its download.
 name: Writing recipes
@@ -9,7 +9,7 @@ on:
         description: How many times
         default: "3"
       only:
-        description: Which way of writing
+        description: Which generator
         type: choice
         default: all
         options: [all, full-slop, jaap, plain, humanizer]

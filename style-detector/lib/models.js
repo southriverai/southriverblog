@@ -64,7 +64,7 @@ const dot = (a, b) => {
 };
 
 // Logistic regression, solved through the passage-by-passage products, which stays fast when there
-// are thousands of features. Vectors are scaled so that `l2` means the same for every model.
+// are thousands of features. Vectors are scaled so that `l2` means the same for every detector.
 // Returns one scorer for each strength of the penalty.
 function logistic(samples, prepare, strengths, steps = 1500, rate = 0.1) {
   const vector = prepare(samples);

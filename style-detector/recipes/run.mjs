@@ -1,4 +1,4 @@
-// Runs every way of writing a number of times, scores all texts with the three detectors of the post
+// Runs every generator a number of times, scores all texts with the three detectors of the post
 // and prints one table.
 //
 //   npm install                         # once, in style-detector/
@@ -8,7 +8,7 @@
 //   node recipes/run.mjs --dry-run      # shows what it would do and cost, calls nothing
 //   node recipes/run.mjs --score-only   # only scores the texts that are already there
 //
-// The key is read from RECIPES_API_KEY. The model gets the output of prompt.mjs and nothing else: no
+// The key is read from RECIPES_API_KEY. The generator gets the output of prompt.mjs and nothing else: no
 // system prompt, no tools, no earlier messages. Each text is saved with a .json that holds the settings.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -29,18 +29,18 @@ const PRICE = { "claude-opus-5-6": [4, 20] }; // dollars per million tokens in a
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 const run = (command, args, options = {}) => execFileSync(command, args, { cwd: ROOT, stdio: ["pipe", "inherit", "inherit"], maxBuffer: 1 << 28, ...options });
 
-/** One call. There is no fallback to another model: a text by another model would not be the same recipe. */
+/** One call. There is no fallback to another language model: its text would not be by the same generator. */
 export async function ask(client, { model, effort, text }) {
-  // These models take no temperature or seed, and always decide themselves how long to think.
+  // These language models take no temperature or seed, and always decide themselves how long to think.
   const request = { model, max_tokens: MAX_TOKENS, output_config: { effort }, messages: [{ role: "user", content: text }] };
   const answer = await client.messages.stream(request).finalMessage();
-  if (answer.stop_reason !== "end_turn") throw new Error(`The model stopped early: ${answer.stop_reason}`);
+  if (answer.stop_reason !== "end_turn") throw new Error(`The generator stopped early: ${answer.stop_reason}`);
   const written = answer.content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
-  if (!written) throw new Error("The model gave no text");
+  if (!written) throw new Error("The generator gave no text");
   return { written: `${written}\n`, servedBy: answer.model, usage: { input_tokens: answer.usage.input_tokens, output_tokens: answer.usage.output_tokens } };
 }
 
-/** Writes one set of texts: each way once. Returns what it cost in tokens. */
+/** Writes one set of texts: each generator once. Returns what it cost in tokens. */
 export async function writeSet(client, { ways, notes, name, number, model, effort, rules, folder }) {
   const used = { input_tokens: 0, output_tokens: 0 };
   const save = (way, text, about) => {
@@ -64,7 +64,7 @@ export async function writeSet(client, { ways, notes, name, number, model, effor
   return used;
 }
 
-/** The ways to run for --only. The humanizer needs the text without instructions first. */
+/** The generators to run for --only. The humanizer needs the text without instructions first. */
 export const waysFor = (only) => (only ? WAYS.filter((w) => w === only || (w === "plain" && only === "humanizer")) : WAYS);
 
 export const nextNumber = (folder, name) =>
@@ -133,7 +133,7 @@ async function main() {
     if (o["dry-run"]) {
       // About 3.5 characters a token. Thinking is the unknown: 1,000 to 6,000 tokens out for each text.
       const input = ways.reduce((a, w) => a + prompt(w, notes, rules).length / 3.5, 0);
-      console.log(`${runs} x ${ways.join(", ")} with ${o.model}, effort ${o.effort}: ${runs * ways.length} calls, about ${Math.round(input)} tokens in per set.`);
+      console.log(`${runs} x the generators ${ways.join(", ")} with ${o.model}, effort ${o.effort}: ${runs * ways.length} calls, about ${Math.round(input)} tokens in per set.`);
       if (price) console.log(`Roughly $${[1000, 6000].map((out) => ((runs * (input * price[0] + ways.length * (1500 + out) * price[1])) / 1e6).toFixed(2)).join(" to $")}.`);
       return;
     }
@@ -145,7 +145,7 @@ async function main() {
     const first = nextNumber(folder, name);
     const used = { input_tokens: 0, output_tokens: 0 };
     for (let i = 0; i < runs; i++) {
-      console.log(`Set ${i + 1} of ${runs}`);
+      console.log(`Set ${i + 1} of ${runs}, by generator`);
       const u = await writeSet(client, { ways, notes, name, number: first + i, model: o.model, effort: o.effort, rules, folder });
       for (const k of Object.keys(used)) used[k] += u[k];
     }
