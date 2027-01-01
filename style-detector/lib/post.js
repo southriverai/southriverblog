@@ -1,5 +1,5 @@
 // Fills the shared tables, the chart and the paste-your-own box into a version of the post.
-import { defaultVersion, read, versions } from "./corpus.js";
+import { defaultVersion, publicVersions, read, versions } from "./corpus.js";
 
 // The post shows four of the seven detectors, numbered 1 to 4. The rest are in results.json and the README.
 const SHOWN = { commas: "Comma", meaning: "Meaning", style: "Style", imitation: "Imitation" };
@@ -18,11 +18,11 @@ function modelTable(results) {
   );
 }
 
-function versionTable(results) {
+function versionTable(results, admin) {
   const comparison = shown(results);
   return table(
     ["Generator", ...comparison.map((m) => SHOWN[m.id])],
-    versions.map((v) => [v.name, ...comparison.map((m) => `${m.versions[v.id].calledAI}/${m.versions[v.id].passages}`)]),
+    (admin ? versions : publicVersions).map((v) => [v.name, ...comparison.map((m) => `${m.versions[v.id].calledAI}/${m.versions[v.id].passages}`)]),
   );
 }
 
@@ -51,11 +51,11 @@ const repository = "https://github.com/southriverai/southriverblog/tree/main/sty
 const at = (key) => `<div data-at="${key}"></div>`;
 
 /** One version as a post of its own. */
-export function fillPost(source, results) {
+export function fillPost(source, results, admin = false) {
   const parts = { models: modelTable, versions: versionTable, chart, box };
   return source.replace(/^\{\{(at:)?([\w-]+)\}\}$/gm, (_, place, name) => {
     if (place) return at(name);
-    const part = parts[name](results);
+    const part = parts[name](results, admin);
     // A table or chart is the same in every version, so it is a fixed place too.
     return name === "box" ? part : `${at(`${name}-start`)}\n\n${part}\n\n${at(`${name}-end`)}`;
   });
@@ -68,13 +68,13 @@ export function fillAllVersions(results) {
   const title = read(defaultVersion.path).match(/^# .+$/m)[0];
   const texts = [defaultVersion, ...versions.filter((v) => v !== defaultVersion)].map((v) => {
     const { calledAI, passages } = style.versions[v.id];
-    let text = fillPost(read(v.path).replace(/^# .+$/m, "").replace(/^\{\{box\}\}$/m, ""), results).trim();
+    let text = fillPost(read(v.path).replace(/^# .+$/m, "").replace(/^\{\{box\}\}$/m, ""), results, v.admin).trim();
     if (v !== defaultVersion) text = text.replace(/<style>.*?<\/style>\n?/g, "");
     const order = versions.indexOf(v);
-    return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="The style detector calls ${calledAI} of ${passages} passages AI"${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
+    return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="The style detector calls ${calledAI} of ${passages} passages AI"${v.admin ? " data-admin data-nosnippet" : ""}${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
   });
   // Says who wrote it before the first line, because most versions say "I" for Jaap.
-  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${["", "one", "two", "three", "four", "five", "six"][versions.length]} versions. Flip between them with the bar at the bottom. `;
+  const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${["", "one", "two", "three", "four", "five", "six"][publicVersions.length]} versions. Flip between them with the bar at the bottom. `;
   const byline = `*${author}[Code and results](${repository}).*\n\n`;
   return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box(results)}\n\n## The code\n\nThe code of these four detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](${repository}).\n`;
 }
