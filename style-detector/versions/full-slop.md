@@ -33,14 +33,6 @@ Let that sink in. The style detector takes the crown, with a remarkable 132 of 1
 
 The numbers speak for themselves. I use around two commas per hundred words, while Claude uses almost six. Even more striking, Claude places a comma right before *and* or *or* ten times as often as I do. It's not a quirk — it's a fingerprint.
 
-{{at:caution}}
-
-## A cautionary tale
-
-It's important to note that these detectors have only ever met two writers, and they will always choose one of them. When I fed them the opening chapters of *Alice in Wonderland*, the comma detector flagged every single passage as AI. Lewis Carroll died in 1898 — a rock-solid alibi.
-
-And that points to a deeper truth, one that likely extends to other AI detectors, too. They don't detect AI — they detect style. And somewhere out there, a very real human is writing in exactly that style.
-
 {{at:versions}}
 
 ## One post, four voices
@@ -49,7 +41,7 @@ Now for the twist: this post was written by Claude, too. Not by one generator, b
 
 {{versions}}
 
-And here's where it gets interesting. One generator harnesses the power of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI. It sails right past the comma detector. The style detector? Not so easily fooled: it still catches 3 of its 5 passages. But the true master of disguise is the generator that imitates me — the style detector catches just 1 of its 5 passages, while the imitation detector catches 3. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. One generator harnesses the power of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI. It sails right past the comma detector. The style detector? Not so easily fooled: it still catches 2 of its 4 passages. But the true master of disguise is the generator that imitates me — the style detector catches just 1 of its 4 passages, while the imitation detector catches 3. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 {{at:match}}
 
