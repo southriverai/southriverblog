@@ -78,8 +78,8 @@ lines, which every version has in the same order. Between two of those lines a v
 or add paragraphs freely.
 
 A version with `data-admin` (`admin` in `lib/corpus.js`) only shows where Jaap is logged in, like the original of the CCC post
-and the one by the second imitator, which Jaap is still reading. Only that version has its own row in the table. It is
-hidden, not secret: it is still in the page's source.
+and the ones by the second and third imitator, which Jaap is still reading. Only those versions have rows for them in the table. They are
+hidden, not secret: they are still in the page's source.
 
 Jaap's own rewrite goes in `versions/human.md`. It then becomes the default by itself, and joins the
 scores and the table at the next `evaluate.mjs` (after `embed.py`).
@@ -98,6 +98,7 @@ The versions in the post were written by Claude in conversation, so they can't b
 | STE80 Humanizer | the text without instructions | a language model with `humanizer.md` and a fixed version of its rules |
 | Pretending to be Jaap | notes | a language model with `jaap.md` and three of his posts |
 | Pretending to be Jaap, second imitator (in the post for Jaap only) | notes | a language model with `jaap-2.md`, five of his posts and `jaap-edits.md`, three passages he rewrote |
+| Pretending to be Jaap, third imitator (in the post for Jaap only) | notes | a language model with `jaap-3.md` and the same examples |
 
 A generator never writes the same words twice, so the question is how much its scores move. One command runs
 all of them in the right order, scores every text with the four detectors of the post and prints one table:
@@ -159,6 +160,27 @@ On the three new subjects the second imitator is caught much less often. On the 
 round of tuning on that subject did not change it (4 of 5), so that round was dropped and readers of the
 post still see the first imitator only. The second one also explains terms and adds small sums that are not in its notes.
 Again **not a clean test**: helpers inside Claude Code, as above, and one language model.
+
+### The third imitator
+
+Jaap's posts have longer sentences and more abstract words than the second imitator, are mostly in the present tense,
+and give the main point most of the room. `jaap-3.md` asks for that, and lets the generator leave out small facts.
+After a first draft of the recipe one more habit of Claude turned up: words of all or nothing such as "everything",
+"nothing" and "the same". The final recipe warns against them. Passages called AI, with the jury from [`jury/`](jury/README.md):
+
+| Subject | Imitator | Style | Imitation | Jury |
+| --- | --- | --- | --- | --- |
+| the slop post | second, the version in the post | 0 of 6 | 4 of 6 | 6 of 6 |
+| the slop post | third, first draft | 0 of 5 | 4 of 5 | 3 of 5 |
+| the slop post | third, final | 0 of 5 | 0 of 5 | 2 of 5 |
+| three other subjects | second | 1 of 33 | 5 of 33 | 30 of 33 |
+| the same three | third, first draft | 3 of 14 | 4 of 14 | 12 of 14 |
+| two new subjects | third, final | 1 of 7 | 1 of 7 | 6 of 7 |
+
+So it is better on the slop post, which it was tuned on, and not clearly better elsewhere. This test is **weaker than the earlier ones**:
+each text was written once, in the conversation that made the recipe, by a writer that knew the detectors and the
+earlier scores (`recipes/runs/jaap-3/`). The notes for
+the two new subjects were written there too. The detectors were not changed.
 
 ## The match and the jury
 

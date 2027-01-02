@@ -59,8 +59,11 @@ test("every version has the same places to flip between, in the same order", () 
 });
 test("a version for Jaap only is marked as such, and the public ones do not mention it", () => {
   const post = fillAllVersions(JSON.parse(readFileSync(new URL("results.json", import.meta.url))));
-  for (const v of versions.filter((v) => v.admin)) {
-    const [, shown, rest] = post.match(new RegExp(`^([\\s\\S]*)(<div class="version" data-version="${v.id}"[\\s\\S]*?\\n</div>)`)) ?? [];
+  const hidden = versions.filter((v) => v.admin);
+  // The versions for Jaap only come last, and everything before them is public.
+  const shown = post.slice(0, post.indexOf(`data-version="${hidden[0]?.id}"`));
+  for (const v of hidden) {
+    const [, , rest] = post.match(new RegExp(`^([\\s\\S]*)(<div class="version" data-version="${v.id}"[\\s\\S]*?\\n</div>)`)) ?? [];
     assert.match(rest, / data-admin data-nosnippet hidden>/);
     assert.ok(rest.includes(`| ${v.name} |`) && !shown.includes(v.name));
   }

@@ -359,7 +359,7 @@ The main problem with text written by AI is that the AI doesn't know what is imp
 
 Now my own posts are not exactly a pleasure cruise either. They contain sentences that go on for half a paragraph because I could not be bothered to end them. This means the blog currently has both slop and a slob. The slop was written by Claude and I asked Claude to build a detector that can tell the two of us apart. Although this is a bit like having the fox design the lock on the henhouse the thing does work. Note that it only says who wrote a text. Whether the text is worth reading is a different question and the detector has no answer to it.
 
-Before we go on there are two words you will need. A **generator** writes a text and a **detector** guesses who wrote it. We ended up with five generators and four detectors.
+Before we go on there are two words you will need. A **generator** writes a text and a **detector** guesses who wrote it. We ended up with six generators and four detectors.
 
 <div data-at="setup"></div>
 
@@ -415,9 +415,9 @@ Other AI detectors probably have the same problem. What they look for is a style
 
 <div data-at="versions"></div>
 
-## The same post five times
+## The same post six times
 
-Claude wrote this post as well. In fact it wrote the post five times with five different generators that all got the same facts. Two of these generators imitate me. You can switch between the versions with the bar at the bottom of the page. The table below shows how many passages by each generator are called AI by the detectors.
+Claude wrote this post as well. In fact it wrote the post six times with six different generators that all got the same facts. Three of these generators imitate me. You can switch between the versions with the bar at the bottom of the page. The table below shows how many passages by each generator are called AI by the detectors.
 
 <div data-at="versions-start"></div>
 
@@ -428,6 +428,7 @@ Claude wrote this post as well. In fact it wrote the post five times with five d
 | Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
 | Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
 | Claude pretending to be Jaap, second try | 0/6 | 1/6 | 0/6 | 4/6 |
+| Claude pretending to be Jaap, third try | 0/5 | 0/5 | 0/5 | 0/5 |
 
 <div data-at="versions-end"></div>
 
@@ -438,6 +439,97 @@ Claude wrote this post as well. In fact it wrote the post five times with five d
 At this point we had a generator that writes like me and a style detector that fell for it. The obvious next step is to let the two compete. Claude wrote twelve more imitations and the imitation detector (number four on the list) was trained on those. On topics it had not seen before it catches 22 of the 32 imitated passages. The style detector only catches 3 of them. Both also accused me of being Claude in 3 of the 105 passages that I did write myself. With a third of the imitations still getting through I would not take this detector to court just yet.
 
 Then it was the generator's turn again. We built a second imitator that gets to read more of my posts, together with passages that I had rewritten. It is also told what gave the first one away: the word "and" everywhere, hardly any commas and short tidy paragraphs. Both imitators then wrote about three new subjects. Of the 25 passages by the first imitator the imitation detector catches 11. For the second imitator that number drops to 5 out of 33.
+
+</div>
+
+<div class="version" data-version="jaap-3" data-order="5" data-name="Claude pretending to be Jaap, third try" data-note="The style detector calls 0 of 5 passages AI" data-admin data-nosnippet hidden>
+
+## What makes slop so tiring
+
+The biggest problem with AI writing is that an AI has no idea what is important. Ask for the things you should check on a flying day and you will be presented with a list: weather, equipment, clothing and physical condition, all given equal weight. Bad weather can kill you while the wrong jacket makes you cold. Since the writer has not made a selection all of the sorting is left to the reader and after a few paragraphs of that most people are exhausted.
+
+Now my own writing is not exactly considerate either. Some of my sentences take up half a paragraph because I could not be bothered to end them, so at the moment this blog contains slop as well as a slob. Claude is responsible for the slop and I asked Claude to build a detector that can tell the two of us apart. Having a fox design the lock on your henhouse has some obvious downsides but in this case it works. Keep in mind that all these detectors can say is who wrote a text. Are any of these texts worth reading? They have no opinion on that.
+
+Some terminology. A **generator** writes a text and a **detector** guesses who wrote it. We have six generators and four detectors.
+
+<div data-at="setup"></div>
+
+## How to test a detector
+
+Testing a detector requires texts of which we already know the writer. I have six older posts that were written when no AI was involved yet, and apart from some corrected typos those are still as they were. Claude then wrote its own posts on these six topics. We cut all of them into passages of about a hundred words and for each passage the detector has to decide which of us is responsible.
+
+An important caveat is that topics give away a lot. If a detector can train on part of a paragliding post and is then tested on the rest it will learn that “thermals” mean Jaap, and will get excellent scores without learning much about writing. To prevent this our detectors are always tested on a topic that was kept out of their training.
+
+These are the four detectors, in order of increasing sophistication:
+
+1. **Counting commas**: too many commas in a passage means robot.
+2. **Meaning embeddings**: a neural network that reduces a passage to 384 numbers describing what it is about.
+3. **Style embeddings**: a similar network called StyleDistance, trained to ignore the topic and look at style.
+4. **Style embeddings plus imitations**: the network of number three, but this detector is also trained on texts where Claude is imitating me.
+
+<div data-at="results"></div>
+
+## Who won
+
+<div data-at="models-start"></div>
+
+| Detector | Jaap's passages right | Claude's passages right | Average |
+| :---- | :---- | :---- | :---- |
+| 1. Counting commas | 94 of 105 | 26 of 30 | 88% |
+| 2. Meaning embeddings | 63 of 105 | 20 of 30 | 63% |
+| 3. Style embeddings | 102 of 105 | 30 of 30 | **99%** |
+| 4. Style embeddings plus imitations | 102 of 105 | 29 of 30 | 97% |
+
+<div data-at="models-end"></div>
+
+With 132 out of 135 passages right the style detector is the clear winner. Meaning embeddings on the other hand are barely better than flipping a coin. Given the setup that makes sense, we wrote about identical topics so a description of the topic says very little about the writer. A bit more embarrassing for modern technology is that the meaning detector also loses to counting commas.
+
+<div data-at="chart-start"></div>
+
+<figure class="bars" role="img" aria-label="Commas per 100 words. Jaap, six posts 2.1, Claude, the same six topics 5.7.">
+<figcaption>Commas per 100 words</figcaption>
+<div class="me">Jaap, six posts<span><i style="width:29.9%"></i>2.1</span></div>
+<div>Claude, the same six topics<span><i style="width:82.0%"></i>5.7</span></div>
+</figure>
+
+<div data-at="chart-end"></div>
+
+How can something that simple work? Mostly because our habits are so far apart. I use about two commas per hundred words and Claude uses almost six. The most typical ones are directly in front of an *and* or an *or*, where the density of commas in Claude's texts is ten times that in mine.
+
+<div data-at="caution"></div>
+
+## Lewis Carroll, robot
+
+All of these detectors live in a world with exactly two writers and will always pick one of them. To see what that means in practice we gave the comma detector the opening chapters of *Alice in Wonderland* and it labeled all of the passages as AI. Lewis Carroll died in 1898, which I would consider a decent alibi.
+
+Other AI detectors are probably vulnerable to this as well. They look for a certain style and given the amount of people on this planet some of them will just happen to write that way.
+
+<div data-at="versions"></div>
+
+## Six versions of this post
+
+This post was written by Claude as well, once with each of our generators and always from identical facts. Three of these generators are trying to be me. You can switch between the versions using the bar at the bottom of your screen, and the table below shows how many passages of each are considered AI by our detectors.
+
+<div data-at="versions-start"></div>
+
+| Generator | Comma | Meaning | Style | Imitation |
+| :---- | :---- | :---- | :---- | :---- |
+| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
+| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
+| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
+| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
+| Claude pretending to be Jaap, second try | 0/6 | 1/6 | 0/6 | 4/6 |
+| Claude pretending to be Jaap, third try | 0/5 | 0/5 | 0/5 | 0/5 |
+
+<div data-at="versions-end"></div>
+
+<div data-at="match"></div>
+
+## Can Claude learn to be me?
+
+Once you have a generator that writes like me and a style detector that falls for it the logical next step is a competition between them. To give our detectors a better chance Claude wrote twelve more imitations and these were used to train the imitation detector, number four on the list. On topics it has never seen it catches 22 out of 32 imitated passages where the style detector catches 3. Their rate of false accusations is equal, out of the 105 passages I did write they each attributed 3 to Claude.
+
+Still, about a third of the imitations get through. I would not want to see people convicted on that kind of evidence, or at least not while I am one of the suspects.
 
 </div>
 
