@@ -1,4 +1,4 @@
-// Fills the shared tables, the chart and the paste-your-own box into a version of the post.
+// Fills the shared tables and the chart into a version of the post.
 import { defaultVersion, publicVersions, read, versions } from "./corpus.js";
 
 // The post shows four of the seven detectors, numbered 1 to 4. The rest are in results.json and the README.
@@ -38,26 +38,17 @@ ${bars.map(([n, v, cls]) => `<div${cls ? ` class="${cls}"` : ""}>${n}<span><i st
 </figure>`;
 }
 
-// The style detector is too big for a browser, so the box runs the grammar detector.
-const box = ({ comparison }) => `## Try it yourself
-
-Paste a text of a few hundred words or pick one below and the box will say who it sounds like. The style detector is too big for a browser, so this is a simpler one that looks at grammar and rhythm and gets ${percent(comparison.find((m) => m.id === "grammar").balanced)} right. The text does not go anywhere.
-
-<div id="style-detector"><p><em>The box to paste your text in appears here on the blog.</em></p></div>
-<link rel="stylesheet" href="/style-detector/tool.css">
-<script type="module" src="/style-detector/tool.js"></script>`;
-
 const repository = "https://github.com/southriverai/southriverblog/tree/main/style-detector";
 const at = (key) => `<div data-at="${key}"></div>`;
 
 /** One version as a post of its own. */
 export function fillPost(source, results, admin = false) {
-  const parts = { models: modelTable, versions: versionTable, chart, box };
+  const parts = { models: modelTable, versions: versionTable, chart };
   return source.replace(/^\{\{(at:)?([\w-]+)\}\}$/gm, (_, place, name) => {
     if (place) return at(name);
     const part = parts[name](results, admin);
     // A table or chart is the same in every version, so it is a fixed place too.
-    return name === "box" ? part : `${at(`${name}-start`)}\n\n${part}\n\n${at(`${name}-end`)}`;
+    return `${at(`${name}-start`)}\n\n${part}\n\n${at(`${name}-end`)}`;
   });
 }
 
@@ -68,7 +59,7 @@ export function fillAllVersions(results) {
   const title = read(defaultVersion.path).match(/^# .+$/m)[0];
   const texts = [defaultVersion, ...versions.filter((v) => v !== defaultVersion)].map((v) => {
     const { calledAI, passages } = style.versions[v.id];
-    let text = fillPost(read(v.path).replace(/^# .+$/m, "").replace(/^\{\{box\}\}$/m, ""), results, v.admin).trim();
+    let text = fillPost(read(v.path).replace(/^# .+$/m, ""), results, v.admin).trim();
     if (v !== defaultVersion) text = text.replace(/<style>.*?<\/style>\n?/g, "");
     const order = versions.indexOf(v);
     return `<div class="version" data-version="${v.id}" data-order="${order}" data-name="${v.name}" data-note="The style detector calls ${calledAI} of ${passages} passages AI"${v.admin ? " data-admin data-nosnippet" : ""}${v === defaultVersion ? "" : " hidden"}>\n\n${text}\n\n</div>`;
@@ -76,5 +67,5 @@ export function fillAllVersions(results) {
   // Says who wrote it before the first line, because most versions say "I" for Jaap.
   const author = defaultVersion.id === "human" ? "" : `Written by Claude, in ${["", "one", "two", "three", "four", "five", "six"][publicVersions.length]} versions. Flip between them with the bar at the bottom. `;
   const byline = `*${author}[Code and results](${repository}).*\n\n`;
-  return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n${box(results)}\n\n## The code\n\nThe code of these four detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](${repository}).\n`;
+  return `${title}\n\n${byline}${texts.join("\n\n")}\n\n<link rel="stylesheet" href="/style-detector/versions.css">\n<script type="module" src="/style-detector/versions.js"></script>\n\n## The code\n\nThe code of these four detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](${repository}).\n`;
 }
