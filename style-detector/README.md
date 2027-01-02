@@ -31,8 +31,8 @@ Jaap's voice. No detector trained on them. Against the comma detector, only dete
 only detector 5 clearly worse. Everything is in `results.json`.
 
 Detectors 3 to 7 are logistic regressions on different numbers. How strongly each one is held back is
-chosen inside the training topics. Detector 3 is the one in the box in the post, because it runs in a
-browser and can say why.
+chosen inside the training topics. Detector 3 is the one whose reasons can be read, so it is saved in
+`model.json`.
 
 ## The imitation detector
 
@@ -193,5 +193,4 @@ node build-post.mjs   # writes the post with the new numbers
 node --test
 ```
 
-`page/` is the box in the post where readers paste their own text. It runs in the browser and sends
-nothing anywhere.
+`page/` is the bar that flips between the versions of a post.

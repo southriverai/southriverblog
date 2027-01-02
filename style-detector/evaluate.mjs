@@ -1,5 +1,5 @@
-// Compares the detectors on posts they were not trained on, then trains detector 3 for the box in the
-// post. Writes results.json and model.json.
+// Compares the detectors on posts they were not trained on, then trains detector 3 on all of them.
+// Writes results.json and model.json.
 import { readdirSync, writeFileSync } from "node:fs";
 import { featureNames, paragraphsOf, passagesOf } from "./lib/features.js";
 import { MIN_WORDS, imitations, read, samples, topics, versions, versionText } from "./lib/corpus.js";
@@ -82,7 +82,7 @@ const comparison = models.map(({ id, name, fit }, i) => {
   };
 });
 
-// Detector 3 in detail: it is the one in the box, and the one whose reasons can be read.
+// Detector 3 in detail: it is the one whose reasons can be read.
 const grammar = models.find((m) => m.id === "grammar");
 const { l2 } = grammar.fit(all);
 const model = train(all, { l2 });

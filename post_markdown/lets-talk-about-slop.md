@@ -444,14 +444,6 @@ Then it was the generator's turn again. We built a second imitator that gets to 
 <link rel="stylesheet" href="/style-detector/versions.css">
 <script type="module" src="/style-detector/versions.js"></script>
 
-## Try it yourself
-
-Paste a text of a few hundred words or pick one below and the box will say who it sounds like. The style detector is too big for a browser, so this is a simpler one that looks at grammar and rhythm and gets 83% right. The text does not go anywhere.
-
-<div id="style-detector"><p><em>The box to paste your text in appears here on the blog.</em></p></div>
-<link rel="stylesheet" href="/style-detector/tool.css">
-<script type="module" src="/style-detector/tool.js"></script>
-
 ## The code
 
 The code of these four detectors and the others we tried, the recipes of the generators, the texts the detectors were tested on and the results are [on GitHub](https://github.com/southriverai/southriverblog/tree/main/style-detector).

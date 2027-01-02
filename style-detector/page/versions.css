@@ -14,8 +14,6 @@
 .vs select option { color: #24292d; background: #fff; }
 .vs button:focus-visible, .vs-pick:has(:focus-visible) { outline: 2px solid var(--link, #1f6f8b); outline-offset: 2px; }
 body:has(.vs) { padding-bottom: 76px; }
-/* Leaves room for the keyboard while someone types in the box. */
-body:has(#style-detector textarea:focus) .vs { display: none; }
 @media (max-width: 560px) {
   .vs { padding-left: 8px; padding-right: 8px; font-size: 14px; }
   .vs-row { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 6px; }

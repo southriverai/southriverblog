@@ -67,7 +67,7 @@ The old address, https://southriverblog.vercel.app, redirects to https://blog.so
 ## The style detector
 
 `style-detector/` holds the code, texts and results behind the post "Let's talk about slop". The build
-copies its paste-your-own-text box to `/style-detector/`. See [its README](style-detector/README.md).
+copies the bar that flips between versions to `/style-detector/`. See [its README](style-detector/README.md).
 
 ## The old GitHub Pages address
 
