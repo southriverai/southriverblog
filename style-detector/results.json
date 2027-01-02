@@ -89,6 +89,10 @@
     "jaap-2": {
      "calledAI": 0,
      "passages": 6
+    },
+    "jaap-3": {
+     "calledAI": 0,
+     "passages": 5
     }
    },
    "others": {
@@ -194,6 +198,10 @@
     "jaap-2": {
      "calledAI": 4,
      "passages": 6
+    },
+    "jaap-3": {
+     "calledAI": 2,
+     "passages": 5
     }
    },
    "others": {
@@ -299,6 +307,10 @@
     "jaap-2": {
      "calledAI": 1,
      "passages": 6
+    },
+    "jaap-3": {
+     "calledAI": 1,
+     "passages": 5
     }
    },
    "others": {
@@ -404,6 +416,10 @@
     "jaap-2": {
      "calledAI": 0,
      "passages": 6
+    },
+    "jaap-3": {
+     "calledAI": 0,
+     "passages": 5
     }
    },
    "others": {
@@ -509,6 +525,10 @@
     "jaap-2": {
      "calledAI": 1,
      "passages": 6
+    },
+    "jaap-3": {
+     "calledAI": 0,
+     "passages": 5
     }
    },
    "others": {
@@ -614,6 +634,10 @@
     "jaap-2": {
      "calledAI": 0,
      "passages": 6
+    },
+    "jaap-3": {
+     "calledAI": 0,
+     "passages": 5
     }
    },
    "others": {
@@ -719,6 +743,10 @@
     "jaap-2": {
      "calledAI": 4,
      "passages": 6
+    },
+    "jaap-3": {
+     "calledAI": 0,
+     "passages": 5
     }
    },
    "others": {

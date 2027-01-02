@@ -17,6 +17,7 @@ export const versions = [
   ["humanizer", "Claude after the STE80 Humanizer"],
   ["jaap", "Claude pretending to be Jaap"],
   ["jaap-2", "Claude pretending to be Jaap, second try", { admin: true }],
+  ["jaap-3", "Claude pretending to be Jaap, third try", { admin: true }],
 ].map(([id, name, { admin = false } = {}]) => ({ id, name, admin, path: `../versions/${id}.md` }))
   .filter((v) => existsSync(new URL(v.path, DATA)));
 export const publicVersions = versions.filter((v) => !v.admin);

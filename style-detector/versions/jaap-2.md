@@ -6,7 +6,7 @@ The main problem with text written by AI is that the AI doesn't know what is imp
 
 Now my own posts are not exactly a pleasure cruise either. They contain sentences that go on for half a paragraph because I could not be bothered to end them. This means the blog currently has both slop and a slob. The slop was written by Claude and I asked Claude to build a detector that can tell the two of us apart. Although this is a bit like having the fox design the lock on the henhouse the thing does work. Note that it only says who wrote a text. Whether the text is worth reading is a different question and the detector has no answer to it.
 
-Before we go on there are two words you will need. A **generator** writes a text and a **detector** guesses who wrote it. We ended up with five generators and four detectors.
+Before we go on there are two words you will need. A **generator** writes a text and a **detector** guesses who wrote it. We ended up with six generators and four detectors.
 
 {{at:setup}}
 
@@ -45,9 +45,9 @@ Other AI detectors probably have the same problem. What they look for is a style
 
 {{at:versions}}
 
-## The same post five times
+## The same post six times
 
-Claude wrote this post as well. In fact it wrote the post five times with five different generators that all got the same facts. Two of these generators imitate me. You can switch between the versions with the bar at the bottom of the page. The table below shows how many passages by each generator are called AI by the detectors.
+Claude wrote this post as well. In fact it wrote the post six times with six different generators that all got the same facts. Three of these generators imitate me. You can switch between the versions with the bar at the bottom of the page. The table below shows how many passages by each generator are called AI by the detectors.
 
 {{versions}}
 
