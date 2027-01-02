@@ -35,14 +35,6 @@ With 132 out of 135 passages right the style detector is the clear winner. Meani
 
 How can something that simple work? Mostly because our habits are so far apart. I use about two commas per hundred words and Claude uses almost six. The most typical ones are directly in front of an *and* or an *or*, where the density of commas in Claude's texts is ten times that in mine.
 
-{{at:caution}}
-
-## Lewis Carroll, robot
-
-All of these detectors live in a world with exactly two writers and will always pick one of them. To see what that means in practice we gave the comma detector the opening chapters of *Alice in Wonderland* and it labeled all of the passages as AI. Lewis Carroll died in 1898, which I would consider a decent alibi.
-
-Other AI detectors are probably vulnerable to this as well. They look for a certain style and given the amount of people on this planet some of them will just happen to write that way.
-
 {{at:versions}}
 
 ## Six versions of this post

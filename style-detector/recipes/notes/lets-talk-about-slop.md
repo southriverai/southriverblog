@@ -31,18 +31,13 @@ First person: Jaap. "We" is Jaap and Claude.
 {{chart}}
 - commas per hundred words: Jaap about two, Claude almost six
 - comma before *and* / *or*: Claude ten times as often
-{{at:caution}}
-4. Caution
-- detectors know two writers and always pick one
-- opening chapters of *Alice in Wonderland*: comma detector calls every passage AI; Lewis Carroll died in 1898, decent alibi
-- other AI detectors probably have the same problem: they look for a style, and some human writes that way
 {{at:versions}}
-5. Four versions of this post
+4. Four versions of this post
 - Claude wrote this post too, with four generators, same facts; switch with the bar at the bottom
 - lead-in to a table: passages by each generator the detectors call AI
 {{versions}}
 {{at:match}}
-6. Can Claude learn to be Jaap
+5. Can Claude learn to be Jaap
 - a generator that writes like Jaap and a style detector that fell for it: let them compete
 - Claude wrote twelve more imitations; the imitation detector trained on those
 - on topics it had not seen: imitation detector catches 22 of 32 imitated passages, style detector 3

@@ -33,14 +33,6 @@ The style detector wins, with 132 of 135 passages right. The meaning detector is
 
 I use about two commas per hundred words, and Claude uses almost six. It's especially fond of a comma right before *and* or *or*, which it uses ten times as often as I do.
 
-{{at:caution}}
-
-## A word of caution
-
-These detectors have only ever met two writers, and they will always pick one of them. I gave them the opening chapters of *Alice in Wonderland*, and the comma detector attributed every single passage to AI. Lewis Carroll died in 1898, so he has a decent alibi.
-
-Other AI detectors probably share this problem. They recognize a style, and somewhere there's a human who simply writes that way.
-
 {{at:versions}}
 
 ## Four versions of this post
@@ -49,7 +41,7 @@ This post was also written by Claude. Four generators each wrote it with the sam
 
 {{versions}}
 
-One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that should make a text sound less like AI. It fools the comma detector, but the style detector still catches 3 of its 5 passages. What works best is the generator that imitates me, because then the style detector catches only 1 of the 5 passages. The imitation detector catches 3 of them. To be fair, Claude knew exactly what they were looking for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that should make a text sound less like AI. It fools the comma detector, but the style detector still catches 2 of its 4 passages. What works best is the generator that imitates me, because then the style detector catches only 1 of the 4 passages. The imitation detector catches 3 of them. To be fair, Claude knew exactly what they were looking for.
 
 {{at:match}}
 

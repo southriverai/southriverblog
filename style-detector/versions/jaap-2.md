@@ -35,14 +35,6 @@ The style detector wins with 132 out of 135 passages right. The meaning detector
 
 If you look at the amount of commas the difference is rather large. I use about two per hundred words and Claude uses almost six. The comma directly before an *and* or an *or* is the most typical one. Claude puts one there ten times as often as I do.
 
-{{at:caution}}
-
-## Lewis Carroll is not a robot
-
-There is an important caveat to these results. The detectors know exactly two writers and they always pick one of them, even when the text was written by somebody else entirely. To see what happens then we gave the comma detector the opening chapters of *Alice in Wonderland*. It called every single passage AI. Lewis Carroll died in 1898 and as alibis go that is a decent one.
-
-Other AI detectors probably have the same problem. What they look for is a style and somewhere there is a human who happens to write that way.
-
 {{at:versions}}
 
 ## The same post six times

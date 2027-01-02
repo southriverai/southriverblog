@@ -179,7 +179,8 @@ After a first draft of the recipe one more habit of Claude turned up: words of a
 
 So it is better on the slop post, which it was tuned on, and not clearly better elsewhere. This test is **weaker than the earlier ones**:
 each text was written once, in the conversation that made the recipe, by a writer that knew the detectors and the
-earlier scores (`recipes/runs/jaap-3/`). The notes for
+earlier scores (`recipes/runs/jaap-3/`). All rows are from before the chapter about *Alice in Wonderland* was taken out
+of the post. In the shorter version in the post the style and imitation detectors each catch 1 of 5. The notes for
 the two new subjects were written there too. The detectors were not changed.
 
 ## The match and the jury

@@ -2,7 +2,7 @@
 
 *Written by Claude, in four versions. Flip between them with the bar at the bottom. [Code and results](https://github.com/southriverai/southriverblog/tree/main/style-detector).*
 
-<div class="version" data-version="jaap" data-order="3" data-name="Claude pretending to be Jaap" data-note="The style detector calls 1 of 5 passages AI">
+<div class="version" data-version="jaap" data-order="3" data-name="Claude pretending to be Jaap" data-note="The style detector calls 1 of 4 passages AI">
 
 ## Why is slop so hard to read?
 
@@ -55,14 +55,6 @@ The style detector won and gets 132 out of 135 passages right. The meaning detec
 
 I use about two commas per hundred words and Claude uses almost six. It especially likes to put one right before *and* or *or* which it does ten times as often as I do.
 
-<div data-at="caution"></div>
-
-## Alice in Wonderland was written by a robot
-
-Before you run off to accuse your colleagues you should know that these detectors have only ever met two writers and will always pick one of us. I gave them the opening chapters of *Alice in Wonderland* and according to the comma detector every single passage was written by AI. Lewis Carroll died in 1898 so he has a decent alibi.
-
-I suspect other AI detectors have the same problem. They look for a style and somewhere there is some poor human who just writes like that.
-
 <div data-at="versions"></div>
 
 ## Four versions of this post
@@ -73,14 +65,14 @@ Claude also wrote this post. It did so with four generators that all got the sam
 
 | Generator | Comma | Meaning | Style | Imitation |
 | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
-| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
-| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
+| Claude at full slop | 5/5 | 1/5 | 5/5 | 5/5 |
+| Claude without instructions | 4/4 | 1/4 | 4/4 | 3/4 |
+| Claude after the STE80 Humanizer | 1/4 | 0/4 | 2/4 | 3/4 |
+| Claude pretending to be Jaap | 0/4 | 0/4 | 1/4 | 3/4 |
 
 <div data-at="versions-end"></div>
 
-One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) which is a set of rules that should make a text sound less like AI. It does fool the comma detector but the style detector still catches 3 of its 5 passages. What really works is the generator that pretends to be me because then the style detector only catches 1 of the 5 passages. The imitation detector catches 3 of them. To be fair Claude knew exactly what they were looking for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer) which is a set of rules that should make a text sound less like AI. It does fool the comma detector but the style detector still catches 2 of its 4 passages. What really works is the generator that pretends to be me because then the style detector only catches 1 of the 4 passages. The imitation detector catches 3 of them. To be fair Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -90,7 +82,7 @@ So now I had a generator that writes like me and a style detector that fell for 
 
 </div>
 
-<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style detector calls 6 of 6 passages AI" hidden>
+<div class="version" data-version="full-slop" data-order="0" data-name="Claude at full slop" data-note="The style detector calls 5 of 5 passages AI" hidden>
 
 ## The hidden cost of slop
 
@@ -142,14 +134,6 @@ Let that sink in. The style detector takes the crown, with a remarkable 132 of 1
 
 The numbers speak for themselves. I use around two commas per hundred words, while Claude uses almost six. Even more striking, Claude places a comma right before *and* or *or* ten times as often as I do. It's not a quirk — it's a fingerprint.
 
-<div data-at="caution"></div>
-
-## A cautionary tale
-
-It's important to note that these detectors have only ever met two writers, and they will always choose one of them. When I fed them the opening chapters of *Alice in Wonderland*, the comma detector flagged every single passage as AI. Lewis Carroll died in 1898 — a rock-solid alibi.
-
-And that points to a deeper truth, one that likely extends to other AI detectors, too. They don't detect AI — they detect style. And somewhere out there, a very real human is writing in exactly that style.
-
 <div data-at="versions"></div>
 
 ## One post, four voices
@@ -160,14 +144,14 @@ Now for the twist: this post was written by Claude, too. Not by one generator, b
 
 | Generator | Comma | Meaning | Style | Imitation |
 | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
-| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
-| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
+| Claude at full slop | 5/5 | 1/5 | 5/5 | 5/5 |
+| Claude without instructions | 4/4 | 1/4 | 4/4 | 3/4 |
+| Claude after the STE80 Humanizer | 1/4 | 0/4 | 2/4 | 3/4 |
+| Claude pretending to be Jaap | 0/4 | 0/4 | 1/4 | 3/4 |
 
 <div data-at="versions-end"></div>
 
-And here's where it gets interesting. One generator harnesses the power of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI. It sails right past the comma detector. The style detector? Not so easily fooled: it still catches 3 of its 5 passages. But the true master of disguise is the generator that imitates me — the style detector catches just 1 of its 5 passages, while the imitation detector catches 3. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
+And here's where it gets interesting. One generator harnesses the power of the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that promises to make text sound less like AI. It sails right past the comma detector. The style detector? Not so easily fooled: it still catches 2 of its 4 passages. But the true master of disguise is the generator that imitates me — the style detector catches just 1 of its 4 passages, while the imitation detector catches 3. To be fair, Claude had a secret weapon: it knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -177,7 +161,7 @@ Which raises a tantalizing question: can Claude learn to be me? On one side, a g
 
 </div>
 
-<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="The style detector calls 5 of 5 passages AI" hidden>
+<div class="version" data-version="plain" data-order="1" data-name="Claude without instructions" data-note="The style detector calls 4 of 4 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -229,14 +213,6 @@ The style detector wins, with 132 of 135 passages right. The meaning detector is
 
 I use about two commas per hundred words, and Claude uses almost six. It's especially fond of a comma right before *and* or *or*, which it uses ten times as often as I do.
 
-<div data-at="caution"></div>
-
-## A word of caution
-
-These detectors have only ever met two writers, and they will always pick one of them. I gave them the opening chapters of *Alice in Wonderland*, and the comma detector attributed every single passage to AI. Lewis Carroll died in 1898, so he has a decent alibi.
-
-Other AI detectors probably share this problem. They recognize a style, and somewhere there's a human who simply writes that way.
-
 <div data-at="versions"></div>
 
 ## Four versions of this post
@@ -247,14 +223,14 @@ This post was also written by Claude. Four generators each wrote it with the sam
 
 | Generator | Comma | Meaning | Style | Imitation |
 | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
-| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
-| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
+| Claude at full slop | 5/5 | 1/5 | 5/5 | 5/5 |
+| Claude without instructions | 4/4 | 1/4 | 4/4 | 3/4 |
+| Claude after the STE80 Humanizer | 1/4 | 0/4 | 2/4 | 3/4 |
+| Claude pretending to be Jaap | 0/4 | 0/4 | 1/4 | 3/4 |
 
 <div data-at="versions-end"></div>
 
-One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that should make a text sound less like AI. It fools the comma detector, but the style detector still catches 3 of its 5 passages. What works best is the generator that imitates me, because then the style detector catches only 1 of the 5 passages. The imitation detector catches 3 of them. To be fair, Claude knew exactly what they were looking for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer), a set of rules that should make a text sound less like AI. It fools the comma detector, but the style detector still catches 2 of its 4 passages. What works best is the generator that imitates me, because then the style detector catches only 1 of the 4 passages. The imitation detector catches 3 of them. To be fair, Claude knew exactly what they were looking for.
 
 <div data-at="match"></div>
 
@@ -264,7 +240,7 @@ At this point I had a generator that writes like me and a style detector that fe
 
 </div>
 
-<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style detector calls 3 of 5 passages AI" hidden>
+<div class="version" data-version="humanizer" data-order="2" data-name="Claude after the STE80 Humanizer" data-note="The style detector calls 2 of 4 passages AI" hidden>
 
 ## Why slop is hard to read
 
@@ -316,14 +292,6 @@ The style detector won. It gets 132 of 135 passages right. The meaning detector 
 
 I use about two commas per hundred words. Claude uses almost six. Claude also puts a comma before *and* or *or* ten times as often as I do.
 
-<div data-at="caution"></div>
-
-## What a detector cannot do
-
-These detectors know only two writers, and they always choose one of them. I gave them the first chapters of *Alice in Wonderland*. The comma detector said that AI wrote every passage. Lewis Carroll died in 1898, so he has a good alibi.
-
-Other AI detectors probably have the same problem. They look for a style, and some humans write in that style.
-
 <div data-at="versions"></div>
 
 ## Four versions of this post
@@ -334,14 +302,14 @@ Claude also wrote this post. It used four generators, and each got the same fact
 
 | Generator | Comma | Meaning | Style | Imitation |
 | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
-| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
-| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
+| Claude at full slop | 5/5 | 1/5 | 5/5 | 5/5 |
+| Claude without instructions | 4/4 | 1/4 | 4/4 | 3/4 |
+| Claude after the STE80 Humanizer | 1/4 | 0/4 | 2/4 | 3/4 |
+| Claude pretending to be Jaap | 0/4 | 0/4 | 1/4 | 3/4 |
 
 <div data-at="versions-end"></div>
 
-One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). This is a set of rules to make a text sound less like AI. The rules fool the comma detector. But the style detector still catches 3 of the 5 passages. The generator that imitates me does better. The style detector catches only 1 of its 5 passages. The imitation detector catches 3. But Claude knew what the detectors look for.
+One generator uses the [STE80 Humanizer](https://github.com/mprpic/ste80-humanizer). This is a set of rules to make a text sound less like AI. The rules fool the comma detector. But the style detector still catches 2 of the 4 passages. The generator that imitates me does better. The style detector catches only 1 of its 4 passages. The imitation detector catches 3. But Claude knew what the detectors look for.
 
 <div data-at="match"></div>
 
@@ -405,14 +373,6 @@ The style detector wins with 132 out of 135 passages right. The meaning detector
 
 If you look at the amount of commas the difference is rather large. I use about two per hundred words and Claude uses almost six. The comma directly before an *and* or an *or* is the most typical one. Claude puts one there ten times as often as I do.
 
-<div data-at="caution"></div>
-
-## Lewis Carroll is not a robot
-
-There is an important caveat to these results. The detectors know exactly two writers and they always pick one of them, even when the text was written by somebody else entirely. To see what happens then we gave the comma detector the opening chapters of *Alice in Wonderland*. It called every single passage AI. Lewis Carroll died in 1898 and as alibis go that is a decent one.
-
-Other AI detectors probably have the same problem. What they look for is a style and somewhere there is a human who happens to write that way.
-
 <div data-at="versions"></div>
 
 ## The same post six times
@@ -423,12 +383,12 @@ Claude wrote this post as well. In fact it wrote the post six times with six dif
 
 | Generator | Comma | Meaning | Style | Imitation |
 | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
-| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
-| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
-| Claude pretending to be Jaap, second try | 0/6 | 1/6 | 0/6 | 4/6 |
-| Claude pretending to be Jaap, third try | 0/5 | 0/5 | 0/5 | 0/5 |
+| Claude at full slop | 5/5 | 1/5 | 5/5 | 5/5 |
+| Claude without instructions | 4/4 | 1/4 | 4/4 | 3/4 |
+| Claude after the STE80 Humanizer | 1/4 | 0/4 | 2/4 | 3/4 |
+| Claude pretending to be Jaap | 0/4 | 0/4 | 1/4 | 3/4 |
+| Claude pretending to be Jaap, second try | 0/6 | 1/6 | 0/6 | 3/6 |
+| Claude pretending to be Jaap, third try | 0/5 | 0/5 | 1/5 | 1/5 |
 
 <div data-at="versions-end"></div>
 
@@ -442,7 +402,7 @@ Then it was the generator's turn again. We built a second imitator that gets to 
 
 </div>
 
-<div class="version" data-version="jaap-3" data-order="5" data-name="Claude pretending to be Jaap, third try" data-note="The style detector calls 0 of 5 passages AI" data-admin data-nosnippet hidden>
+<div class="version" data-version="jaap-3" data-order="5" data-name="Claude pretending to be Jaap, third try" data-note="The style detector calls 1 of 5 passages AI" data-admin data-nosnippet hidden>
 
 ## What makes slop so tiring
 
@@ -496,14 +456,6 @@ With 132 out of 135 passages right the style detector is the clear winner. Meani
 
 How can something that simple work? Mostly because our habits are so far apart. I use about two commas per hundred words and Claude uses almost six. The most typical ones are directly in front of an *and* or an *or*, where the density of commas in Claude's texts is ten times that in mine.
 
-<div data-at="caution"></div>
-
-## Lewis Carroll, robot
-
-All of these detectors live in a world with exactly two writers and will always pick one of them. To see what that means in practice we gave the comma detector the opening chapters of *Alice in Wonderland* and it labeled all of the passages as AI. Lewis Carroll died in 1898, which I would consider a decent alibi.
-
-Other AI detectors are probably vulnerable to this as well. They look for a certain style and given the amount of people on this planet some of them will just happen to write that way.
-
 <div data-at="versions"></div>
 
 ## Six versions of this post
@@ -514,12 +466,12 @@ This post was written by Claude as well, once with each of our generators and al
 
 | Generator | Comma | Meaning | Style | Imitation |
 | :---- | :---- | :---- | :---- | :---- |
-| Claude at full slop | 6/6 | 1/6 | 6/6 | 6/6 |
-| Claude without instructions | 5/5 | 1/5 | 5/5 | 4/5 |
-| Claude after the STE80 Humanizer | 1/5 | 0/5 | 3/5 | 3/5 |
-| Claude pretending to be Jaap | 0/5 | 0/5 | 1/5 | 3/5 |
-| Claude pretending to be Jaap, second try | 0/6 | 1/6 | 0/6 | 4/6 |
-| Claude pretending to be Jaap, third try | 0/5 | 0/5 | 0/5 | 0/5 |
+| Claude at full slop | 5/5 | 1/5 | 5/5 | 5/5 |
+| Claude without instructions | 4/4 | 1/4 | 4/4 | 3/4 |
+| Claude after the STE80 Humanizer | 1/4 | 0/4 | 2/4 | 3/4 |
+| Claude pretending to be Jaap | 0/4 | 0/4 | 1/4 | 3/4 |
+| Claude pretending to be Jaap, second try | 0/6 | 1/6 | 0/6 | 3/6 |
+| Claude pretending to be Jaap, third try | 0/5 | 0/5 | 1/5 | 1/5 |
 
 <div data-at="versions-end"></div>
 
